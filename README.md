@@ -1,2 +1,3 @@
-# fuego-farm
-Fuego Farm pepper farm game
+# Fuego Farm
+
+A pepper farm strategy game. Play it in your browser.

@@ -6,18 +6,18 @@
 <title>Fuego Farm</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: the farm board is the screen; one wooden action bar under it shows only the current step. */
 :root{
-  --night:#1a1020; --wood-d:#2a1410; --wood:#7c4628; --wood-m:#9c5e36; --wood-l:#c4844f;
-  --paper:#fbecc8; --paper-d:#e8c98f; --ink:#4a2418; --cream:#fff4d0; --gold:#f2c53d; --gold-l:#ffe17a;
-  --red:#d8312a; --red-d:#8a1a16; --green:#2f6a22; --leaf:#6a8a3a; --chalk:#2e3a34; --mute:#9c7a5a;
-  --px:'VT323',ui-monospace,'Courier New',monospace; --hd:'Silkscreen','VT323',ui-monospace,monospace;
+  --night:#0b1a1c; --wood-d:#0c2326; --wood:#1f5458; --wood-m:#2f6f72; --wood-l:#4f9a98;
+  --paper:#fff6e0; --paper-d:#efdcb4; --ink:#2b1b2e; --cream:#fff6e0; --gold:#ffc83d; --gold-l:#ffe27a;
+  --red:#e23b2e; --red-d:#9a1c16; --green:#22803a; --leaf:#4f9a3a; --chalk:#183436; --mute:#7a6a7c;
+  --px:'Fredoka','Trebuchet MS',system-ui,sans-serif; --hd:'Fredoka','Trebuchet MS',system-ui,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--night);color:var(--cream);font:21px/1.15 var(--px);overflow-x:hidden}
+html,body{margin:0;background:var(--night);color:var(--cream);font:500 17px/1.2 var(--px);overflow-x:hidden}
 [hidden]{display:none!important}
 /* touch screens (iPad): no double-tap zoom, no text selection or callouts while tapping fast, no grey tap flash */
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}
@@ -26,7 +26,7 @@ input{-webkit-user-select:text;user-select:text}
 @media (hover:none){.btn:hover:not(:disabled){filter:none}.btn:active:not(:disabled){filter:brightness(1.15)}}
 .over{line-height:1.15}
 .btn,.step,.content h2,.banner h2,.logo,.card .t,.price .t,.pop h3,.tut h4,.cash .big,.ledger .score,.board h3,.ledger h3,.ship .h,.rounds,.pill,.crop b,.boost b{font-family:var(--hd);letter-spacing:0}
-body{background:radial-gradient(ellipse at 50% 30%,#3a2030 0%,var(--night) 70%) fixed var(--night)}
+body{background:radial-gradient(ellipse at 50% 30%,#17393b 0%,var(--night) 70%) fixed var(--night)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold-l);outline-offset:2px}
 img.px{image-rendering:pixelated;image-rendering:crisp-edges;display:inline-block;vertical-align:middle}
@@ -35,24 +35,24 @@ img.px{image-rendering:pixelated;image-rendering:crisp-edges;display:inline-bloc
 .stage{position:relative;line-height:0}
 canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;border:4px solid var(--wood-d);box-shadow:0 0 0 3px var(--wood-m),0 12px 40px #000a}
 /* pixel wood + paper */
-.wood{background:var(--wood);border:4px solid var(--wood-d);box-shadow:inset 0 0 0 3px var(--wood-m),inset 0 0 0 6px var(--wood-d),inset 0 6px 0 6px #8a5030;color:var(--cream)}
+.wood{background:var(--wood);border:4px solid var(--wood-d);box-shadow:inset 0 0 0 3px var(--wood-m),inset 0 0 0 6px var(--wood-d),inset 0 6px 0 6px #1a4a4d;color:var(--cream)}
 .paper{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:inset 0 -4px 0 var(--paper-d),inset 0 3px 0 #fff8e4}
-.chalk{background:var(--chalk);color:#f4f0e0;border:4px solid var(--wood-d);box-shadow:inset 0 0 0 3px #5c321e,inset 0 0 0 5px #46564c}
+.chalk{background:var(--chalk);color:#f4f0e0;border:4px solid var(--wood-d);box-shadow:inset 0 0 0 3px #123a3d,inset 0 0 0 5px #2f5a5c}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;font-weight:700;font-size:17px;background:var(--red);color:var(--cream);border:3px solid var(--wood-d);box-shadow:inset 0 -4px 0 var(--red-d),inset 0 3px 0 #ff7a5a;text-shadow:0 2px 0 var(--red-d)}
 .btn:hover:not(:disabled){filter:brightness(1.1)}
 .btn:active:not(:disabled){box-shadow:inset 0 3px 0 var(--red-d)}
-.btn:disabled{background:#6a5048;box-shadow:inset 0 -4px 0 #4a3830;color:#c8b49a;text-shadow:none;cursor:not-allowed}
+.btn:disabled{background:#5a6b6c;box-shadow:inset 0 -4px 0 #3b4a4b;color:#c9d6d4;text-shadow:none;cursor:not-allowed}
 .btn.gold{background:var(--gold);color:var(--ink);box-shadow:inset 0 -4px 0 #c98a1c,inset 0 3px 0 #fff0a0;text-shadow:none}
 .btn.plain{background:var(--paper);color:var(--ink);box-shadow:inset 0 -4px 0 var(--paper-d);text-shadow:none}
 .btn.small{font-size:14px;padding:6px 10px}
 .money{color:var(--gold-l);text-shadow:0 2px 0 var(--wood-d)}
 .paper .money{color:var(--green);text-shadow:none}
 .bad{color:#ffb09a} .paper .bad{color:#b5352a}
-.dim{color:#e0c8a0} .paper .dim{color:#6e4a2e}
+.dim{color:#d9ece9} .paper .dim{color:#6b5a6e}
 /* action bar */
 .bar{height:206px;overflow:hidden;display:grid;grid-template-columns:132px 1fr 176px;gap:12px;padding:12px 14px;align-items:center}
 .steps{display:flex;flex-direction:column;gap:4px}
-.step{display:flex;align-items:center;gap:8px;padding:3px 8px;font-size:14px;color:#e8c898;text-align:left}
+.step{display:flex;align-items:center;gap:8px;padding:3px 8px;font-size:14px;color:#d9ece9;text-align:left}
 .step .n{width:24px;height:24px;display:inline-grid;place-items:center;background:var(--wood-d);color:var(--wood-l);font-weight:700;font-size:15px}
 .step.on{background:var(--paper);color:var(--ink);box-shadow:inset 0 -3px 0 var(--paper-d)}
 .step.on .n{background:var(--red);color:var(--cream)}
@@ -62,7 +62,7 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .content p{margin:0;font-size:22px}
 .next{display:flex;flex-direction:column;gap:8px;align-items:stretch}
 .next .btn{font-size:16px;padding:12px 8px}
-.next .why{font-size:19px;color:#f0d8b0;text-align:center;min-height:18px}
+.next .why{font-size:19px;color:#d9ece9;text-align:center;min-height:18px}
 .cards{display:flex;gap:10px}
 .card{flex:1;min-width:0;padding:8px 10px;display:flex;flex-direction:column;gap:3px;text-align:left}
 .card .t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
@@ -79,12 +79,12 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .pop h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
 .pop .x{font-size:22px;color:var(--ink);padding:0 4px}
 .crops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.crop{background:#fff8e4;border:3px solid #c9a878;padding:6px 4px 7px;text-align:center;color:var(--ink);font-size:19px;line-height:1}
+.crop{background:#fff8e4;border:3px solid #e6d3a8;padding:6px 4px 7px;text-align:center;color:var(--ink);font-size:19px;line-height:1}
 .crop b{display:block;font-size:13px;margin-bottom:2px}
 .crop img{height:54px;margin:2px auto 4px;display:block}
 .crop.sel{border-color:var(--red);background:#fff1c8;box-shadow:inset 0 0 0 2px var(--gold)}
 .late{color:#b5352a;font-weight:700}
-.crop .dd{display:block;font-size:16px;color:#6a5040;margin-bottom:3px}
+.crop .dd{display:block;font-size:16px;color:#6b5a6e;margin-bottom:3px}
 .crop .ln2{display:block;font-size:19px}
 .crop .sell{color:#2f6a22;font-weight:700}
 .crop .late,.crop .mk{display:block;font-size:15px;margin-top:2px}
@@ -93,7 +93,7 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .idlenote b{color:#ffe17a}
 .crop .mk{color:#2f6a22;font-weight:700}
 .boosts{display:flex;gap:8px;margin-top:8px}
-.boost{flex:1;display:flex;gap:8px;align-items:center;background:#fff8e4;border:3px solid #c9a878;padding:5px 8px;text-align:left;font-size:19px;color:var(--ink);line-height:1}
+.boost{flex:1;display:flex;gap:8px;align-items:center;background:#fff8e4;border:3px solid #e6d3a8;padding:5px 8px;text-align:left;font-size:19px;color:var(--ink);line-height:1}
 .boost b{font-size:12px}
 .boost .box{width:22px;height:22px;flex:none;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
 .boost.on{border-color:var(--green);background:#eaf6d0}
@@ -104,25 +104,27 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .over{position:absolute;z-index:8}
 .banner{left:0;right:0;bottom:0;padding:16px 20px 18px;display:grid;grid-template-columns:1.25fr 1fr 210px;grid-template-rows:auto 1fr;gap:14px 18px;align-items:stretch}
 .banner h2{grid-column:1/-1;margin:0;font-size:26px;color:var(--gold-l);text-shadow:0 3px 0 var(--wood-d);display:flex;justify-content:space-between;align-items:baseline}
-.banner h2 small{font-size:13px;color:#f0d8b0;text-shadow:none}
+.banner h2 small{font-size:13px;color:#d9ece9;text-shadow:none}
 .ship{padding:10px 14px;display:flex;flex-direction:column;gap:4px;font-size:22px;min-width:0}
-.ship .h{font-weight:700;font-size:14px;border-bottom:3px dashed #c9a878;padding-bottom:4px;margin-bottom:2px}
+.ship .h{font-weight:700;font-size:14px;border-bottom:3px dashed #e6d3a8;padding-bottom:4px;margin-bottom:2px}
 .ship .ln{display:flex;align-items:center;gap:8px}
 .ship .ln span:nth-child(2){flex:1}
 .ship .tot{border-top:3px solid var(--ink);padding-top:4px;margin-top:auto;font-weight:700}
 .cash{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .cash .big{font-size:34px;font-weight:700;text-align:center;line-height:1}
 .cash .from{text-align:center;font-size:20px}
-.screen{inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#1a102000 0%,#1a1020cc 75%)}
+.screen{inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#0b1a1c00 0%,#0b1a1ccc 75%)}
 .sign{padding:26px 34px 28px;text-align:center;width:min(560px,92%)}
 .logo{margin:0;font-size:64px;line-height:1;font-weight:700;color:var(--gold);letter-spacing:2px;text-shadow:0 5px 0 var(--red),0 10px 0 var(--wood-d)}
 .logo span{display:block;color:#ff8a4a;font-size:64px}
-.sign .tag{margin:16px 0 18px;font-size:24px;color:#f8e4c0}
+.sign .tag{margin:16px 0 18px;font-size:24px;color:#e8f4f2}
 .sign .btn{width:100%;margin-top:10px;font-size:18px;padding:12px}
 .me{display:flex;gap:16px;justify-content:center;align-items:end;margin-top:16px;padding:10px 12px;text-align:left}
 .me label{display:block;font-size:19px;margin-bottom:4px}
 .me input{font:inherit;font-size:22px;color:var(--ink);background:#fff8e4;border:3px solid var(--ink);padding:4px 8px;width:200px}
 .hats{display:flex;gap:6px}
+.heat{display:flex;gap:2px;justify-content:center;margin:2px 0}.crop .heat img.px,.heat img.px{height:12px!important;width:auto!important;margin:0!important;vertical-align:top}
+.namegen{display:inline;margin-left:8px;font-size:17px;color:#b5352a;text-decoration:underline;text-underline-offset:3px}.namegen:hover{color:#d8312a}
 .hat{width:32px;height:32px;border:3px solid var(--ink);box-shadow:inset 0 -4px 0 #0004}
 .hat.on{outline:3px solid var(--gold);outline-offset:2px}
 /* market step */
@@ -149,26 +151,26 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .meter .good{color:var(--green);font-weight:700}
 .coinfly{position:absolute;left:0;top:0;z-index:9;pointer-events:none;image-rendering:pixelated}
 .mktline{font-size:22px}
-.pluslab{font-family:var(--hd);font-weight:700;font-size:22px;color:#ffe17a;text-shadow:0 2px 0 #4a2418,2px 0 0 #4a2418,-2px 0 0 #4a2418,0 -2px 0 #4a2418;white-space:nowrap}
+.pluslab{font-family:var(--hd);font-weight:700;font-size:22px;color:#ffe17a;text-shadow:0 2px 0 #2b1b2e,2px 0 0 #2b1b2e,-2px 0 0 #2b1b2e,0 -2px 0 #2b1b2e;white-space:nowrap}
 .newbest{font-family:var(--hd);color:var(--gold-l);font-size:20px;text-shadow:0 3px 0 var(--red)}
 /* plot upgrades in the popup */
-.ups{margin-top:8px;border-top:3px dashed #c9a878;padding-top:6px;display:flex;flex-direction:column;gap:4px}
-.uph{font-size:17px;color:#6a5040}
+.ups{margin-top:8px;border-top:3px dashed #e6d3a8;padding-top:6px;display:flex;flex-direction:column;gap:4px}
+.uph{font-size:17px;color:#6b5a6e}
 .uprow{display:grid;grid-template-columns:auto auto 1fr auto;gap:6px;align-items:center;font-size:19px;line-height:1}
 .uprow b{font-family:var(--hd);font-size:12px}
 .uprow em{font-style:normal;color:var(--green);font-family:var(--hd);font-size:11px}
 .cards.two{grid-template-columns:1fr 1fr}
 /* market day */
 .utiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.utile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;background:#fff6dc;border:3px solid #2a1410;box-shadow:inset 0 -3px 0 #d8b98a;cursor:pointer;font:inherit;color:var(--ink);text-align:center}
+.utile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;background:#fffaf0;border:3px solid #0c2326;box-shadow:inset 0 -3px 0 #efdcb4;cursor:pointer;font:inherit;color:var(--ink);text-align:center}
 .utile b{font-family:var(--hd);font-size:12px}.utile .uw{font-size:16px;line-height:1}.utile .us{font-family:var(--hd);font-size:11px;color:#b5352a;margin-top:2px}
 .utile.on{background:#d8f0c0;box-shadow:inset 0 -3px 0 #9cc87a}.utile.on .us{color:var(--green)}
 .utile:hover:not(:disabled){background:#fff0b8}.utile:disabled{cursor:default;opacity:.85}
-.utile:disabled:not(.on) .us{color:#8a6a4a}
-.pace{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;height:26px;border:3px solid #2a1410;margin-top:2px}
-.pace .pz{display:flex;align-items:center;justify-content:center;font-family:var(--hd);font-size:12px;color:#2a1410}
+.utile:disabled:not(.on) .us{color:#6b5a6e}
+.pace{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;height:26px;border:3px solid #0c2326;margin-top:2px}
+.pace .pz{display:flex;align-items:center;justify-content:center;font-family:var(--hd);font-size:12px;color:#0c2326}
 .pace .slow{background:#8fb8d8}.pace .ok{background:#7fd06a}.pace .fast{background:#f08a5a}
-.pace .needle{position:absolute;top:-9px;bottom:-9px;width:8px;margin-left:-4px;background:#2a1410;border:2px solid #fff4d0;transition:left .8s ease;box-shadow:0 0 0 1px #2a1410}
+.pace .needle{position:absolute;top:-9px;bottom:-9px;width:8px;margin-left:-4px;background:#0c2326;border:2px solid #fff4d0;transition:left .8s ease;box-shadow:0 0 0 1px #0c2326}
 .pace.small{height:22px;width:220px}.pace.small .pz{font-size:9px}.pace.small .needle{top:-6px;bottom:-6px;width:6px}
 .mcore .mhelp{font-size:19px;line-height:1.1}.mcore .mhelp.live{font-size:16px;line-height:22px;height:22px;white-space:nowrap;overflow:hidden}.mhelp.fast b,.mhelp.fast{color:#ffb08a}.mhelp.slow,.mhelp.slow b{color:#bfe0ff}.mhelp.ok{color:#a8f08a}
 .notch.rec .knob{animation:recpulse .8s ease-in-out infinite alternate}
@@ -184,10 +186,10 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .cwrap{flex:1;min-width:110px}
 .sign:has(.howto){width:880px;max-width:96%}.sign:has(.howto) .logo{font-size:34px!important}
 .hrow{display:grid;grid-template-columns:28px 236px 1fr;gap:10px;align-items:center}
-.hn{display:flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--red);color:#fff4d0;font-family:var(--hd);font-size:14px;border:2px solid #2a1410}
+.hn{display:flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--red);color:#fff4d0;font-family:var(--hd);font-size:14px;border:2px solid #0c2326}
 .hvis{display:flex;justify-content:center}.hvis .dstrip{width:236px;font-size:14px}.hvis .seg span{font-size:8px}
-.minilever{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;background:#4a2a1a;padding:3px;border:3px solid #2a1410;width:220px}
-.minilever span{font-family:var(--hd);font-size:10px;text-align:center;color:#e8c898;padding:4px 0;background:#7c4628}
+.minilever{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;background:#0f2f32;padding:3px;border:3px solid #0c2326;width:220px}
+.minilever span{font-family:var(--hd);font-size:10px;text-align:center;color:#d9ece9;padding:4px 0;background:#1f5458}
 .minilever .mlo{background:#3f6f9e;color:#fff}.minilever .mhi{background:#b5352a;color:#fff}
 .hfoot{font-family:var(--hd);font-size:13px;text-align:center;color:#b5352a;margin-top:2px}
 .split{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:4px}
@@ -196,10 +198,10 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .crowd{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:19px}.crowd b{font-family:var(--hd);font-size:12px}
 .cbar{position:relative;height:14px;border:2px solid var(--ink);background:linear-gradient(90deg,#e8cf6a,#e8943a 55%,#d8452e)}.cbar i{position:absolute;top:-5px;bottom:-5px;width:5px;background:var(--ink);transform:translateX(-50%)}
 .clbl{font-family:var(--hd);font-size:12px;min-width:56px}
-.crowd{width:100%;grid-template-columns:auto 1fr}.cbar{min-width:110px}.cwrap{display:flex;flex-direction:column}.cends{display:flex;justify-content:space-between;font-size:14px;line-height:1;color:#6e4a2e}.pline{font-size:20px;line-height:1.1;display:flex;align-items:center;gap:6px}.pline b{font-family:var(--hd);font-size:15px}
+.crowd{width:100%;grid-template-columns:auto 1fr}.cbar{min-width:110px}.cwrap{display:flex;flex-direction:column}.cends{display:flex;justify-content:space-between;font-size:14px;line-height:1;color:#6b5a6e}.pline{font-size:20px;line-height:1.1;display:flex;align-items:center;gap:6px}.pline b{font-family:var(--hd);font-size:15px}
 .adrow .btn.small{white-space:nowrap;padding:5px 6px;font-size:12px}.adrow{padding:2px 4px 2px 8px}.ads{gap:4px}
 .adbars{font-style:normal;color:#d8452e;letter-spacing:1px}
-.next .btn.gold:disabled{background:#6a5048;box-shadow:inset 0 -4px 0 #4a3830;color:#c8b49a;text-shadow:none}
+.next .btn.gold:disabled{background:#5a6b6c;box-shadow:inset 0 -4px 0 #3b4a4b;color:#c9d6d4;text-shadow:none}
 .tblock{position:fixed;inset:0;z-index:29}
 .bar.muted{opacity:.35;pointer-events:none}
 .mkt3{grid-column:1/-1;display:grid;grid-template-columns:200px 1fr 190px;gap:14px;align-items:center}
@@ -208,28 +210,28 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .big2{font-family:var(--hd);font-size:26px;color:var(--gold-l);margin-top:4px}.big2 span{font-family:var(--px);font-size:19px;color:var(--cream)}
 .mcore{gap:6px}
 .mtop h2{margin:0;font-size:15px}
-.lever{display:grid;grid-template-columns:repeat(3,1fr);background:#4a2a1a;border:3px solid var(--wood-d);box-shadow:inset 0 3px 0 #2a1410;padding:4px;gap:4px;position:relative}
-.lever::before{content:'';position:absolute;left:16%;right:16%;top:17px;height:5px;background:#2a1410}
-.notch{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0 4px;color:#e8c898}
-.notch .knob{width:18px;height:18px;background:#7c4628;border:3px solid #2a1410;z-index:1}
-.notch.on .knob{width:26px;height:18px;background:var(--red);border-color:#2a1410;box-shadow:inset 0 -5px 0 var(--red-d),inset 0 3px 0 #ff7a5a}
+.lever{display:grid;grid-template-columns:repeat(3,1fr);background:#0f2f32;border:3px solid var(--wood-d);box-shadow:inset 0 3px 0 #0c2326;padding:4px;gap:4px;position:relative}
+.lever::before{content:'';position:absolute;left:16%;right:16%;top:17px;height:5px;background:#0c2326}
+.notch{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0 4px;color:#d9ece9}
+.notch .knob{width:18px;height:18px;background:#1f5458;border:3px solid #0c2326;z-index:1}
+.notch.on .knob{width:26px;height:18px;background:var(--red);border-color:#0c2326;box-shadow:inset 0 -5px 0 var(--red-d),inset 0 3px 0 #ff7a5a}
 .notch .lbl{font-family:var(--hd);font-size:13px}
 .notch.on .lbl{color:var(--gold-l)}
-.notch .lbl small{font-family:var(--px);font-size:16px;font-weight:400;color:#e8c898}
-.notch:hover:not(:disabled) .knob{background:#a8622e}
-.lvh{display:flex;justify-content:space-between;font-size:17px;color:#e8c898;margin-top:-2px}
+.notch .lbl small{font-family:var(--px);font-size:16px;font-weight:400;color:#d9ece9}
+.notch:hover:not(:disabled) .knob{background:#2f6f72}
+.lvh{display:flex;justify-content:space-between;font-size:17px;color:#d9ece9;margin-top:-2px}
 .mclock{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:18px}
-.sunbar{position:relative;height:22px;background:#2a1410;border:2px solid var(--wood-d)}
-.segs{display:flex;height:100%}.seg{position:relative;overflow:hidden;border-right:2px solid #2a1410;opacity:.75}.seg.now{opacity:1;box-shadow:inset 0 0 0 2px #fff4d0}
-.seg span{position:absolute;left:3px;top:1px;font-size:15px;line-height:1;color:#2a1410;white-space:nowrap}
+.sunbar{position:relative;height:22px;background:#0c2326;border:2px solid var(--wood-d)}
+.segs{display:flex;height:100%}.seg{position:relative;overflow:hidden;border-right:2px solid #0c2326;opacity:.75}.seg.now{opacity:1;box-shadow:inset 0 0 0 2px #fff4d0}
+.seg span{position:absolute;left:3px;top:1px;font-size:15px;line-height:1;color:#0c2326;white-space:nowrap}
 .sunbar div{height:100%;background:linear-gradient(90deg,#f2c53d,#e8743a)}
-.sunbar i{position:absolute;top:-5px;bottom:-5px;width:4px;background:#fff4d0;border:1px solid #2a1410;transform:translateX(-50%)}
+.sunbar i{position:absolute;top:-5px;bottom:-5px;width:4px;background:#fff4d0;border:1px solid #0c2326;transform:translateX(-50%)}
 .mhelp{margin:4px 0}
 .mhelp .good{color:#9fe07a}
 /* market */
 .mkt{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;height:100%}
 .rounds{display:flex;flex-direction:column;gap:5px;font-size:12px}
-.rounds div{display:flex;justify-content:space-between;padding:3px 8px;color:#e8c898}
+.rounds div{display:flex;justify-content:space-between;padding:3px 8px;color:#d9ece9}
 .rounds div.on{background:var(--paper);color:var(--ink);font-weight:700}
 .rounds div.done{text-decoration:line-through;opacity:.7}
 .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -243,18 +245,18 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .crates{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
 .crates img{height:24px}
 /* end */
-.endw{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;background:#1a1020d8;padding:16px}
+.endw{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;background:#0b1a1cd8;padding:16px}
 .endbox{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px;width:min(940px,100%);max-height:calc(100vh - 32px);overflow:auto}
 .ledger{padding:12px 18px;display:flex;flex-direction:column;gap:3px;font-size:18px;overflow:auto}
 .ledger .score{font-size:48px;font-weight:700;color:var(--green);line-height:1;margin:2px 0}
-.ledger .ln{display:flex;justify-content:space-between;border-bottom:2px dotted #c9a878}
+.ledger .ln{display:flex;justify-content:space-between;border-bottom:2px dotted #e6d3a8}
 .ledger h3,.board h3{margin:8px 0 2px;font-size:14px}
 .ledger ul{margin:0;padding-left:20px;font-size:20px}
 .ledger li{margin:3px 0}
 .board{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .board h3{color:var(--gold-l);margin:0 0 4px;font-size:18px}
 .board table{width:100%;border-collapse:collapse;font-size:23px}
-.board td{padding:3px 4px;border-bottom:2px dashed #46564c}
+.board td{padding:3px 4px;border-bottom:2px dashed #2f5a5c}
 .board td.n{text-align:right}
 .board tr.meRow td{color:var(--gold-l)}
 .nameIn{display:flex;gap:8px;margin:6px 0}
@@ -266,11 +268,128 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .tut p{margin:0 0 12px}
 .tut .nav{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tut .skip{color:var(--ink);text-decoration:underline;font-size:20px}
-.tut .cnt{font-size:19px;color:#8a6a4a}
+.tut .cnt{font-size:19px;color:#6b5a6e}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:40;padding:8px 16px;opacity:0;transition:opacity .2s;pointer-events:none;font-size:22px}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.hole{transition:none}}
 @media (max-width:860px){.mkt3{grid-template-columns:1fr}.cards.two{grid-template-columns:1fr}.bar{height:auto;grid-template-columns:1fr}.steps{flex-direction:row;flex-wrap:wrap}.banner{grid-template-columns:1fr 1fr;grid-template-rows:auto;max-height:100%;overflow:auto;top:auto}.banner .cash{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}.endbox{grid-template-columns:1fr}.cards,.prices{flex-wrap:wrap;grid-template-columns:1fr}.pop{width:min(390px,92vw)}.mkt{grid-template-columns:1fr}.logo,.logo span{font-size:54px}}
+/* ===== v7: no brown, Fredoka type, bigger readable prices ===== */
+.btn,.step,.content h2,.banner h2,.logo,.card .t,.pop h3,.tut h4,.cash .big,.pill,.crop b{font-family:var(--hd);font-weight:600;letter-spacing:0}
+.btn{font-size:18px;border-radius:12px;font-weight:600;text-shadow:none}
+.btn.small{font-size:16px;padding:6px 12px}
+.next .btn{font-size:19px;padding:13px 8px}
+.next .why{font-size:15px}
+.wood{border-radius:16px}
+.paper{border-radius:12px;border-width:3px}
+.step{font-size:16px;border-radius:10px;padding:5px 8px}.step .n{border-radius:50%;font-size:14px}
+.content h2{font-size:21px;color:#fff;text-shadow:none}
+.content p{font-size:17px;color:#e8f4f2}
+.pill{font-size:15px;border-radius:999px;padding:5px 12px;font-weight:600}
+.pill.warn{background:#9a1c16}
+.money{color:var(--gold-l);text-shadow:none}
+.paper .money{color:var(--green)}
+.dim{color:#cfe3e0}.paper .dim{color:#6b5a6e}
+/* harvest split */
+.split{grid-template-columns:1fr auto 1fr;gap:10px}
+.sbox{font:inherit;text-align:left;padding:8px 12px;opacity:.55;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.sbox.sel{opacity:1;outline:3px solid var(--gold);outline-offset:1px}
+.sbox .t{font-family:var(--hd);font-weight:600;font-size:17px;display:flex;align-items:center;gap:6px}
+.sbox .v{font-family:var(--hd);font-weight:700;font-size:28px;line-height:1}
+.sbox .d{font-size:14px;color:#6b5a6e}
+.sctl b{font-size:16px;line-height:1.1;min-width:70px}
+.warnline{font-size:15px;color:#ffd0c8;margin-top:4px;text-align:center}.paper .warnline,.pop .warnline{color:#b3261e}
+/* market step */
+.mstep{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.meter .ch{font-family:var(--hd);font-weight:600;font-size:16px;margin-bottom:2px}
+.pline{font-size:17px;gap:6px}.pline b{font-family:var(--hd);font-size:20px;font-weight:700}
+.adh{font-family:var(--hd);font-size:14px;font-weight:600;color:var(--gold-l)}
+.adrow{grid-template-columns:auto 1fr auto;border-radius:10px;padding:3px 4px 3px 10px;gap:10px}
+.adrow b{font-family:var(--hd);font-size:16px;font-weight:600}
+.adrow span{font-size:15px;white-space:nowrap}
+.adrow .btn.small{font-size:18px;padding:4px 10px;min-width:62px}
+.adrow em{font-family:var(--hd);font-size:15px;font-weight:600}
+.gain{color:var(--green);font-weight:700}.gain.low{color:#8a7a8c}
+/* plot popup */
+.pop{width:420px;padding:12px 14px 14px;border-radius:16px;box-shadow:0 10px 30px #0008}
+.pop h3{font-size:24px;margin:0 0 8px}
+.pop .x{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);font-size:20px;display:grid;place-items:center;background:#fff}
+.ptext{font-size:17px;margin:0 0 10px}
+.crops{gap:8px}
+.crop{position:relative;border-radius:12px;font:inherit;color:var(--ink);padding:6px 4px 8px;background:#fffaf0;border:3px solid #e6d3a8;display:flex;flex-direction:column;align-items:center;gap:1px}
+.crop b{font-size:17px;margin:0}
+.crop img{height:50px;margin:2px auto}
+.crop .dd{font-size:15px;color:#6b5a6e;margin:0}
+.crop .pr{font-family:var(--hd);font-weight:700;font-size:19px}.crop .pr .sell{color:var(--green)}
+.crop .why{font-size:14px;font-weight:600;color:#b3261e;line-height:1.1;margin-top:2px}
+.crop.sel{border-color:var(--green);background:#eaf7d8;box-shadow:0 0 0 3px #22803a55}
+.crop.no{opacity:1;background:#f1ece4;filter:grayscale(.8)}.crop.no img{opacity:.5}
+.crop .ck{position:absolute;top:-10px;right:-8px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;border:3px solid #fff}
+.growing{display:flex;gap:12px;align-items:center;font-size:17px;line-height:1.25}.growing img{height:56px}
+.ups{margin-top:10px;border-top:3px dashed #e6d3a8;padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.uph{font-size:14px;color:#6b5a6e;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.uprow{display:grid;grid-template-columns:34px 1fr auto auto;gap:8px;align-items:center;font:inherit;color:var(--ink);text-align:left;background:#fffaf0;border:3px solid #e6d3a8;border-radius:12px;padding:6px 8px}
+.uprow .nm b{display:block;font-family:var(--hd);font-size:17px;font-weight:600;line-height:1.1}.uprow .nm span{font-size:14px;color:#6b5a6e}
+.uprow.on{border-color:var(--green);background:#eaf7d8}
+.uprow.own{opacity:.75}.uprow.dis{opacity:.5;cursor:default}
+.pchip{font-family:var(--hd);font-weight:700;font-size:22px;padding:2px 10px;border-radius:10px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);white-space:nowrap}
+.pchip.on{background:#bfe8a0}.pchip.own{background:#bfe8a0;font-size:16px}.pchip.poor{background:#ffd9d4;color:#b3261e;border-color:#b3261e}
+.rm{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;background:#fff}
+.popfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px}
+.popfoot .tot{display:flex;flex-direction:column;line-height:1.05}.popfoot .tot b{font-family:var(--hd);font-size:32px;font-weight:700}.popfoot .tot span{font-size:15px}
+.popfoot .btn{font-size:20px;padding:10px 18px;min-width:170px}
+.late{color:#b3261e}
+/* market day */
+.mkt3{grid-template-columns:210px 1fr 180px}
+.big2{font-family:var(--hd);font-weight:700;font-size:30px}.big2 span{font-size:17px;font-family:var(--px)}
+.msales{font-size:17px}
+.mtop h2{font-size:19px}
+.dstrip{font-size:14px}
+.sunbar{position:relative;height:20px;border-radius:10px;background:#0c2326;border:2px solid #0c2326;overflow:visible}
+.sunbar>div{height:100%;border-radius:8px;background:linear-gradient(90deg,#ffc83d,#ff8a3d)}
+.sunbar i{position:absolute;top:-5px;bottom:-5px;width:5px;border-radius:3px;background:#fff;transform:translateX(-50%)}
+.soldmk{position:absolute;top:-24px;transform:translateX(-50%);transition:left .4s}
+.say{border-radius:12px;padding:7px 12px;font-size:17px;line-height:1.2;color:var(--ink);background:#fff6e0;border:3px solid var(--ink)}
+.say.raise{background:#ffe3a3}.say.lower{background:#ffd2cc}.say.keep{background:#d4f2bf}
+.say.demo{display:inline-block;font-size:14px;padding:4px 8px}
+.mdial{display:grid;grid-template-columns:56px 1fr 56px;gap:10px;align-items:center}
+.mdial.demo{display:inline-grid;grid-template-columns:30px auto 30px;gap:6px;font-family:var(--hd);font-weight:700;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:3px 6px;align-items:center}.mdial.demo .pm{height:28px;font-size:20px;display:grid;place-items:center;border-width:2px;box-shadow:none}
+.mdial .pm{height:52px;border-radius:12px;background:var(--paper);color:var(--ink);font-family:var(--hd);font-weight:700;font-size:34px;line-height:1;border:3px solid var(--ink);box-shadow:inset 0 -4px 0 var(--paper-d)}
+.mdial .pm:disabled{opacity:.35}
+.mdial .pm.rec{background:var(--gold);animation:recpulse .8s ease-in-out infinite alternate}
+.mdial .mid{text-align:center}.mdial .lvl{font-family:var(--hd);font-weight:700;font-size:22px}
+.mdial .pips{display:flex;gap:2px;justify-content:center;margin:3px 0}.mdial .pips i{width:9px;height:12px;border-radius:3px;background:#2f6f72}.mdial .pips i.lo{background:#7fb8b4}.mdial .pips i.on{background:var(--gold);transform:scaleY(1.4)}
+.mdial .ends{display:flex;justify-content:space-between;font-size:13px;color:#cfe3e0}
+@keyframes recpulse{from{box-shadow:0 0 0 0 #ffc83d}to{box-shadow:0 0 0 7px #ffc83d}}
+@media (prefers-reduced-motion:reduce){.mdial .pm.rec{animation:none;box-shadow:0 0 0 4px #ffc83d}}
+.howto{font-size:17px;gap:10px}.hrow{grid-template-columns:28px 240px 1fr}.hn{border-radius:50%;font-family:var(--hd);font-weight:700}
+.hvis{justify-content:flex-start}
+/* score page */
+.endw{background:#0b1a1ccc}
+.endcard{width:min(560px,100%);padding:20px 24px 22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border-radius:20px}
+.endart{line-height:0;margin-top:-4px}
+.endsauce{font-family:var(--hd);font-weight:600;font-size:20px;color:#6b5a6e}
+.endcard .score{font-family:var(--hd);font-weight:700;font-size:64px;line-height:1;color:var(--green)}
+.rankb{font-family:var(--hd);font-weight:600;background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:3px 14px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stats3>div{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fffaf0;border:3px solid #e6d3a8;border-radius:12px;padding:8px 4px}
+.stats3 b{font-family:var(--hd);font-size:24px;font-weight:700}.stats3 span{font-size:14px;color:#6b5a6e}
+.tip1{font-size:17px;display:flex;gap:8px;align-items:center;justify-content:center}
+.nameIn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}.nameIn label{font-family:var(--hd);font-weight:600}
+.nameIn input{font:inherit;font-size:18px;border-radius:10px;padding:6px 10px;border:3px solid var(--ink);width:200px}
+.endbtns{display:flex;gap:10px;margin-top:4px}.endbtns .btn{font-size:19px;padding:11px 20px}
+.lbh{font-family:var(--hd);font-size:26px;margin:0}
+.lbt{width:100%;border-collapse:collapse;font-size:18px}.lbt td{padding:5px 6px;border-bottom:2px dashed #e6d3a8;text-align:left}.lbt td.n{text-align:right;font-family:var(--hd);font-weight:700}
+/* title, notices, tutorial */
+.logo{font-weight:700}
+.sign .tag{font-size:20px}
+.sign .btn{font-size:20px}
+.me label{font-size:17px}.me input{font-size:19px;border-radius:10px}
+.namegen{font-size:15px}
+.tut{font-size:18px;border-radius:14px}.tut h4{font-size:19px}.tut .skip{font-size:16px}.tut .cnt{font-size:15px}
+.toast{font-size:18px;border-radius:999px}
+.banner h2{font-size:24px}.banner h2 small{font-size:15px}
+.ship{font-size:17px}.ship .h{font-size:16px;font-family:var(--hd);font-weight:600}
+.cash .big{font-size:34px}.cash .from{font-size:16px}
 </style>
 </head>
 <body>
@@ -283,24 +402,29 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 <div class="toast paper" id="toast"></div>
 
 <script>
-// Fuego Farm rules and numbers. No DOM. The page and the simulator both run this file.
+// Fuego Farm v7 rules and numbers. No DOM. The page, the simulators and the test suite all run this file.
 // Deterministic: no randomness anywhere, so the same choices always give the same score.
 const Core = (() => {
   const CFG = {
     startCash: 20,
     days: 6,                 // farm days; day 7 is the market
     maxPlots: 6,
+    // Ordered by heat, mildest first (the person's order): Chili, Jalapeno, Habanero.
     crops: {
-      jal:   { name: 'Jalapeno', days: 1, seed: 1, value: 8 },
-      corn:  { name: 'Habanero', days: 2, seed: 2, value: 15 },   // key stays 'corn' for the art code
-      chili: { name: 'Chili',    days: 3, seed: 3, value: 28 },
+      chili: { name: 'Chili',    heat: 1, days: 1, seed: 1, value: 8 },
+      jal:   { name: 'Jalapeño', heat: 2, days: 2, seed: 2, value: 15 },
+      corn:  { name: 'Habanero', heat: 3, days: 3, seed: 3, value: 28 },
     },
-    cropOrder: ['jal', 'corn', 'chili'],
+    cropOrder: ['chili', 'jal', 'corn'],   // key 'corn' is Habanero (kept for the board art code)
     plotCost: [0, 4, 6, 8, 10, 12],    // cost of plot #1..#6 (plot 1 is free, you start with it)
-    sprinklerCost: 8,                    // per plot, once: that plot gives 2 crates per harvest
-    soilCost: 6,                         // per plot, once: rich soil, crates from that plot sell for 50% more
+    // Plot upgrades: bought once, stay on that plot all week.
+    upgrades: {
+      speed:     { name: 'SpeedGro',   cost: 12, what: '1 day faster' },     // every pepper on this plot ripens a day sooner (not below 1 day)
+      sprinkler: { name: 'Sprinkler',  cost: 8,  what: '2× peppers' },      // 2 crates per harvest
+      soil:      { name: 'Fertilizer', cost: 6,  what: '+50% price' },      // crates from this plot are worth 50% more
+    },
+    upgradeOrder: ['speed', 'sprinkler', 'soil'],
     soilBoost: 0.5,
-    speedCost: 5,                        // SpeedGro, per planting: ready one day sooner (2 and 3 day crops)
     sauceMult: 3,                        // kitchen: a crate becomes a bottle worth 3x its cart price
     ads: {                               // ads bring extra shoppers on market day; Fliers can be bought again and again
       fliers:  { name: 'Fliers',     cost: 5,  add: 4,  max: 5 },
@@ -308,26 +432,19 @@ const Core = (() => {
       podcast: { name: 'Podcast ad', cost: 15, add: 15, max: 1 },
     },
     adOrder: ['fliers', 'viral', 'podcast'],
-    // Market day: one pile, three prices, a clock. Shoppers over the day = crowdBase + crowdPerItem x pile + ads,
-    // so a small pile has a crowd to spare (charge more) and a big pile needs ads or Sale to clear.
-    // They come in a fixed pattern through the day (lunch rush).
-    paceTol: 0.05, paceMin: 0.6,        // pace meter: 'on pace' band, as a share of the pile (at least paceMin items)
+    // Market day. Shoppers over the day = crowdBase + crowdPerItem x pile + ads, spread evenly over the day.
+    // Each shopper buys if the price suits them: share who buy = min(1, (fair / price)^elastic).
+    // Price is one dial for the whole stall: every item sells for its value x the dial's multiplier.
+    // With this rule the most money always comes from selling the whole pile, at the highest price that still clears it
+    // by the bell: higher price, fewer buyers, bigger coins; there is always a price that sells out right at 4 PM.
     crowdBase: 8,
     crowdPerItem: 1.1,
+    fair: 0.6,                           // at this multiplier (or lower) every shopper buys
+    elastic: 2,
+    priceSteps: [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.35, 1.5, 1.65, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 4, 4.5, 5],
+    startStep: 4,                        // the dial starts at x1 (each item at its normal value)
     marketTicks: 40,                     // 40 ticks from 8 AM to 4 PM (one per real second, 12 game minutes each)
-    periods: [                           // fixed traffic pattern; raise = share of shoppers who still buy at the raised price
-      { name: 'Quiet morning', short: 'Quiet', from: 0,  to: 10, w: 0.7, raise: 0.22 },
-      { name: 'Late morning', short: 'Busy', from: 10, to: 15, w: 1.0, raise: 0.22 },
-      { name: 'Lunch rush', short: 'Lunch rush', from: 15, to: 25, w: 2.0, raise: 0.22 },
-      { name: 'Afternoon', short: 'Afternoon', from: 25, to: 35, w: 0.9, raise: 0.22 },
-      { name: 'Last hour', short: 'Last', from: 35, to: 40, w: 0.5, raise: 0.22 },
-    ],
-    lever: [                             // mult = what a sale pays (x item value); stop = share of shoppers who buy
-      { name: 'Sale',   mult: 0.6, stop: 1.0 },
-      { name: 'Normal', mult: 1.0, stop: 0.5 },
-      { name: 'Raise',  mult: 1.6, stop: 0.22 },  // stop is replaced by the period's raise value
-    ],
-    bestKnown: 3140,            // best score the simulator has found (tools/sim-2026-12-02.js), set below
+    bestKnown: 2208,                     // best score tools/sim-v7 found (2026-12-03 run)
   };
 
   function newGame() {
@@ -339,7 +456,7 @@ const Core = (() => {
       cash: CFG.startCash,
       plots,
       ads: { fliers: 0, viral: 0, podcast: 0 },
-      kitchen: 0,            // how many of tonight's crates go to the kitchen; the rest go to the cart
+      kitchen: 0,            // how many of tomorrow's crates go to the kitchen; the rest go to the cart
       stock: [],             // market pile: [{kind: 'crate'|'bottle', crop, value}]
       market: null,          // market day state
       log: [],               // one entry per farm day
@@ -349,23 +466,24 @@ const Core = (() => {
 
   const ownedCount = s => s.plots.filter(p => p.owned).length;
   const nextPlotCost = s => ownedCount(s) >= CFG.maxPlots ? null : CFG.plotCost[ownedCount(s)];
-  const daysNeeded = (crop, speed) => Math.max(1, CFG.crops[crop].days - (speed && CFG.crops[crop].days > 1 ? 1 : 0));
-  const plantCost = (crop, speed) => CFG.crops[crop].seed + (speed && CFG.crops[crop].days > 1 ? CFG.speedCost : 0);
+  const daysNeeded = (crop, speed) => Math.max(1, CFG.crops[crop].days - (speed ? 1 : 0));
   const cratesOf = p => p.sprinkler ? 2 : 1;
-  const crateValue = p => CFG.crops[p.crop].value * (p.soil ? 1 + CFG.soilBoost : 1);
+  const crateValue = (p, crop) => CFG.crops[crop || p.crop].value * (p.soil ? 1 + CFG.soilBoost : 1);
   const adShoppers = s => CFG.adOrder.reduce((a, k) => a + (+s.ads[k] || 0) * CFG.ads[k].add, 0);
-  // Market-day shoppers for a pile of n items (n defaults to the forecast pile).
-  const crowdLevel = (s, n) => { if (n == null) n = pileForecast(s).n; return CFG.crowdBase + CFG.crowdPerItem * n + adShoppers(s); };
-  // Tonight's harvest as crate values, best first (the kitchen takes the best ones).
-  function tonight(s) { const v = []; for (const p of s.plots) if (p.owned && p.crop && readyDay(s, p) === s.day) for (let k = 0; k < cratesOf(p); k++) v.push(Math.round(crateValue(p))); return v.sort((a, b) => b - a); }
+  const crowdFor = (n, ads) => CFG.crowdBase + CFG.crowdPerItem * n + ads;
+  const crowdLevel = (s, n) => { if (n == null) n = pileForecast(s).n; return crowdFor(n, adShoppers(s)); };
   // Day the crop will be ready (every planted plot grows every day).
   const readyDay = (s, p) => p.crop ? s.day + (p.need - p.grown) - 1 : null;
+  // Can this crop still ripen by the last farm day if planted on plot p tonight?
+  const fitsWeek = (s, p, crop, speed = p.speed) => s.day + daysNeeded(crop, speed) - 1 <= CFG.days;
+  // Tomorrow's harvest as crate values, best first (the kitchen takes the best ones).
+  function tonight(s) { const v = []; for (const p of s.plots) if (p.owned && p.crop && readyDay(s, p) === s.day) for (let k = 0; k < cratesOf(p); k++) v.push(Math.round(crateValue(p))); return v.sort((a, b) => b - a); }
   const pileValue = s => s.stock.reduce((a, x) => a + x.value, 0);
-  // What will be in the market pile: what is already in it plus crops set to ripen on the last farm day.
+  // What will be in the market pile: what is already in it plus crops set to ripen on the last farm day (as crates).
   function pileForecast(s) {
-    let n = s.stock.length, v = pileValue(s);
-    if (s.phase === 'evening') for (const p of s.plots) if (p.crop && readyDay(s, p) === CFG.days) { n += cratesOf(p); v += cratesOf(p) * crateValue(p); }
-    return { n, v };
+    const items = s.stock.map(x => x.value);
+    if (s.phase === 'evening') for (const p of s.plots) if (p.crop && readyDay(s, p) === CFG.days) for (let k = 0; k < cratesOf(p); k++) items.push(Math.round(crateValue(p)));
+    return { n: items.length, v: items.reduce((a, b) => a + b, 0), items };
   }
 
   function err(m) { return { ok: false, msg: m }; }
@@ -381,11 +499,15 @@ const Core = (() => {
   }
   function buyUpgrade(s, i, kind) {
     if (!evening(s)) return err('Only in the evening.');
-    const p = s.plots[i], c = kind === 'sprinkler' ? CFG.sprinklerCost : CFG.soilCost;
+    const p = s.plots[i], u = CFG.upgrades[kind];
+    if (!u) return err('Unknown upgrade.');
     if (!p || !p.owned) return err('Buy the plot first.');
     if (p[kind]) return err('Already done.');
-    if (s.cash < c) return err('Not enough cash.');
-    s.cash -= c; s.stats.spentFarm += c; p[kind] = true; return OK;
+    if (s.cash < u.cost) return err('Not enough cash.');
+    s.cash -= u.cost; s.stats.spentFarm += u.cost; p[kind] = true;
+    // SpeedGro also speeds up what is already growing there
+    if (kind === 'speed' && p.crop) p.need = Math.max(p.grown + 1, daysNeeded(p.crop, true));
+    return OK;
   }
   function buyAd(s, k) {
     if (!evening(s)) return err('Only in the evening.');
@@ -393,15 +515,26 @@ const Core = (() => {
     if (s.cash < CFG.ads[k].cost) return err('Not enough cash.');
     s.cash -= CFG.ads[k].cost; s.stats.spentAds += CFG.ads[k].cost; s.ads[k] = (+s.ads[k] || 0) + 1; return OK;
   }
-  function plant(s, i, crop, speed = false) {
+  function plant(s, i, crop) {
     const p = s.plots[i];
     if (!evening(s)) return err('Only in the evening.');
     if (!p || !p.owned) return err('You do not own that plot.');
     if (p.crop) return err('Something is already growing there.');
-    const c = plantCost(crop, speed);
+    if (!CFG.crops[crop]) return err('Unknown pepper.');
+    const c = CFG.crops[crop].seed;
     if (s.cash < c) return err('Not enough cash.');
     s.cash -= c; s.stats.spentSeeds += c;
-    Object.assign(p, { crop, need: daysNeeded(crop, speed), grown: 0, speed: speed && CFG.crops[crop].days > 1 });
+    Object.assign(p, { crop, need: daysNeeded(crop, p.speed), grown: 0 });
+    return OK;
+  }
+  // Popup checkout: buy the ticked upgrades, then plant (all or nothing).
+  function checkout(s, i, crop, ups = []) {
+    const p = s.plots[i]; if (!p || !p.owned) return err('You do not own that plot.');
+    const cost = ups.reduce((a, k) => a + (p[k] ? 0 : CFG.upgrades[k].cost), 0) + (crop && !p.crop ? CFG.crops[crop].seed : 0);
+    if (s.cash < cost) return err('Not enough cash.');
+    if (crop && !p.crop && !fitsWeek(s, p, crop, p.speed || ups.includes('speed'))) return err('That pepper would not be ready before market day.');
+    for (const k of ups) if (!p[k]) { const r = buyUpgrade(s, i, k); if (!r.ok) return r; }
+    if (crop && !p.crop) return plant(s, i, crop);
     return OK;
   }
   function setKitchen(s, k) { s.kitchen = Math.max(0, Math.round(k)); return OK; }
@@ -416,7 +549,7 @@ const Core = (() => {
     s.plots.forEach((p, i) => {
       if (p.crop && p.grown >= p.need) {
         harvest.push({ plot: i, crop: p.crop, crates: cratesOf(p), value: crateValue(p) });
-        Object.assign(p, { crop: null, need: 0, grown: 0, speed: false });
+        Object.assign(p, { crop: null, need: 0, grown: 0 });
       }
     });
     // the kitchen takes the best crates first; h.kitchen = how many of this plot's crates were cooked
@@ -442,96 +575,90 @@ const Core = (() => {
     return { ok: true, entry };
   }
 
-  // ---- market day: one pile, three prices, a clock ----
-  // Shoppers per tick = day's shoppers x traffic weight. The stall sells its best items first;
-  // each sale pays that item's value x the price mult.
-  const TW = (() => { let t = 0; for (const p of CFG.periods) t += p.w * (p.to - p.from); return t; })();
-  const periodAt = t => CFG.periods.find(p => t >= p.from && t < p.to) || CFG.periods[CFG.periods.length - 1];
-  const stopAt = (notch, t) => notch === 2 ? periodAt(t).raise : CFG.lever[notch].stop;
+  // ---- market day: one pile, one price dial, a clock ----
+  const T = () => CFG.marketTicks;
+  const buyShare = step => Math.min(1, Math.pow(CFG.fair / CFG.priceSteps[step], CFG.elastic));
+  const multOf = step => CFG.priceSteps[step];
+  // Selling order: shoppers grab the cheapest items first, so the best bottles go last (and are what is wasted if the price is too high).
+  // With this order, following the advice (the highest price that still clears the pile, rechecked every tick) is always the best plan.
+  const mixOrder = vals => vals.slice().sort((a, b) => a - b);
   function newMarket(s) {
-    const n = s.stock.length, so = s.stock.slice().sort((a, b) => b.value - a.value), ord = [];
-    for (let i = 0, j = n - 1; i <= j;) { ord.push(so[i++]); if (i <= j) ord.push(so[j--]); }
-    const items = ord.map(x => x.value), kinds = ord.map(x => x.kind || 'crate');
-    return { tick: 0, left: n, start: n, items, kinds, notch: 1, acc: 0, passAcc: 0, earned: 0, sold: 0, crowd: crowdLevel(s, n), done: !n };
+    const n = s.stock.length, ord = s.stock.slice().sort((a, b) => a.value - b.value);
+    return { tick: 0, left: n, start: n, items: ord.map(x => x.value), kinds: ord.map(x => x.kind || 'crate'), crops: ord.map(x => x.crop || 'chili'),
+      step: CFG.startStep, acc: 0, passAcc: 0, earned: 0, sold: 0, crowd: crowdLevel(s, n), done: !n, soldOutTick: null };
   }
-  // Selling order: best, cheapest, 2nd best, 2nd cheapest... so any leftovers are worth about an average item.
-  function mixOrder(vals) { const v = vals.slice().sort((a, b) => b - a), out = []; let i = 0, j = v.length - 1; while (i <= j) { out.push(v[i++]); if (i <= j) out.push(v[j--]); } return out; }
-  const shoppersAt = (m, t) => m.crowd * periodAt(t).w / TW;
-  // Share of the day's shoppers who have come by the start of tick t.
-  const cumShare = t => { let c = 0; for (const p of CFG.periods) c += p.w * Math.max(0, Math.min(t, p.to) - p.from); return c / TW; };
-  // Pace: are we selling faster or slower than the crowd is arriving? On pace = the last item sells at the bell.
-  // Pace looks ahead: how many could you still sell by 4 PM at this price (counting the shoppers still to come,
-  // lunch rush included)? Too slow = some would be left at the bell. Too fast = even one price higher still sells out.
-  const capacity = (m, notch) => { let c = m.acc; for (let t = m.tick; t < CFG.marketTicks; t++) c += shoppersAt(m, t) * stopAt(notch, t); return Math.floor(c + 1e-9); };
-  function marketPace(s) {
-    const m = s.market; if (!m || !m.start) return null;
-    const cur = capacity(m, m.notch), up = m.notch < 2 ? capacity(m, m.notch + 1) : -1, tol = Math.max(CFG.paceMin, m.start * CFG.paceTol);
-    const leftover = Math.max(0, m.left - cur);
-    let zone, u;
-    if (leftover > 0) { zone = 'slow'; u = -Math.min(1, 0.42 + leftover / (tol * 4)); }
-    else if (up >= m.left) { zone = 'fast'; u = Math.min(1, 0.42 + (up - m.left) / (tol * 4)); }
-    else { zone = 'ok'; const span = Math.max(1, cur - Math.max(up, 0)); u = -0.28 + 0.56 * Math.min(1, (cur - m.left) / span); }
-    // Coach: which single price earns the most from now to the bell (lunch rush included, leftovers wasted)?
-    const earn = k => { let acc = m.acc, sold = m.sold, money = 0; const L = CFG.lever[k];
-      for (let t = m.tick; t < CFG.marketTicks && sold < m.start; t++) { acc += shoppersAt(m, t) * stopAt(k, t); while (acc >= 1 - 1e-9 && sold < m.start) { acc -= 1; money += Math.round(m.items[sold++] * L.mult); } }
-      return money; };
-    const Q = [0, 1, 2].map(earn), q = Q[m.notch]; let rec = m.notch;
-    for (let k = 0; k < 3; k++) if (Q[k] > Q[rec] + Math.max(1, 0.015 * q)) rec = k;
-    const gap = (Q[rec] - q) / Math.max(1, q);
-    if (rec < m.notch) { zone = 'slow'; u = -Math.min(1, 0.42 + gap * 3); }
-    else if (rec > m.notch) { zone = 'fast'; u = Math.min(1, 0.42 + gap * 3); }
-    else { zone = 'ok'; u = Math.max(-0.22, Math.min(0.22, (cur - m.left) / (tol * 4))); }
-    return { zone, u, leftover, cur, up, rec };
+  const perTick = m => m.crowd / T();
+  // Keep the dial at `step` from now to the bell: when does the pile sell out, or how many are left at 4 PM?
+  function forecast(m, step) {
+    if (step == null) step = m.step;
+    let acc = m.acc, left = m.left; const d = perTick(m) * buyShare(step);
+    for (let t = m.tick; t < T(); t++) { acc += d; const k = Math.min(left, Math.floor(acc + 1e-9)); acc -= k; left -= k; if (!left) return { sellsOut: true, tick: t + 1, left: 0 }; }
+    return { sellsOut: false, tick: T(), left };
   }
-  // Advance one tick at the current price. Returns {passers, buyers, money}.
+  // The coach: the highest price that still sells everything by the bell. Recomputed every tick, so it can
+  // suggest raising later in the day once a higher price would still clear the pile.
+  function bestStep(m) {
+    let best = 0;
+    for (let k = 0; k < CFG.priceSteps.length; k++) if (forecast(m, k).left === 0) best = k;
+    return best;
+  }
+  // Everything the market screen shows: forecast at the current price, the advice, and the price tags.
+  function marketAdvice(s) {
+    const m = s.market; if (!m || !m.start || m.done) return null;
+    const f = forecast(m), rec = bestStep(m), cheapest = forecast(m, 0);
+    let say;
+    if (f.left > 0) say = cheapest.left > 0 ? 'cheapest' : 'lower';
+    else if (rec > m.step) say = 'raise';
+    else say = 'keep';
+    return { f, rec, say, cheapestLeft: cheapest.left };
+  }
+  // Advance one tick at the current price. Returns {passers, buyers, money, bought}.
   function marketTick(s) {
-    const m = s.market; if (!m || m.done) return { passers: 0, buyers: 0, money: 0 };
-    const L = CFG.lever[m.notch], d = shoppersAt(m, m.tick);
+    const m = s.market; if (!m || m.done) return { passers: 0, buyers: 0, money: 0, bought: [] };
+    const d = perTick(m);
     m.passAcc += d; const passers = Math.floor(m.passAcc + 1e-9); m.passAcc -= passers;
-    m.acc += d * stopAt(m.notch, m.tick); let buyers = 0, money = 0;
-    while (m.acc >= 1 - 1e-9 && m.left > 0) { m.acc -= 1; m.left--; m.sold++; buyers++; money += Math.round(m.items[m.sold - 1] * L.mult); }
+    m.acc += d * buyShare(m.step); let buyers = 0, money = 0; const bought = [];
+    while (m.acc >= 1 - 1e-9 && m.left > 0) { m.acc -= 1; m.left--; buyers++; const v = Math.round(m.items[m.sold] * multOf(m.step)); money += v; bought.push({ crop: m.crops[m.sold], kind: m.kinds[m.sold], value: v }); m.sold++; }
     m.earned += money; s.cash += money; s.stats.marketSales += money;
     m.tick++;
-    if (m.tick >= CFG.marketTicks || m.left <= 0) closeMarket(s);
-    return { passers, buyers, money };
+    if (m.left === 0 && m.soldOutTick == null) m.soldOutTick = m.tick;
+    if (m.tick >= T() || m.left <= 0) closeMarket(s);
+    return { passers, buyers, money, bought };
   }
   function closeMarket(s) { const m = s.market; m.done = true; s.stats.leftover = m.left; s.phase = 'over'; }
-  function setNotch(s, k) { if (s.market && !s.market.done) s.market.notch = Math.max(0, Math.min(CFG.lever.length - 1, k)); }
-  // Helper line: keep the current price for the rest of the day; when do we sell out, or how many are left at 4 PM?
-  function marketForecast(s, notch) {
-    const m = s.market; if (!m) return null; notch = notch == null ? m.notch : notch;
-    let acc = m.acc, left = m.left;
-    for (let t = m.tick; t < CFG.marketTicks; t++) { acc += shoppersAt(m, t) * stopAt(notch, t); while (acc >= 1 - 1e-9 && left > 0) { acc -= 1; left--; } if (!left) return { sellsOut: true, tick: t + 1, left: 0 }; }
-    return { sellsOut: false, tick: CFG.marketTicks, left };
+  function setStep(s, k) { if (s.market && !s.market.done) s.market.step = Math.max(0, Math.min(CFG.priceSteps.length - 1, k)); }
+  // Pure helpers for planning and scoring (no game state needed).
+  const marketFor = (items, crowd) => ({ tick: 0, left: items.length, start: items.length, items: mixOrder(items), kinds: items.map(() => 'bottle'), crops: items.map(() => 'chili'), step: CFG.startStep, acc: 0, passAcc: 0, earned: 0, sold: 0, crowd, done: !items.length, soldOutTick: null });
+  // Money from keeping one price all day.
+  function constantMoney(items, crowd, step) { const s = { market: marketFor(items, crowd), cash: 0, stats: { marketSales: 0 } }; s.market.step = step; while (!s.market.done) marketTick(s); return s.market.earned; }
+  // Money from following the coach exactly, every tick (optionally `lag` ticks late).
+  function coachMoney(items, crowd, lag = 0) {
+    if (!items.length) return { money: 0, left: 0, soldOutTick: null, moves: 0 };
+    const s = { market: marketFor(items, crowd), cash: 0, stats: { marketSales: 0 } }, m = s.market, q = [];
+    m.step = bestStep(m); let moves = 0;
+    while (!m.done) { q.push(bestStep(m)); const want = q.length > lag ? q[q.length - 1 - lag] : m.step; if (want !== m.step) { moves++; m.step = want; } marketTick(s); }
+    return { money: m.earned, left: m.left, soldOutTick: m.soldOutTick, moves };
   }
-  // Best market money for a pile: tries every price for each part of the day (3^5 plans) with the real tick rules.
-  function bestMarketMoney(items, crowd, wantPlan) {
-    if (!items.length) return wantPlan ? { money: 0, plan: [] } : 0;
-    const v = mixOrder(items), n = v.length, P = CFG.periods, T = CFG.marketTicks;
-    let best = -1, bestPlan = null;
-    const plans = Math.pow(3, P.length);
-    for (let code = 0; code < plans; code++) {
-      const plan = []; let c = code; for (let i = 0; i < P.length; i++) { plan.push(c % 3); c = Math.floor(c / 3); }
-      let acc = 0, sold = 0, money = 0;
-      for (let i = 0; i < P.length && sold < n; i++) { const p = P[i], L = CFG.lever[plan[i]], st = plan[i] === 2 ? p.raise : L.stop, d = crowd * p.w / TW * st;
-        for (let t = p.from; t < p.to && sold < n; t++) { acc += d; while (acc >= 1 - 1e-9 && sold < n) { acc -= 1; money += Math.round(v[sold++] * L.mult); } } }
-      if (money > best) { best = money; bestPlan = plan; }
-    }
-    return wantPlan ? { money: best, plan: bestPlan } : best;
-  }
-  // Money from following the pace meter's advice at once, every tick (the coach).
-  function coachMarketMoney(items, crowd) {
+  // Best money for a pile: the better of the best single price and following the coach.
+  function bestMarketMoney(items, crowd) {
     if (!items.length) return 0;
-    const v = mixOrder(items), s = { market: { tick: 0, left: v.length, start: v.length, items: v, notch: 1, acc: 0, passAcc: 0, earned: 0, sold: 0, crowd, done: false }, cash: 0, stats: { marketSales: 0 } };
-    while (!s.market.done) { s.market.notch += Math.sign(marketPace(s).rec - s.market.notch); marketTick(s); }
-    return s.market.earned;
+    let best = 0; for (let k = 0; k < CFG.priceSteps.length; k++) best = Math.max(best, constantMoney(items, crowd, k));
+    return Math.max(best, coachMoney(items, crowd).money);
   }
-  // Best known market money: the better of the per-period plan search and the coach.
-  const topMarketMoney = (items, crowd) => Math.max(bestMarketMoney(items, crowd), coachMarketMoney(items, crowd));
+  // Evening planning: what would the market earn with the pile so far, and how much more with each ad?
+  function marketPlan(s) {
+    const f = pileForecast(s), ads = adShoppers(s), crowd = crowdFor(f.n, ads), base = bestMarketMoney(f.items, crowd);
+    const gain = {};
+    for (const k of CFG.adOrder) gain[k] = (+s.ads[k] || 0) >= CFG.ads[k].max ? null : Math.round(bestMarketMoney(f.items, crowd + CFG.ads[k].add) - base);
+    const m = marketFor(f.items, crowd);
+    return { n: f.n, crowd, money: Math.round(base), gain, step: f.n ? bestStep(m) : CFG.startStep };
+  }
   const clone = s => JSON.parse(JSON.stringify(s));
+  const tickTime = t => { const mins = 8 * 60 + Math.round(t * 8 * 60 / CFG.marketTicks), h = Math.floor(mins / 60), mm = mins % 60; return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 
-  return { CFG, newGame, clone, ownedCount, nextPlotCost, daysNeeded, plantCost, cratesOf, crateValue, crowdLevel, adShoppers, cumShare, marketPace, tonight, readyDay, pileValue, pileForecast, lastDay,
-    buyPlot, buyUpgrade, buyAd, plant, setKitchen, runDay, newMarket, marketTick, setNotch, marketForecast, bestMarketMoney, coachMarketMoney, topMarketMoney, closeMarket, periodAt, stopAt };
+  return { CFG, newGame, clone, ownedCount, nextPlotCost, daysNeeded, cratesOf, crateValue, crowdLevel, crowdFor, adShoppers, tonight, readyDay, fitsWeek, pileValue, pileForecast, lastDay,
+    buyPlot, buyUpgrade, buyAd, plant, checkout, setKitchen, runDay, newMarket, marketTick, setStep, forecast, bestStep, marketAdvice, buyShare, multOf, mixOrder,
+    constantMoney, coachMoney, bestMarketMoney, marketPlan, closeMarket, tickTime };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
 
@@ -585,13 +712,22 @@ const GL = {
 const GLC = {};
 for (const k in GL) GLC[k] = GL[k].split('|');
 function textW(s, sc = 1) { let w = 0; for (const ch of s.toUpperCase()) { const g = GLC[ch]; w += (g ? g[0].length : 3) + 1; } return (w - 1) * sc; }
-function text(ctx, s, x, y, col, shadow, sc = 1) {
-  s = s.toUpperCase();
-  const draw = (ox, oy, c) => { let cx = x + ox; ctx.fillStyle = c; for (const ch of s) { const g = GLC[ch]; if (!g) { cx += 4 * sc; continue; } for (let j = 0; j < 7; j++) for (let i = 0; i < g[j].length; i++) if (g[j][i] === '#') ctx.fillRect(Math.round(cx + i * sc), Math.round(y + oy + j * sc), sc, sc); cx += (g[0].length + 1) * sc; } };
-  if (shadow) draw(0, sc, shadow);
-  draw(0, 0, col);
+// v7: board text uses the rounded Fredoka font (no pixel font). Layout still uses the old
+// glyph widths (textW), and each label is shrunk to fit that width, so nothing moves.
+const TEXT_FONT = "Fredoka, 'Trebuchet MS', 'Segoe UI', sans-serif";
+function drawLabel(ctx, s, x, y, col, shadow, sc, center) {
+  const box = textW(s, sc); s = String(s).toUpperCase();
+  const wt = sc >= 2 ? 700 : 600; let px = (sc >= 2 ? 10.6 : 9.8) * sc;
+  ctx.save(); ctx.font = `${wt} ${px}px ${TEXT_FONT}`;
+  let mw = ctx.measureText(s).width; const room = sc >= 2 ? box + sc : box - 1;
+  if (mw > room) { px *= room / mw; ctx.font = `${wt} ${px}px ${TEXT_FONT}`; mw = ctx.measureText(s).width; }
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  const lx = center ? x + (box - mw) / 2 : x, by = y + 3.5 * sc + px * 0.35;
+  if (shadow) { ctx.fillStyle = shadow; ctx.fillText(s, lx, by + Math.max(0.6, 0.8 * sc)); }
+  ctx.fillStyle = col; ctx.fillText(s, lx, by); ctx.restore();
 }
-function textC(ctx, s, cx, y, col, shadow, sc = 1) { text(ctx, s, Math.round(cx - textW(s, sc) / 2), y, col, shadow, sc); }
+function text(ctx, s, x, y, col, shadow, sc = 1) { drawLabel(ctx, s, x, y, col, shadow, sc, false); }
+function textC(ctx, s, cx, y, col, shadow, sc = 1) { drawLabel(ctx, s, cx - textW(s, sc) / 2, y, col, shadow, sc, true); }
 // ---- page shell / loop ----
 const Shell = {
   start(scene) {
@@ -625,26 +761,37 @@ const PLANT_ROWS = {
   sprout: ['.h...h.', '.lm.ml.', '..mlm..', '...s...', '..bsb..'],
   seed: ['.bbb.', 'bbbbb'],
   jal1: ['...h.....', '..hlm.h..', '.lmmlhlm.', 'lmdmmlmd.', '.dmdsmdl.', '...dsd...', '...bsb...'],
-  jal2: ['....hh....', '...hlmh...', '.h..ms..h.', '.lm.ms.ml.', '..lmsslm..', '.hl.ms.lh.', '.lmm.s.mm.', '..dm.s.d..', '....dsd...', '.....s....', '....bsb...'],
-  jal3: ['....hh....', '...hlmh...', '.h..ms..h.', '.lm.ms.ml.', '.plmsslmp.', '.pqlms.lqp', '.Pmm.s.mmP', '..dmpspd..', '....pspP..', '.....s....', '....bsb...'],
   corn1: ['..h...h..', '.hlm.hlm.', 'lmmlmmlml', '.dmdsmdm.', '..ddsdd..', '...bsb...'],
-  corn2: ['....h.h....', '...hlmlh...', '.h.lmsml.h.', '.lm.msm.ml.', '..lmlslml..', '.hl.msm.lh.', '.lmm.s.mml.', '..dm.s.md..', '....dsd....', '.....s.....', '....bsb....'],
-  corn3: ['....h.h....', '...hlmlh...', '.qp.msm.qp.', '.pP.msm.pP.', '..lmqpsml..', '.hl.pPm.lh.', '.lmm.s.qp..', '..dm.s.pP..', '....dsd....', '.....s.....', '....bsb....'],
   chili1: ['..h.h....', '.hlmlh.h.', 'hlmmlmhlm', 'lmdmmlmdl', '.dmdsmdm.', '..ddsdd..', '...bsb...'],
-  chili2: ['...h...h...', '..hlm.hlm..', '...lmslm...', '.h..msm..h.', '.lmw.s.wml.', '..lmlsllm..', '.h..msm..h.', '.lmd.s.dml.', '..dm.s.md..', '....dsd....', '.....s.....', '....bsb....'],
-  chili3: ['...h...h...', '..hlm.hlm..', '..pqmslmp..', '.hpp.smqp..', '.lpm.s.pPl.', '..lmpsplm..', '.hqp.s.qph.', '.lpP.s.Ppl.', '..dm.s.md..', '....dsd....', '.....s.....', '....bsb....'],
+  // Jalapeno: short, fat, blunt pods
+  jalP: ['....hh....', '...hlmh...', '.h.lmsml..', '.lm.ms.mh.', '.qp.ms.qp.', '.pp.ss.pp.', '.pP.s..pP.', '.PP.s..PP.', '..dmsmd...', '....s.....', '....bsb...'],
+  // Habanero: round, wrinkled lanterns
+  cornP: ['....h.h....', '...hlmlh...', '.h.lmsml.h.', '.qpq.s.qpq.', 'pqpPps.pPpp', '.pPp.s.ppP.', '..P..s..P..', '..lmsslm...', '..dm.s.md..', '....dsd....', '.....s.....', '....bsb....'],
+  // Chili: long, thin, curved pods
+  chiliP: ['...h...h...', '..hlm.hlm..', '..lmmslmm..', '.q..msm..q.', '.p.lmsml.p.', '.p..msm..p.', '.pq..s..qp.', '..p..s..p..', '..P.dsd.P..', '...P.s.P...', '.....s.....', '....bsb....'],
 };
 const PLANT_SPR = {};
+// pod colours as the pepper ripens: green -> turning -> ripe
+const POD = {
+  green: { P: '#1d5a1a', p: '#3a9a2c', q: '#8fd76a' },
+  jal: { P: '#123f16', p: '#25722a', q: '#6cc05a' },
+  cornT: { P: '#9a7a10', p: '#e8c23a', q: '#fff08a' }, corn: { P: '#b5520e', p: '#f08a1c', q: '#ffc070' },
+  chiliT: { P: '#4a1a12', p: '#8a2a1c', q: '#c0503a' }, chili: { P: '#8a1a16', p: '#dd3428', q: '#ff9a6a' },
+};
 function buildPlants() {
   const mkS = (key, pal) => outline(spr(PLANT_ROWS[key], pal));
   for (const t of ['jal', 'corn', 'chili']) {
     PLANT_SPR[t] = { seed: mkS('seed', PAL_PLANT[t]), sprout: mkS('sprout', PAL_PLANT[t]) };
   }
-  PLANT_SPR.jal.s1 = mkS('jal1', PAL_PLANT.jal); PLANT_SPR.jal.s2 = mkS('jal2', PAL_PLANT.jal); PLANT_SPR.jal.s3 = mkS('jal3', PAL_PLANT.jal);
-  PLANT_SPR.corn.s1 = mkS('corn1', PAL_PLANT.corn); PLANT_SPR.corn.s2 = mkS('corn2', PAL_PLANT.corn); PLANT_SPR.corn.s3 = mkS('corn3', PAL_PLANT.corn);
-  PLANT_SPR.chili.s1 = mkS('chili1', PAL_PLANT.chili); PLANT_SPR.chili.s2 = mkS('chili2', PAL_PLANT.chili); PLANT_SPR.chili.s3 = mkS('chili3', PAL_PLANT.chili);
+  for (const t of ['jal', 'corn', 'chili']) {
+    const S = PLANT_SPR[t], pods = t + 'P', withP = c => Object.assign({}, PAL_PLANT[t], c);
+    S.s1 = mkS(t + '1', PAL_PLANT[t]);
+    S.s2 = mkS(pods, withP(POD.green));
+    S.st = mkS(pods, withP(t === 'jal' ? POD.green : POD[t + 'T']));
+    S.s3 = mkS(pods, withP(POD[t]));
+  }
 }
-function plantSprite(type, g) { const S = PLANT_SPR[type]; if (g < 0.12) return S.seed; if (g < 0.32) return S.sprout; if (g < 0.6) return S.s1; if (g < 1) return S.s2; return S.s3; }
+function plantSprite(type, g) { const S = PLANT_SPR[type]; if (g < 0.12) return S.seed; if (g < 0.32) return S.sprout; if (g < 0.5) return S.s1; if (g < 0.8) return S.s2; if (g < 1) return S.st; return S.s3; }
 // draw sprite with base at (x,y) centred, swaying top
 function drawSway(ctx, s, x, y, sway) {
   const h = s.height, w = s.width, x0 = Math.round(x - w / 2), y0 = Math.round(y - h);
@@ -690,6 +837,8 @@ function person(o, dir, frame, act) {
   if (d === 'D') { r(ox + 3, by + 3, 1, 4, o.hair); r(ox + 11, by + 3, 1, 4, o.hair); r(ox + 4, by + 2, 7, 2, o.hair); P(x, ox + 5, by + 5, '#2a1a1a'); P(x, ox + 9, by + 5, '#2a1a1a'); P(x, ox + 5, by + 6, '#e88a78'); P(x, ox + 9, by + 6, '#e88a78'); if (o.long) { r(ox + 3, by + 7, 1, 3, o.hair); r(ox + 11, by + 7, 1, 3, o.hair); } }
   else if (d === 'U') { r(ox + 3, by + 2, 9, 6, o.hair); if (o.long) r(ox + 4, by + 8, 7, 3, o.hair); }
   else { r(ox + 3, by + 2, 5, 6, o.hair); P(x, ox + 9, by + 5, '#2a1a1a'); P(x, ox + 11, by + 6, o.skin); P(x, ox + 9, by + 6, '#e88a78'); if (o.long) r(ox + 3, by + 7, 2, 4, o.hair); }
+  // curly puffs (two big round puffs of hair)
+  if (o.puffs) { const hl = light(o.hair); if (d === 'R') { r(ox + 0, by - 1, 5, 5, o.hair); r(ox + 1, by - 2, 3, 1, o.hair); P(x, ox + 1, by, hl); } else { r(ox + 0, by - 1, 5, 5, o.hair); r(ox + 1, by - 2, 3, 1, o.hair); r(ox + 10, by - 1, 5, 5, o.hair); r(ox + 11, by - 2, 3, 1, o.hair); P(x, ox + 1, by, hl); P(x, ox + 11, by, hl); } r(ox + 4, by + 1, 7, 2, o.hair); }
   // hat
   if (o.hat) {
     r(ox + 0, by + 2, 15, 2, o.hat); r(ox + 0, by + 3, 15, 1, shade(o.hat)); r(ox + 4, by - 2, 7, 4, o.hat); r(ox + 5, by - 2, 4, 1, light(o.hat)); r(ox + 4, by + 1, 7, 1, o.band);
@@ -713,7 +862,7 @@ function chicken(peck, col) {
 }
 // ---- ui helpers ----
 function woodPanel(ctx, x, y, w, h, pal) {
-  const p = pal || { o: '#2a1410', d: '#5c321e', m: '#7c4628', l: '#9c5e36', h: '#c4844f', n: '#d9b07a' };
+  const p = pal || { o: '#0c2326', d: '#123a3d', m: '#1f5458', l: '#2f6f72', h: '#4f9a98', n: '#ffc83d' };   // UI panels: deep teal, not brown
   R(ctx, x + 1, y, w - 2, h, p.o); R(ctx, x, y + 1, w, h - 2, p.o);
   R(ctx, x + 1, y + 1, w - 2, h - 2, p.d);
   R(ctx, x + 2, y + 2, w - 4, h - 4, p.m);
@@ -740,17 +889,27 @@ const ICONS = {
   wheel: [['..www..', '.w.w.w.', 'w..w..w', 'wwwhwww', 'w..w..w', '.w.w.w.', '..www..'], { w: '#9c5e36', h: '#f2c53d' }],
   town: [['...r....', '..rrr...', '.rrrrr..', 'rrrrrrr.', '.wwwww..', '.wdwqw..', '.wdwww..'], { r: '#dd3428', w: '#f1d9a6', d: '#7c4628', q: '#5fb2c8' }],
   tent: [['...r...', '..rwr..', '.rwrwr.', 'rwrwrwr', '.d...d.', '.d...d.'], { r: '#dd3428', w: '#fbecc8', d: '#7c4628' }],
-  chili: [['....s', '...s.', '.rr..', 'rqr..', 'rr...', 'r....'], { r: '#dd3428', q: '#ff9a6a', s: '#3a7231' }],
-  jal: [['...s', '..s.', '.gg.', 'gqg.', 'gg..', 'g...'], { g: '#2f8a2c', q: '#8fd76a', s: '#3a7231' }],
-  corn: [['..s', '.s.', 'ppp', 'pqp', 'ppp', '.P.'], { p: '#f08a1c', q: '#ffc070', P: '#b5520e', s: '#3a7231' }],
+  chili: [['......s', '.....s.', '....rr.', '...rq..', '..rr...', '.rr....', 'rr.....', 'r......'], { r: '#dd3428', q: '#ff9a6a', s: '#3a7231' }],
+  jal: [['..s.', '.ss.', 'gggg', 'gqgg', 'gqgg', 'gggg', 'gggG', '.GG.'], { g: '#2f8a2c', q: '#8fd76a', G: '#1d5a1a', s: '#5a8a2a' }],
+  corn: [['..s..', '.sss.', 'pqpPp', 'pqppP', 'ppPpp', '.pPp.', '..P..'], { p: '#f08a1c', q: '#ffc070', P: '#b5520e', s: '#3a7231' }],
+  flame: [['..r..', '.rr..', '.ryr.', 'ryyr.', 'ryqyr', 'ryqyr', '.rrr.'], { r: '#dd3428', y: '#f2a53d', q: '#ffe17a' }],
+  flameOff: [['..r..', '.rr..', '.rrr.', 'rrrr.', 'rrrrr', 'rrrrr', '.rrr.'], { r: '#b89a7a' }],
   person: [['.hh.', 'hssh', '.ss.', 'bbbb', 'bbbb', '.p.p'], { h: '#2b1a14', s: '#c98a5e', b: '#3f8fae', p: '#5a4a6e' }],
   drop: [['..b..', '.bbb.', 'bbqbb', 'bbbbb', '.bbb.'], { b: '#3f8fae', q: '#bfe8f0' }],
   plot: [['ddddddd', 'dsdsdsd', 'ddddddd', 'dsdsdsd', 'ddddddd'], { d: '#85492c', s: '#4b8a2e' }],
-  bottle: [['.k.', '.g.', 'rrr', 'rwr', 'rwr', 'rrr', 'RRR'], { k: '#7c4628', g: '#a8322a', r: '#dd3428', w: '#fff0c8', R: '#8a1a16' }],
+  bottle: [['.k.', '.g.', 'rrr', 'rwr', 'rfr', 'rrr', 'RRR'], { k: '#7c4628', g: '#a8322a', r: '#dd3428', w: '#fff0c8', f: '#f2a53d', R: '#8a1a16' }],
+  bottle_jal: [['.k.', '.g.', 'rrr', 'rwr', 'rfr', 'rrr', 'RRR'], { k: '#7c4628', g: '#2a6a22', r: '#3a9a2c', w: '#fff0c8', f: '#dd3428', R: '#1d5a1a' }],
+  bottle_corn: [['.k.', '.g.', 'rrr', 'rwr', 'rfr', 'rrr', 'RRR'], { k: '#7c4628', g: '#b5520e', r: '#f08a1c', w: '#fff0c8', f: '#dd3428', R: '#9a4a0e' }],
+  bottle_chili: [['.k.', '.g.', 'rrr', 'rwr', 'rfr', 'rrr', 'RRR'], { k: '#7c4628', g: '#a8322a', r: '#dd3428', w: '#fff0c8', f: '#f2c53d', R: '#8a1a16' }],
+  // big label bottle for the page (sauce name card)
+  bigbottle: [['..kk..', '..kk..', '..gg..', '.rrrr.', 'rrrrrr', 'rwwwwr', 'rwfwwr', 'rwffwr', 'rwwwwr', 'rrrrrr', 'RRRRRR'], { k: '#7c4628', g: '#a8322a', r: '#dd3428', w: '#fff0c8', f: '#f2a53d', R: '#8a1a16' }],
   bolt: [['..yy', '.yy.', 'yyyy', '.yy.', 'yy..'], { y: '#f2c53d' }],
 };
 const ICON = {};
 function buildIcons() { for (const k in ICONS) ICON[k] = outline(spr(ICONS[k][0], ICONS[k][1])); }
+
+// tiny 3x5 flame for heat (1 to 3 per pepper)
+function tinyFlame(ctx, x, y) { R(ctx, x + 1, y, 1, 1, '#2a1410'); R(ctx, x, y + 1, 3, 4, '#2a1410'); P(ctx, x + 1, y + 1, '#dd3428'); R(ctx, x, y + 2, 3, 2, '#dd3428'); P(ctx, x + 1, y + 3, '#f2c53d'); R(ctx, x, y + 4, 3, 1, '#f2a53d'); }
 
 const BAYER4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 // ===== Artboard A: "Fuego Sunset" top-down farm =====
@@ -1468,6 +1627,27 @@ const F = Object.assign(Object.create(A), {
     for (const px of [4]) { R(x, px, wy + wh - 7, 5, 5, '#b5582e'); R(x, px, wy + wh - 7, 5, 1, '#d9784a'); R(x, px + 2, wy + wh - 12, 1, 5, '#5f9a5a'); R(x, px + 1, wy + wh - 10, 1, 3, '#5f9a5a'); R(x, px + 3, wy + wh - 9, 1, 2, '#5f9a5a'); P(x, px + 2, wy + wh - 13, '#ff6a8a'); }
     return outline(c);
   },
+  SCARE: [268, 90],
+  POTS: [[112, 147, 'chili'], [124, 148, 'agave'], [136, 147, 'jal'], [174, 147, 'corn']],
+  drawScarecrow(ctx, x, y, T) {
+    this.cshadow(ctx, x, y - 1, 12, 0.28);
+    const sw = Math.round(Math.sin(T * 1.3) * 0.6);
+    R(ctx, x, y - 20, 2, 20, '#7c4628'); R(ctx, x - 8, y - 16, 18, 2, '#7c4628');           // post and arms
+    R(ctx, x - 4, y - 16, 10, 9, '#2a1410'); R(ctx, x - 3, y - 15, 8, 7, '#c0392b');          // poncho
+    for (let i = 0; i < 8; i += 2) P(ctx, x - 3 + i, y - 12, '#f2c53d'); for (let i = 1; i < 8; i += 2) P(ctx, x - 3 + i, y - 10, '#2f8a8a');
+    R(ctx, x - 9 + sw, y - 16, 2, 3, '#e8c86a'); R(ctx, x + 9 + sw, y - 16, 2, 3, '#e8c86a');  // straw hands
+    R(ctx, x - 2, y - 23, 6, 7, '#2a1410'); R(ctx, x - 1, y - 22, 4, 5, '#e8d0a0'); P(ctx, x, y - 20, '#2a1410'); P(ctx, x + 2, y - 20, '#2a1410'); R(ctx, x, y - 18, 3, 1, '#b5352a');
+    // sombrero: wide brim, tall crown, red band
+    R(ctx, x - 8, y - 24, 18, 2, '#2a1410'); R(ctx, x - 7, y - 24, 16, 1, '#e8c46a'); R(ctx, x - 3, y - 29, 8, 5, '#2a1410'); R(ctx, x - 2, y - 28, 6, 4, '#d9b25a'); R(ctx, x - 2, y - 25, 6, 1, '#dd3428'); R(ctx, x - 1, y - 28, 4, 1, '#f2d78a');
+  },
+  drawPot(ctx, x, y, plant) {
+    this.cshadow(ctx, x, y - 1, 8, 0.25);
+    R(ctx, x - 4, y - 6, 9, 2, '#2a1410'); R(ctx, x - 3, y - 4, 7, 5, '#2a1410');
+    R(ctx, x - 3, y - 6, 7, 2, '#d9784a'); R(ctx, x - 2, y - 4, 5, 4, '#b5582e'); P(ctx, x - 2, y - 4, '#d9784a');
+    if (plant === 'agave') { for (const [a, b] of [[-3, -10], [-1, -12], [1, -11], [3, -9], [0, -9]]) R(ctx, x + a, y + b, 1, -b - 6, '#5f9a7a'); return; }
+    R(ctx, x - 3, y - 11, 7, 5, '#3a7231'); R(ctx, x - 2, y - 12, 5, 1, '#5a9c3c'); P(ctx, x - 1, y - 10, '#93c95a');
+    const c = { chili: '#dd3428', jal: '#2f8a2c', corn: '#f08a1c' }[plant]; P(ctx, x - 2, y - 8, c); P(ctx, x + 2, y - 9, c); P(ctx, x + 2, y - 8, c); P(ctx, x, y - 7, c);
+  },
   makeCoop() {
     const [c, x] = mk(30, 28);
     // body
@@ -1479,17 +1659,20 @@ const F = Object.assign(Object.create(A), {
     R(x, 11, 16, 8, 10, '#3a2216'); R(x, 12, 17, 6, 9, '#2a1410'); R(x, 12, 26, 6, 2, '#9c5e36');
     // nest window
     R(x, 4, 15, 4, 3, '#2a1410'); P(x, 5, 16, '#f6efe0'); R(x, 22, 15, 4, 3, '#2a1410');
+    // strings of drying chilies hanging from the roof edge
+    for (const rx of [8, 20, 26]) { P(x, rx + 1, 13, '#8a6a3a'); for (let j = 0; j < 5; j++) { const col = j % 3 === 2 ? '#8a1a16' : j % 2 ? '#dd3428' : '#c42a20'; R(x, rx + (j % 2), 14 + j * 2, 2, 2, col); } P(x, rx + 1, 24, '#3a7231'); }
     return outline(c);
   },
-  makeStand2() {
+  makeStand2(col, dk) {
+    col = col || '#dd3428'; dk = dk || '#8a1a16';
     const [c, x] = mk(46, 32);
     R(x, 2, 6, 3, 25, '#5c321e'); R(x, 41, 6, 3, 25, '#5c321e'); R(x, 2, 6, 1, 25, '#9c5e36'); R(x, 41, 6, 1, 25, '#9c5e36');
-    for (let i = 0; i < 46; i++) { const s = Math.floor(i / 6) % 2; R(x, i, 0, 1, 7, s ? '#fbecc8' : '#dd3428'); P(x, i, 7, s ? '#d9b47c' : '#8a1a16'); }
-    for (let i = 0; i < 46; i += 6) { R(x, i, 8, 6, 1, Math.floor(i / 6) % 2 ? '#fbecc8' : '#dd3428'); R(x, i + 1, 9, 4, 1, Math.floor(i / 6) % 2 ? '#fbecc8' : '#dd3428'); }
-    R(x, 0, 0, 46, 1, '#8a1a16');
+    for (let i = 0; i < 46; i++) { const s = Math.floor(i / 6) % 2; R(x, i, 0, 1, 7, s ? '#fbecc8' : col); P(x, i, 7, s ? '#d9b47c' : dk); }
+    for (let i = 0; i < 46; i += 6) { R(x, i, 8, 6, 1, Math.floor(i / 6) % 2 ? '#fbecc8' : col); R(x, i + 1, 9, 4, 1, Math.floor(i / 6) % 2 ? '#fbecc8' : col); }
+    R(x, 0, 0, 46, 1, dk);
     R(x, 4, 21, 38, 10, '#9c5e36'); R(x, 4, 21, 38, 2, '#c4844f'); R(x, 4, 30, 38, 1, '#5c321e'); for (let i = 8; i < 42; i += 9) R(x, i, 23, 1, 7, '#7c4628');
     // produce baskets on counter
-    for (const [bx, col] of [[8, '#2f8a2c'], [19, '#f2c53d'], [30, '#dd3428']]) { R(x, bx, 18, 8, 3, '#b5793d'); R(x, bx, 18, 8, 1, '#d99a55'); for (let i = 0; i < 4; i++) P(x, bx + 1 + i * 2, 17, col); P(x, bx + 3, 16, col); }
+    for (const [bx, col] of [[8, '#2f8a2c'], [19, '#f08a1c'], [30, '#dd3428']]) { R(x, bx, 18, 8, 3, '#b5793d'); R(x, bx, 18, 8, 1, '#d99a55'); for (let i = 0; i < 4; i++) P(x, bx + 1 + i * 2, 17, col); P(x, bx + 3, 16, col); }
     R(x, 6, 11, 34, 7, '#f1d9a6'); R(x, 6, 11, 34, 1, '#fbecc8'); R(x, 6, 17, 34, 1, '#b07a4a');
     return outline(c);
   },
@@ -1579,8 +1762,7 @@ const F = Object.assign(Object.create(A), {
     return [255, 255, 255];
   },
   draw(ctx0, T) {
-    if (!this.wc) this.wc = mk(W, H); const [wc, wx] = this.wc; this.drawWorld(wx, T);
-    ctx0.drawImage(wc, 0, 0);
+    this.drawWorld(ctx0, T); // v7: straight onto the high-res board so sign text stays sharp
     const L = this.LOOP, t = this.tOf(T), f = t / L; this.drawUI(ctx0, t, f, T);
   },
   drawWorld(ctx, T) {
@@ -1608,6 +1790,8 @@ const F = Object.assign(Object.create(A), {
     this.drawCoopYard(ctx, D, T);
     D.push({ y: 168, d: () => this.drawTownEdge(ctx, T) });
     D.push({ y: 46, d: () => { this.cshadow(ctx, 270, 44, 14); this.drawTree2(ctx, this.tree2, 270, 46, T + 2); } });
+    D.push({ y: this.SCARE[1], d: () => this.drawScarecrow(ctx, this.SCARE[0], this.SCARE[1], T) });
+    for (const [px, py, plant] of this.POTS) D.push({ y: py, d: () => this.drawPot(ctx, px, py, plant) });
     for (const [bx, by] of [[86, 104], [78, 166], [60, 112], [270, 150]]) D.push({ y: by, d: () => { this.cshadow(ctx, bx, by - 2, 18, 0.25); ctx.drawImage(this.bush.img, bx - 12, by - 17); } });
     for (const [jx, jy] of [[342, 112], [118, 168], [96, 36]]) D.push({ y: jy, d: () => { this.cshadow(ctx, jx, jy - 1, 10); ctx.drawImage(this.juniper, jx - 8, jy - 18); } });
     for (const [ax, ay] of [[150, 165], [6, 168]]) D.push({ y: ay, d: () => { this.cshadow(ctx, ax, ay - 1, 9, 0.22); ctx.drawImage(this.agave, ax - 5, ay - 8); } });
@@ -1634,11 +1818,7 @@ const F = Object.assign(Object.create(A), {
   drawOwner(ctx, ow, T) {
     this.cshadow(ctx, ow.x, ow.y + 1, 11, 0.32);
     const rx = Math.round(ow.x), ry = Math.round(ow.y) + 2;
-    const rc = Math.floor(T * 4) % 2 ? '#f2c53d' : '#ffe17a'; R(ctx, rx - 5, ry - 3, 11, 1, '#5e2a10'); R(ctx, rx - 7, ry - 2, 15, 1, '#5e2a10'); R(ctx, rx - 7, ry + 2, 15, 1, '#5e2a10'); R(ctx, rx - 5, ry + 3, 11, 1, '#5e2a10'); R(ctx, rx - 8, ry - 1, 1, 3, '#5e2a10'); R(ctx, rx + 8, ry - 1, 1, 3, '#5e2a10');
-    R(ctx, rx - 5, ry - 2, 11, 1, rc); R(ctx, rx - 7, ry - 1, 2, 3, rc); R(ctx, rx + 6, ry - 1, 2, 3, rc); R(ctx, rx - 5, ry + 2, 11, 1, rc);
     drawPerson(ctx, this.ownerO, ow.x, ow.y, ow.dir, ow.frame, ow.act);
-    const b = Math.round(Math.sin(T * 5) * 1.5); const mx = rx, my = Math.round(ow.y) - 40 + b;
-    const ay = my + 4; R(ctx, mx - 4, ay, 9, 1, '#5e2a10'); R(ctx, mx - 4, ay + 1, 9, 2, '#f2c53d'); R(ctx, mx - 5, ay + 1, 1, 2, '#5e2a10'); R(ctx, mx + 5, ay + 1, 1, 2, '#5e2a10'); R(ctx, mx - 3, ay + 3, 7, 1, '#f2c53d'); R(ctx, mx - 2, ay + 4, 5, 1, '#f2c53d'); R(ctx, mx - 1, ay + 5, 3, 1, '#f2c53d'); P(ctx, mx, ay + 6, '#f2c53d'); R(ctx, mx - 3, ay + 1, 3, 1, '#fff0a0'); for (const [a, b] of [[-4, 3], [4, 3], [-3, 4], [3, 4], [-2, 5], [2, 5], [-1, 6], [1, 6], [0, 7]]) P(ctx, mx + a, ay + b, '#5e2a10');
   },
   drawWorker(ctx, wk, s, T) {
     this.cshadow(ctx, s.x, s.y + 1, 11, 0.3);
@@ -1709,14 +1889,16 @@ const F = Object.assign(Object.create(A), {
     }
   },
   drawStake(ctx, p, t, T, f) {
-    // crop sign with growth pips: one pip per growing day (jal 1, corn 2, chili 3)
-    const days = { jal: 1, corn: 2, chili: 3 }[p.type];
+    // crop sign with growth pips: one pip per heat level (chili 1, jalapeno 2, habanero 3)
+    const days = Core.CFG.crops[p.type].heat;
     const gs = p.plants.map(pl => this.plantGrowth(p, pl, t)); const ripe = gs.filter(g => g >= 1).length;
     const avg = gs.reduce((a, b) => a + Math.max(0, b), 0) / gs.length;
     const sx = p.x - 9, sy = p.y - 6;
     R(ctx, sx + 5, sy + 8, 2, 8, '#5c321e'); this.cshadow(ctx, sx + 6, sy + 15, 6, 0.3);
-    const pw = 13 + days * 6; paper(ctx, sx, sy, pw, 13);
+    const pw = 15 + days * 10; paper(ctx, sx, sy, pw, 13);
+    for (let h = 0; h < days; h++) tinyFlame(ctx, sx + 12 + days * 6 + h * 4, sy + 4);
     ctx.drawImage(ICON[p.type], sx + 3 + (p.type === 'corn' ? 1 : 0), sy + 2);
+    // heat: one to three little flames on top of the sign
     const filled = ripe >= 4 ? days : Math.min(days - 1, Math.floor(avg * days));
     for (let d = 0; d < days; d++) { const px = sx + 12 + d * 6, py = sy + 4; const on = d < filled; const fc = on ? (ripe >= 4 ? '#ffd23a' : '#4ed82e') : '#7c5a3a'; R(ctx, px + 1, py, 3, 1, '#4a2418'); R(ctx, px, py + 1, 5, 3, '#4a2418'); R(ctx, px + 1, py + 4, 3, 1, '#4a2418'); R(ctx, px + 1, py + 1, 3, 3, fc); if (on) P(ctx, px + 1, py + 1, ripe >= 4 ? '#fff6c0' : '#a8ec80'); }
     if (ripe >= 4 && f < 0.74) {
@@ -1724,7 +1906,7 @@ const F = Object.assign(Object.create(A), {
       for (let i = -2; i < p.w + 2; i += 2) { P(ctx, p.x + i, p.y - 2, '#fff1a0'); P(ctx, p.x + i + 1, p.y + p.h + 1, '#fff1a0'); }
       for (let j = -2; j < p.h + 2; j += 2) { P(ctx, p.x - 2, p.y + j, '#fff1a0'); P(ctx, p.x + p.w + 1, p.y + j + 1, '#fff1a0'); }
       ctx.globalAlpha = 1;
-      const by = p.y - 11 + Math.round(Math.sin(T * 3) * 1); paper(ctx, p.x + p.w / 2 - 6, by, 34, 11, { o: '#2a1410', e: '#2f7a2a', m: '#e8f8c8', l: '#ffffff', s: '#b8d898' }); text(ctx, 'READY', p.x + p.w / 2 - 2, by + 2, '#2f6a22');
+      (this._ready || (this._ready = [])).push([p.x + p.w / 2, p.y + p.h / 2 - 6 + Math.round(Math.sin(T * 3 + p.k) * 1)]); // drawn on top of the plants in drawUI
     }
     if (this.choice === 'field' && p.k === this.fieldPlot && f > 0.06 && f < 0.72) { const ph = (T % 5) / 5; if (ph < 0.4) { ctx.globalAlpha = 1 - ph / 0.4; ctx.drawImage(ICON.hoe, p.x + 14, p.y + 4 - ph * 30); text(ctx, '+1', p.x + 24, p.y + 4 - ph * 30, '#fff4d0', '#4a2418'); ctx.globalAlpha = 1; } } if (false) { const pu = Math.floor(T * 3) % 2; const c = pu ? '#fff1a0' : '#f2c53d'; for (const [cx, cy, dx, dy] of [[p.x - 3, p.y - 3, 1, 1], [p.x + p.w + 2, p.y - 3, -1, 1], [p.x - 3, p.y + p.h + 2, 1, -1], [p.x + p.w + 2, p.y + p.h + 2, -1, -1]]) { R(ctx, Math.min(cx, cx + dx * 5), cy, 6, 1, c); R(ctx, cx, Math.min(cy, cy + dy * 5), 1, 6, c); } }
   },
@@ -1763,7 +1945,12 @@ const F = Object.assign(Object.create(A), {
   },
   roadside(ctx, D, T, f) {
     // mailbox at the lane mouth
-    D.push({ y: 170, d: () => { const x = 192, y = 170; this.cshadow(ctx, x + 1, y - 1, 8); R(ctx, x, y - 10, 2, 10, '#5c321e'); R(ctx, x - 4, y - 16, 10, 7, '#2f7a8a'); R(ctx, x - 4, y - 16, 10, 1, '#5ab0b8'); R(ctx, x - 4, y - 10, 10, 1, '#1f4a5a'); R(ctx, x + 6, y - 17, 1, 5, '#5c321e'); R(ctx, x + 6, y - 17, 3, 2, '#d8312a'); } });
+    D.push({ y: 170, d: () => { const x = 192, y = 170; this.cshadow(ctx, x + 1, y - 1, 8); R(ctx, x, y - 10, 2, 10, '#5c321e');
+      // a red chili pepper mailbox: rounded body, green stem cap, little door
+      R(ctx, x - 5, y - 16, 11, 6, '#2a1410'); R(ctx, x - 4, y - 17, 10, 8, '#2a1410'); R(ctx, x + 6, y - 15, 2, 4, '#2a1410');
+      R(ctx, x - 4, y - 16, 10, 6, '#dd3428'); R(ctx, x + 6, y - 14, 1, 3, '#dd3428'); R(ctx, x - 4, y - 16, 10, 1, '#ff7a5a'); R(ctx, x - 4, y - 11, 10, 1, '#8a1a16');
+      R(ctx, x - 7, y - 15, 3, 4, '#3a7231'); P(ctx, x - 8, y - 14, '#5a9c3c'); R(ctx, x - 1, y - 15, 1, 3, '#8a1a16');
+      R(ctx, x + 3, y - 20, 1, 5, '#5c321e'); R(ctx, x + 3, y - 20, 3, 2, '#f2c53d'); } });
     // TOWN signpost at the road's east end
     D.push({ y: 172, d: () => { const x = 326, y = 172; this.cshadow(ctx, x + 1, y - 1, 8); R(ctx, x, y - 22, 2, 22, '#5c321e'); R(ctx, x - 4, y - 22, 28, 9, '#9c5e36'); R(ctx, x - 4, y - 22, 28, 1, '#c4844f'); R(ctx, x + 24, y - 21, 1, 7, '#9c5e36'); R(ctx, x + 25, y - 20, 1, 5, '#9c5e36'); R(ctx, x + 26, y - 19, 1, 3, '#9c5e36'); text(ctx, 'TOWN', x - 1, y - 21, '#fff4d0');
       if (this.choice === 'town' && f > 0.06 && f < 0.75) { const w = Math.round(Math.sin(T * 4) * 1); R(ctx, x + 2, y - 12, 14, 7, '#d8312a'); R(ctx, x + 16 + w, y - 11, 2, 5, '#d8312a'); R(ctx, x + 2, y - 12, 14, 1, '#ff7a5a'); text(ctx, '+', x + 6, y - 12, '#fff4d0'); } } });
@@ -1785,7 +1972,7 @@ const F = Object.assign(Object.create(A), {
   },
   drawStand(ctx, t, T, f) {
     const sx = 199, sy = 138; ctx.drawImage(this.stand, sx, sy);
-    textC(ctx, 'PICKUP', sx + 24, sy + 12, '#4a2418');
+    if (this.mode !== 'market' && this.mode !== 'over') textC(ctx, 'FUEGO', sx + 24, sy + 12, '#4a2418');
     const n = this.crateCount(t);
     const POS = []; for (const [cnt, oy] of [[3, 0], [2, 1], [1, 2]]) for (let q = 0; q < cnt; q++) POS.push([sx + 48 + q * 9 + oy * 4.5, sy + 24 - oy * 6]);
     for (let i = 0; i < Math.min(n, POS.length); i++) { const cx = Math.round(POS[i][0]), cy = POS[i][1]; ctx.drawImage(ICON.crate, cx, cy); const c = this.crates[i] || this.crates[this.crates.length - 1]; const col = c ? { jal: '#2f8a2c', corn: '#f08a1c', chili: '#dd3428' }[c.type] : '#dd3428'; R(ctx, cx + 2, cy + 1, 7, 1, col); P(ctx, cx + 3, cy, col); P(ctx, cx + 7, cy, col); }
@@ -1881,11 +2068,12 @@ const F = Object.assign(Object.create(A), {
 const G = Object.assign(Object.create(F), {
   clock: 0.66 * 72, mode: 'title', fieldPlot: -1, sprinkled: [], sel: -1, hover: -1, noCrew: [], noCart: false,
   payPer: {}, cashStart: 0, marketStock: 0, onPlotClick: null, walkers: [], bottles: 0, kitchen: false,
-  CREW: [
-    { id: 'w1', skin: '#c98a5e', hair: '#2b1a14', hat: '#e6c46a', band: '#2f8f8a', shirt: '#3f8fae', pants: '#5a4a6e', shoes: '#3b2418', long: true },
-    { id: 'w2', skin: '#8d5a3b', hair: '#1c1210', hat: '#d9b25a', band: '#dd3428', shirt: '#e2a83c', pants: '#3f5a7a', shoes: '#2a1a12' },
-    { id: 'w3', skin: '#e0b088', hair: '#6a3a1a', hat: '#c9a050', band: '#7a4ab0', shirt: '#6aa84f', pants: '#4a3a2a', shoes: '#2a1a12', long: true },
+  CREW: [   // farmhands: a mixed crew, no matching straw hats
+    { id: 'w1v7', skin: '#5a3824', hair: '#120c0a', bandana: '#2f9d8f', shirt: '#ff8a3d', pants: '#3f5a7a', shoes: '#2a1a12' },
+    { id: 'w2v7', skin: '#e8b48e', hair: '#b8461e', shirt: '#8e5ce6', pants: '#4a3a5a', shoes: '#2a1a12', long: true },
+    { id: 'w3v7', skin: '#b07a52', hair: '#1c1210', hat: '#e23b2e', band: '#ffc83d', shirt: '#3fae6a', pants: '#2b3a5a', shoes: '#2a1a12', long: true },
   ],
+  ownerO: { id: 'ownv7', skin: '#9a6440', hair: '#1e1414', puffs: true, bandana: '#e23b2e', shirt: '#ffc83d', overall: '#2a9d8f', pants: '#2a9d8f', shoes: '#3b2418' },
   tOf() { return this.clock; },
   init() { F.init.call(this); this.workers = []; this.crates = []; this.shoppers = []; },
   disp(fr) { return fr <= 0 ? 0.06 : fr >= 1 ? 1 : 0.06 + 0.9 * fr; },
@@ -1897,7 +2085,7 @@ const G = Object.assign(Object.create(F), {
     this.state = s; this.mode = s.phase === 'evening' ? 'evening' : s.phase;
     this.plots.forEach((p, i) => { const sp = s.plots[i]; p.locked = !sp.owned; p.type = sp.crop; p.frac = sp.crop ? sp.grown / sp.need : 0; p.day = null; p.wetAt = 0; });
     this.sprinkled = s.plots.map((p, i) => p.sprinkler ? i : -1).filter(i => i >= 0); this.choice = null; this.kcrates = []; this.fieldPlot = -1; this.noCart = false;
-    this.crates = []; this.workers = this.idleCrew(this.crewFor(s)); this.bottles = s.stock.filter(x => x.kind === 'bottle').length; this.kitchen = false;
+    this.crates = []; this.workers = this.idleCrew(this.crewFor(s)); this.bottles = s.stock.filter(x => x.kind === 'bottle').length; this.bottleTypes = s.stock.filter(x => x.kind === 'bottle').map(x => x.crop); this.kitchen = false;
     this.cashStart = s.cash;
     this.noCrew = [];
   },
@@ -1983,15 +2171,17 @@ const G = Object.assign(Object.create(F), {
     else if (this.mode === 'day' && this.noCart) { const n = this.crates.filter(c => c.t <= t).length; textC(ctx, 'MARKET', x + 19, y + 3, '#f4f0e0'); ctx.drawImage(ICON.crate, x + 8, y + 12); text(ctx, 'x' + n, x + 20, y + 12, '#ffe17a'); }
     else if (this.mode === 'market' || this.mode === 'over') { textC(ctx, 'LEFT', x + 19, y + 3, '#f4f0e0'); textC(ctx, String(this.marketStock), x + 19, y + 12, '#ffe17a'); }
     if (this.mode === 'market' || this.mode === 'over') { // market banner over the stall
-      const bx = 189, by = 126; R(ctx, bx + 3, by + 10, 2, 12, '#5c321e'); R(ctx, bx + 75, by + 10, 2, 12, '#5c321e'); paper(ctx, bx, by, 80, 13); textC(ctx, 'FUEGO MARKET', bx + 40, by + 3, '#b5352a'); }
-    else { textC(ctx, 'CART', x + 19, y + 3, '#f4f0e0'); textC(ctx, '9PM', x + 19, y + 12, '#ffe17a'); }
+      const bx = 189, by = 126; const nm = (this.sauceName || 'FUEGO SAUCE').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().slice(0, 20), bw = Math.max(60, textW(nm) + 12), bx2 = Math.round(bx + 40 - bw / 2); R(ctx, bx2 + 3, by + 10, 2, 12, '#5c321e'); R(ctx, bx2 + bw - 5, by + 10, 2, 12, '#5c321e'); paper(ctx, bx2, by, bw, 13); textC(ctx, nm, bx + 40, by + 3, '#b5352a'); }
+    else if (!(this.mode === 'day' && (this.kitchen || this.noCart))) { textC(ctx, 'CART', x + 19, y + 3, '#f4f0e0'); textC(ctx, '9PM', x + 19, y + 12, '#ffe17a'); }
   },
+  setStall(col, dk) { this.stand = this.makeStand2(col, dk); },
   bottlesNow(t) { return this.mode === 'day' && this.kitchen ? this.bottleStart + this.kcrates.filter(c => c.t + 2 <= t).length : this.bottles; },
   // Fuego sauce bottles stack on a shelf by the house all week
   drawBottles(ctx, t) {
     const n = this.mode === 'market' || this.mode === 'over' ? 0 : this.bottlesNow(t); if (!n) return;
-    const x0 = 8, y0 = 103; R(ctx, x0 - 2, y0 + 9, 52, 3, '#7c4628'); R(ctx, x0 - 2, y0 + 12, 52, 1, '#4a2418'); R(ctx, x0, y0 + 13, 2, 5, '#5c321e'); R(ctx, x0 + 46, y0 + 13, 2, 5, '#5c321e');
-    for (let i = 0; i < Math.min(n, 24); i++) { const row = Math.floor(i / 12), col = i % 12; ctx.drawImage(ICON.bottle, x0 + col * 4, y0 + 1 - row * 8); }
+    const x0 = 8, y0 = 96; R(ctx, x0 - 2, y0 + 9, 52, 3, '#7c4628'); R(ctx, x0 - 2, y0 + 12, 52, 1, '#4a2418'); R(ctx, x0, y0 + 13, 2, 2, '#5c321e'); R(ctx, x0 + 46, y0 + 13, 2, 2, '#5c321e');
+    const types = (this.bottleTypes || []).concat(this.mode === 'day' && this.kitchen ? this.kcrates.map(c => c.type) : []);
+    for (let i = 0; i < Math.min(n, 24); i++) { const row = Math.floor(i / 12), col = i % 12; ctx.drawImage(ICON['bottle_' + types[i]] || ICON.bottle, x0 + col * 4, y0 + 1 - row * 8); }
     if (n > 24) text(ctx, '+' + (n - 24), x0 + 50, y0, '#fff4d0', '#4a2418');
   },
   ownerAt(t, T, f) {
@@ -2007,10 +2197,10 @@ const G = Object.assign(Object.create(F), {
     this.drawBottles(ctx, this.clock);
   },
   // Market day: passersby stroll along the road; buyers step up to the stall and leave carrying a bag.
-  addWalker(buy, now) {
-    if (!this.shopperO) { this.shopperO = []; const sk = ['#c98a5e', '#8d5a3b', '#e0b088', '#a86a42', '#f0c8a0']; const sh = ['#3f8fae', '#e2a83c', '#6aa84f', '#b5352a', '#7a4ab0', '#e07aa0', '#3a6a5a', '#f2c53d']; for (let i = 0; i < 40; i++) this.shopperO.push({ id: 'sh' + i, skin: sk[i % 5], hair: ['#2b1a14', '#6a3a1a', '#1c1210', '#c08a3a'][i % 4], hat: i % 3 ? null : '#d9b25a', band: '#dd3428', shirt: sh[(i * 3) % 8], pants: ['#5a4a6e', '#3f5a7a', '#4a3a2a'][i % 3], shoes: '#2a1a12', long: i % 2 === 0 }); }
+  addWalker(buy, now, crop) {
+    if (!this.shopperO) { this.shopperO = []; const sk = ['#5a3824', '#c98a5e', '#8d5a3b', '#f0c8a0', '#a86a42', '#e0b088', '#3e2618']; const sh = ['#3f8fae', '#e2a83c', '#6aa84f', '#b5352a', '#7a4ab0', '#e07aa0', '#3a6a5a', '#f2c53d']; for (let i = 0; i < 40; i++) this.shopperO.push({ id: 'sh' + i, skin: sk[i % 7], hair: ['#2b1a14', '#6a3a1a', '#1c1210', '#c08a3a', '#120c0a'][i % 5], puffs: i % 6 === 2, hat: i % 4 === 1 ? ['#2f9d8f', '#e23b2e', '#8e5ce6'][i % 3] : null, band: '#ffc83d', bandana: i % 7 === 4 ? '#ff8a3d' : null, shirt: sh[(i * 3) % 8], pants: ['#5a4a6e', '#3f5a7a', '#4a3a2a'][i % 3], shoes: '#2a1a12', long: i % 2 === 0 }); }
     this.wN = (this.wN || 0) + 1; const left = this.wN % 2 === 0;
-    this.walkers.push({ t0: now, buy, o: this.shopperO[this.wN % 40], left, lane: 192 + (this.wN % 3) * 4, speed: 30 + (this.wN * 7) % 12 });
+    this.walkers.push({ t0: now, buy, crop, o: this.shopperO[this.wN % 40], left, lane: 192 + (this.wN % 3) * 4, speed: 30 + (this.wN * 7) % 12 });
     if (this.walkers.length > 60) this.walkers.shift();
   },
   walkerAt(w, now) {
@@ -2020,35 +2210,49 @@ const G = Object.assign(Object.create(F), {
     if (u < d1) return { x: sx + dx * u * w.speed, y: w.lane, dir: w.left ? 'L' : 'R', act: 'walk' };
     if (u < d1 + up) return { x: stall, y: lerp(w.lane, 178, (u - d1) / up), dir: 'U', act: 'walk' };
     if (u < d1 + up + wait) return { x: stall, y: 178, dir: 'U', act: 'idle' };
-    if (u < d1 + 2 * up + wait) return { x: stall, y: lerp(178, w.lane, (u - d1 - up - wait) / up), dir: 'D', act: 'carry' };
-    const x = stall + dx * (u - d1 - 2 * up - wait) * w.speed; return x < -20 || x > 380 ? null : { x, y: w.lane, dir: w.left ? 'L' : 'R', act: 'carry' };
+    if (u < d1 + 2 * up + wait) return { x: stall, y: lerp(178, w.lane, (u - d1 - up - wait) / up), dir: 'D', act: 'carry', react: u - d1 - up - wait };
+    const x = stall + dx * (u - d1 - 2 * up - wait) * w.speed; return x < -20 || x > 380 ? null : { x, y: w.lane, dir: w.left ? 'L' : 'R', act: 'carry', react: u - d1 - up - wait };
   },
   drawWalkers(ctx, T) {
     const now = this.mktNow || 0, list = [];
-    for (const w of this.walkers) { const p = this.walkerAt(w, now); if (p) list.push(p.y === undefined ? null : { ...p, o: w.o }); }
+    for (const w of this.walkers) { const p = this.walkerAt(w, now); if (p) list.push(p.y === undefined ? null : { ...p, o: w.o, crop: w.crop }); }
     list.sort((a, b) => a.y - b.y);
-    for (const p of list) { this.cshadow(ctx, p.x, p.y + 1, 9, 0.28); drawPerson(ctx, p.o, p.x, p.y, p.dir, p.act === 'idle' ? 0 : Math.floor(T * 7) % 4, p.act === 'idle' ? 'idle' : p.act); }
+    for (const p of list) {
+      const hot = p.react != null && p.react < 3 && p.crop === 'corn';
+      const o = hot ? (p.o.hotO || (p.o.hotO = Object.assign({}, p.o, { id: p.o.id + 'hot', skin: '#e8503a' }))) : p.o;
+      this.cshadow(ctx, p.x, p.y + 1, 9, 0.28); drawPerson(ctx, o, p.x, p.y, p.dir, p.act === 'idle' ? 0 : Math.floor(T * 7) % 4, p.act === 'idle' ? 'idle' : p.act);
+      if (p.react != null && p.react < 3) this.drawReact(ctx, p.crop, Math.round(p.x), Math.round(p.y) - 24, p.react, T);
+    }
+  },
+  // what a shopper feels after tasting: Chili (mild) a smile, Jalapeno a sweat drop, Habanero (hottest) red face and steam
+  drawReact(ctx, crop, x, y, u, T) {
+    if (crop === 'corn') { for (let k = 0; k < 3; k++) { const v = ((u * 1.6 + k / 3) % 1), px = x + (k - 1) * 4 + Math.round(Math.sin(v * 6 + k) * 1.5), py = y - Math.round(v * 9); ctx.globalAlpha = 1 - v; R(ctx, px, py, 2, 2, '#ffffff'); P(ctx, px + 2, py + 1, '#e8e8f0'); ctx.globalAlpha = 1; } return; }
+    const b = Math.round(Math.sin(T * 6) * 1);
+    if (crop === 'jal') { R(ctx, x + 4, y + 3 + b, 2, 3, '#2a1410'); P(ctx, x + 4, y + 2 + b, '#2a1410'); R(ctx, x + 4, y + 3 + b, 1, 2, '#9ad8f0'); P(ctx, x + 5, y + 4 + b, '#5ab0d8'); return; }
+    if (crop === 'chili') { const yy = y - 2 + b; R(ctx, x - 3, yy, 7, 6, '#2a1410'); R(ctx, x - 2, yy + 1, 5, 4, '#ffe17a'); P(ctx, x - 1, yy + 2, '#2a1410'); P(ctx, x + 1, yy + 2, '#2a1410'); P(ctx, x - 1, yy + 3, '#c98a1c'); P(ctx, x, yy + 4, '#2a1410'); P(ctx, x + 1, yy + 3, '#c98a1c'); }
   },
   drawUI(ctx, t, f, T) {
+    for (const [cx, by] of this._ready || []) { paper(ctx, cx - 17, by, 34, 11, { o: '#2a1410', e: '#2f7a2a', m: '#e8f8c8', l: '#ffffff', s: '#b8d898' }); textC(ctx, 'READY', cx, by + 2, '#2f6a22'); }
+    this._ready = [];
     if (this.mode === 'title') return;
-    const ink = '#4a2418', cream = '#fff4d0', dk = '#2a1410', s = this.state;
+    const ink = '#2b1b2e', cream = '#fff4d0', dk = '#0c2326', s = this.state;
     const day = this.mode === 'market' || this.mode === 'over' ? 7 : s.day;
     woodPanel(ctx, 3, 3, 172, 27);
     text(ctx, day === 7 ? 'MARKET' : 'DAY ' + day, 11, 9, cream, dk, 2);
     const px0 = day === 7 ? 70 + 18 : 70;
     if (day !== 7) for (let d = 0; d < 7; d++) {
       const px = px0 + d * 14, py = 10, cur = d === day - 1, done = d < day - 1;
-      R(ctx, px, py, 12, 13, dk); R(ctx, px + 1, py + 1, 10, 11, done ? '#6a8a3a' : cur ? '#f2c53d' : '#5c321e'); R(ctx, px + 1, py + 1, 10, 1, done ? '#8fb04a' : cur ? '#ffe9a0' : '#7c4628');
+      R(ctx, px, py, 12, 13, dk); R(ctx, px + 1, py + 1, 10, 11, done ? '#6a8a3a' : cur ? '#f2c53d' : '#123a3d'); R(ctx, px + 1, py + 1, 10, 1, done ? '#8fb04a' : cur ? '#ffe9a0' : '#2f6f72');
       if (d === 6) ctx.drawImage(ICON.tent, px + 1, py + 3); else if (done) { for (const [a, b] of [[3, 6], [4, 7], [5, 8], [6, 7], [7, 6], [8, 5]]) P(ctx, px + a, py + b, cream); } else if (cur) textC(ctx, String(day), px + 6, py + 3, ink);
     }
     else { ctx.drawImage(ICON.tent, 100, 12); text(ctx, 'DAY 7', 112, 12, '#ffe17a', dk); }
     woodPanel(ctx, 221, 3, 136, 27);
-    if (this.cashFlash > 0) { ctx.globalAlpha = Math.min(1, this.cashFlash * 3); R(ctx, 223, 5, 76, 23, '#f2c53d'); R(ctx, 225, 7, 72, 19, '#5c321e'); ctx.globalAlpha = 1; }
+    if (this.cashFlash > 0) { ctx.globalAlpha = Math.min(1, this.cashFlash * 3); R(ctx, 223, 5, 76, 23, '#f2c53d'); R(ctx, 225, 7, 72, 19, '#123a3d'); ctx.globalAlpha = 1; }
     ctx.drawImage(ICON.coin, 228, 10); text(ctx, '$' + (this.cashShown != null ? this.cashShown : this.cash(t)), 239, 9, cream, dk, 2);
     const hr = 6 + f * 18, h24 = Math.floor(hr) % 24, mm = Math.floor((hr % 1) * 6) * 10, h12 = ((h24 + 11) % 12) + 1;
-    R(ctx, 301, 7, 51, 19, dk); R(ctx, 302, 8, 49, 17, '#3a2216');
+    R(ctx, 301, 7, 51, 19, dk); R(ctx, 302, 8, 49, 17, '#0f2f32');
     ctx.drawImage(f > 0.74 || f < 0.04 ? ICON.moon : ICON.sun, 305, 12);
-    text(ctx, `${h12}:${String(mm).padStart(2, '0')}`, 317, 10, '#ffe9a0'); text(ctx, h24 < 12 ? 'AM' : 'PM', 327, 18, '#d9b07a');
+    text(ctx, `${h12}:${String(mm).padStart(2, '0')}`, 317, 10, '#ffe9a0'); text(ctx, h24 < 12 ? 'AM' : 'PM', 327, 18, '#9fd6cf');
     // plot overlays
     for (const p of this.plots) {
       if (this.mode === 'evening' && (p.k === this.sel || p.k === this.hover)) {
@@ -2057,7 +2261,7 @@ const G = Object.assign(Object.create(F), {
         R(ctx, r.x, r.y, r.w, 1, c); R(ctx, r.x, r.y + r.h, r.w, 1, c); R(ctx, r.x, r.y, 1, r.h, c); R(ctx, r.x + r.w, r.y, 1, r.h + 1, c); ctx.globalAlpha = 1;
       }
       const sp = s && s.plots[p.k];
-      if (sp && sp.owned && (sp.sprinkler || sp.soil) && this.mode !== 'title') { let bx = p.x + p.w - 3; for (const [on, lbl, col] of [[sp.soil, '+50%', '#7a3a10'], [sp.sprinkler, 'x2', '#1f6a8a']]) { if (!on) continue; const w = lbl.length * 4 + 5; bx -= w + 1; R(ctx, bx, p.y + p.h - 9, w, 9, '#2a1410'); R(ctx, bx + 1, p.y + p.h - 8, w - 2, 7, col); text(ctx, lbl, bx + 3, p.y + p.h - 7, '#fff4d0'); } }
+      if (sp && sp.owned && (sp.sprinkler || sp.soil || sp.speed) && this.mode !== 'title') { let bx = p.x + p.w - 3; for (const [on, lbl, col] of [[sp.soil, '+50%', '#7a3a10'], [sp.sprinkler, 'x2', '#1f6a8a'], [sp.speed, 'FAST', '#8a1a7a']]) { if (!on) continue; const w = lbl.length * 4 + 5; bx -= w + 1; R(ctx, bx, p.y + p.h - 9, w, 9, '#2a1410'); R(ctx, bx + 1, p.y + p.h - 8, w - 2, 7, col); text(ctx, lbl, bx + 3, p.y + p.h - 7, '#fff4d0'); } }
       if (this.mode === 'evening' && (!s || s.phase === 'evening') && !p.locked && !p.type && this.plantHint && p.k !== this.sel) {
         const r = this.plotRect(p.k), c = Math.floor(T * 3) % 2 ? '#fff1a0' : '#f2c53d'; R(ctx, r.x, r.y, r.w, 1, c); R(ctx, r.x, r.y + r.h, r.w, 1, c); R(ctx, r.x, r.y, 1, r.h, c); R(ctx, r.x + r.w, r.y, 1, r.h + 1, c);
         const ax = p.x + p.w / 2, ay = p.y - 9 + Math.round(Math.sin(T * 5) * 2); for (let i = 0; i < 5; i++) R(ctx, ax - 5 + i, ay + i, 11 - i * 2, 1, i === 4 ? '#2a1410' : '#f2c53d'); R(ctx, ax - 2, ay - 4, 5, 4, '#f2c53d'); R(ctx, ax - 6, ay - 1, 13, 1, '#2a1410');
@@ -2078,14 +2282,18 @@ const G = Object.assign(Object.create(F), {
 (() => {
 const C = Core.CFG, cv = document.getElementById('game'), ctx = cv.getContext('2d');
 const bar = document.getElementById('bar'), stage = document.getElementById('stage'), wrapEl = document.getElementById('game-wrap');
-const VW = G.VW, VH = G.VH; cv.width = VW; cv.height = VH; ctx.imageSmoothingEnabled = false;
+const VW = G.VW, VH = G.VH; let RES = 0; // backing scale: pixel art stays crisp, board text is drawn sharp
+function setRes(r) { if (r !== RES) { RES = r; cv.width = VW * r; cv.height = VH * r; } ctx.setTransform(r, 0, 0, r, 0, 0); ctx.imageSmoothingEnabled = false; }
+setRes(3);
 const DAY_SEC = 12;           // real seconds for one farm day to play out
-const LB_KEY = 'fuegofarm.leaderboard.v6', BEST_KEY = 'fuegofarm.best.v6', PREF_KEY = 'fuegofarm.prefs.v1';
-const HATS = [['#d8312a', '#f2c53d', 'Red'], ['#2f7ab0', '#f4ead8', 'Blue'], ['#6a3fa0', '#f2c53d', 'Purple'], ['#2f8a2c', '#fff0a0', 'Green'], ['#e07aa0', '#ffffff', 'Pink']];
+const LB_KEY = 'fuegofarm.leaderboard.v7', BEST_KEY = 'fuegofarm.best.v7', PREF_KEY = 'fuegofarm.prefs.v1';
+// Punny sauce names for players who can't think of one (cosmetic only; the game itself has no randomness).
+let nameBag = [];
+const SAUCE_NAMES = ['Jalapeño Business', 'Holy Habanero', 'Chili Out', 'Sauce Boss', 'Dragon Drool', 'Tongue Twister', 'Hot Diggity Drip', 'Scoville Thrill', 'Pepper Pep Talk', 'Lava Lamp Sauce', 'Mild Thing', 'Fire Drill', 'Hot Mess Express', 'Pepper Jacked', 'Kiss of Fire', 'Blaze of Glory', 'Spice Spice Baby', 'Hab-a-Nice Day', 'Chili Today, Hot Tamale', 'Chili Con Carnival', 'Feeling Saucy', 'Seize the Spice', 'Volcano Drizzle', 'Pepper Party', 'Salsa Dance Party', 'The Sizzle Is Real', 'Habanero Hero', 'Jalapeño on a Stick', 'Red Hot Rocket', 'Smoky Mountain Fire'];
 const TOUCH = matchMedia('(hover: none)').matches, TAP = TOUCH ? 'Tap' : 'Click', tap = TOUCH ? 'tap' : 'click';
-const STEPS = [['plant', 'Plant'], ['market', 'Market'], ['tomorrow', 'Harvest']];
+const STEPS = [['plant', 'Plant'], ['tomorrow', 'Harvest'], ['market', 'Market']];
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
-const prefs = store.get(PREF_KEY, { farm: '', hat: 0 });
+const prefs = store.get(PREF_KEY, { farm: '' });
 let S = null, mode = 'title', step = 'plant', visited = new Set(), T = 0, last = performance.now(), dayT = 0, speed = 1, pending = null, lastEntry = null, cashBefore = 0;
 let lastCrop = null, pop = null, tut = null, marketClock = 0.12, K = 1, mkt = null, shownCash = null, lastPaid = 0;
 const $ = id => document.getElementById(id);
@@ -2103,6 +2311,8 @@ function img(src, h, cls = '') {
 }
 const crop = (k, h = 22) => img(k, h);
 const plantImg = k => img(PLANT_SPR[k].s3, 54);
+const HEAT = { chili: 1, jal: 2, corn: 3 }, heat = (k, h = 12) => `<span class="heat" title="${['', 'Mild', 'Hot', 'Very hot'][HEAT[k]]}">${Array.from({ length: 3 }, (_, i) => img(i < HEAT[k] ? 'flame' : 'flameOff', h)).join('')}</span>`;
+const bottleOf = (crop, h) => img(ICON['bottle_' + crop] ? 'bottle_' + crop : 'bottle', h);
 
 // ---------- layout ----------
 function fit() {
@@ -2110,14 +2320,15 @@ function fit() {
   const availW = Math.min(innerWidth - 40, 1100), availH = narrow ? innerHeight * 0.55 : innerHeight - 206 - 40;
   K = Math.max(1, Math.min(availW / VW, availH / VH));
   cv.style.width = Math.round(VW * K) + 'px'; cv.style.height = Math.round(VH * K) + 'px';
+  setRes(Math.max(2, Math.min(6, Math.round(K * (devicePixelRatio || 1)))));
   wrapEl.style.width = (Math.round(VW * K) + 8) + 'px';
   if (pop) placePop(); if (tut) placeTut();
 }
 addEventListener('resize', fit);
 
 // ---------- farmer look ----------
-function applyHat() { const h = HATS[prefs.hat] || HATS[0]; G.ownerO = Object.assign({}, G.ownerO, { id: 'own' + prefs.hat, hat: h[0], band: h[1], overall: h[0], pants: h[0] }); }
-const farmName = () => (prefs.farm || '').trim() || 'Fuego Farm';
+function applyHat() { G.setStall('#d8312a', '#8a1a16'); G.sauceName = sauceName(); }
+const sauceName = () => (prefs.sauce || '').trim() || 'Fuego Sauce', farmName = sauceName;
 applyHat();
 
 // ---------- title ----------
@@ -2127,17 +2338,16 @@ function showTitle() {
   const o = document.createElement('div'); o.className = 'over screen'; o.id = 'titleScr';
   o.innerHTML = `<div class="sign wood">
     <h1 class="logo">FUEGO<span>FARM</span></h1>
-    <p class="tag">Grow chiles for six days. Sell big at the market on day 7. Most money wins!</p>
+    <p class="tag">Grow peppers. Cook hot sauce. Sell it all at the market on day 7!</p>
     <button class="btn gold" id="bStart">Start Game</button>
     <button class="btn plain" id="bHow">Show Me How to Play</button>
     <button class="btn plain" id="bScores">Top 10 Farms</button>
-    <div class="me paper"><div><label for="farmName">Farm name</label><input id="farmName" maxlength="20" placeholder="Fuego Farm" value="${esc(prefs.farm || '')}"></div>
-    <div><label>Your hat</label><div class="hats">${HATS.map((h, i) => `<button class="hat${i === prefs.hat ? ' on' : ''}" data-hat="${i}" style="background:${h[0]}" aria-label="${h[2]} hat"></button>`).join('')}</div></div></div>
+    <div class="me paper"><div><label for="farmName">Name your hot sauce <button class="namegen" id="nameGen">Name Generator</button></label><input id="farmName" maxlength="20" placeholder="Fuego Sauce" value="${esc(prefs.sauce || '')}"></div></div>
   </div>`;
   stage.append(o);
   $('bStart').onclick = () => newGame(false); $('bHow').onclick = () => newGame(true); $('bScores').onclick = () => showScores();
-  $('farmName').oninput = e => { prefs.farm = e.target.value; store.set(PREF_KEY, prefs); };
-  o.querySelector('.hats').onclick = e => { const b = e.target.closest('[data-hat]'); if (!b) return; prefs.hat = +b.dataset.hat; store.set(PREF_KEY, prefs); o.querySelectorAll('.hat').forEach((x, i) => x.classList.toggle('on', i === prefs.hat)); applyHat(); };
+  $('farmName').oninput = e => { prefs.sauce = e.target.value; store.set(PREF_KEY, prefs); G.sauceName = sauceName(); };
+  $('nameGen').onclick = () => { const cur = $('farmName').value; if (!nameBag.length) nameBag = SAUCE_NAMES.filter(x => x !== cur).sort(() => Math.random() - 0.5); const n = nameBag.pop(); $('farmName').value = n; prefs.sauce = n; store.set(PREF_KEY, prefs); G.sauceName = n; };
 }
 function closeOverlays() { stage.querySelectorAll('.over').forEach(e => e.remove()); wrapEl.querySelectorAll(':scope > .over').forEach(e => e.remove()); closePop(); }
 
@@ -2194,47 +2404,46 @@ function eveningBar() {
   let body = '', nextLabel = 'Next ▶', nextAct = 'next', why = '', nextPlain = false;
   if (step === 'plant') {
     const pc = Core.nextPlotCost(S);
-    body = empties ? `<h2>Step 1: Plant your empty plots</h2>
-      <p>${TAP} a <b class="money">flashing plot</b> up on the field, then pick a pepper.${pc != null ? ` More land: ${tap} a FOR SALE lot (${money(pc)}).` : ''}</p>`
-      : `<h2>Every plot is growing</h2><p>${TAP} any plot you own to upgrade it (sprinkler, fertilizer).${pc != null ? ` More land: ${tap} a FOR SALE lot (${money(pc)}).` : ''}</p>`;
-    body += `<div>${cashPill()} ${empties > 1 && lastCrop ? (S.cash >= empties * C.crops[lastCrop].seed ? `<button class="btn small plain" data-act="replant">Plant ${C.crops[lastCrop].name} on all ${empties} (${money(empties * C.crops[lastCrop].seed)})</button>` : `<span class="pill warn">Not enough cash to plant all ${empties}</span>`) : ''} ${last ? '<span class="pill warn">Tomorrow\'s pick goes to your market stall</span>' : ''}</div>`;
-    nextLabel = 'Next: Market ▶'; nextPlain = empties > 0;
-    if (empties) why = `${plural(empties, 'empty plot')} left`;
-  } else if (step === 'market') {
-    const bars = k => '▮'.repeat(C.adOrder.indexOf(k) + 1);
-    const ad = k => { const a = C.ads[k], poor = S.cash < a.cost, have = +S.ads[k] || 0, full = have >= a.max; return `<div class="adrow"><b>${a.name}${a.max > 1 && have ? ` x${have}` : ''}</b><i class="adbars">${bars(k)}</i>${full ? '<em>Bought</em>' : `<button class="btn small plain${poor ? ' poor' : ''}" data-act="ad-${k}" ${poor ? 'disabled' : ''}>${poor ? `Need ${money(a.cost)}` : `${have ? 'Again' : 'Buy'} ${money(a.cost)}`}</button>`}</div>`; };
-    body = `<div class="mstep">${pileHTML()}<div id="adCards" class="ads"><div class="adh">Ads: more shoppers</div>${C.adOrder.map(ad).join('')}</div></div>`;
-    nextLabel = last ? `Next: Day ${S.day} ▶` : 'Next: Harvest ▶';
-    if (empties) why = `<span class="pill warn" style="background:#f2c53d;color:#2a1410">${plural(empties, 'empty plot')}: plant first!</span>`;
-  } else {
-    {
-      const v = Core.tonight(S), n = v.length; S.kitchen = Math.min(S.kitchen || 0, n);
-      const ripe = S.plots.filter(p => p.owned && p.crop && Core.readyDay(S, p) === S.day).length, need = ripe + S.plots.filter(p => p.owned && !p.crop).length;
-      const k = S.kitchen, sauce = v.slice(0, k).reduce((a, x) => a + Math.round(x * C.sauceMult), 0), cash = v.slice(k).reduce((a, x) => a + x, 0), broke = !last && k > 0 && S.cash + cash < need * C.crops.corn.seed;
-      body = !n ? `<h2 style="font-size:16px">Nothing ripens tonight</h2><p>No harvest to split. Press Start.</p><div>${cashPill()}</div>` : `<div id="tonightBox"><h2 style="font-size:16px">${last ? `Last harvest: ${plural(n, 'crate')}. Cook some into sauce; the rest go to your stall as crates.` : `Day ${S.day} harvest: ${plural(n, 'crate')}. Split it between cash and sauce.`}</h2>${broke ? `<div class="late" style="font-size:19px;margin:-2px 0 4px">Careful: you'd have only ${money(S.cash + cash)} for seeds, and ${plural(need, 'plot')} will need replanting.</div>` : ''}
-        <div class="split"><div class="sbox paper${k < n ? ' sel' : ''}"><div class="t">${last ? `${img('crate', 16)} Plain crates` : `${img('wheel', 18)} Cart: cash`}</div><div class="d">${plural(n - k, 'crate')} → <b class="money">${money(cash)}</b> ${last ? 'worth at the market' : 'to spend next evening'}</div></div>
-        <div class="sctl"><button class="btn small plain" data-act="kset" data-k="0">${last ? 'All crates' : 'All cash'}</button><span><button class="btn small" data-act="kset" data-k="${k - 1}" ${k <= 0 ? 'disabled' : ''} aria-label="Less sauce">◀</button><b>${k} of ${n} to sauce</b><button class="btn small" data-act="kset" data-k="${k + 1}" ${k >= n ? 'disabled' : ''} aria-label="More sauce">▶</button></span><button class="btn small plain" data-act="kset" data-k="${n}">All sauce</button></div>
-        <div class="sbox paper${k > 0 ? ' sel' : ''}"><div class="t">${img('bottle', 18)} Kitchen: hot sauce</div><div class="d">${plural(k, 'bottle')} → worth <b class="money">${money(sauce)}</b> at the market</div></div></div></div>`;
+    body = empties ? `<h2>Plant your empty plots</h2>
+      <p>${TAP} a <b class="money">flashing plot</b> on the field and pick a pepper.${pc != null ? ` More land: ${tap} the FOR SALE lot (${money(pc)}).` : ''}</p>`
+      : `<h2>Every plot is growing</h2><p>${TAP} a plot to add an upgrade.${pc != null ? ` More land: ${tap} the FOR SALE lot (${money(pc)}).` : ''}</p>`;
+    let quick = '';
+    if (empties > 1 && lastCrop) {
+      const fits = S.plots.every(p => !p.owned || p.crop || Core.fitsWeek(S, p, lastCrop)), cost = empties * C.crops[lastCrop].seed;
+      if (fits) quick = S.cash >= cost ? `<button class="btn small plain" data-act="replant">${C.crops[lastCrop].name} on all ${empties} · ${money(cost)}</button>` : `<span class="pill warn">Not enough cash to plant all ${empties}</span>`;
     }
+    body += `<div>${cashPill()} ${quick} ${last ? '<span class="pill warn">Last farm day: only Chili ripens in time</span>' : ''}</div>`;
+    nextLabel = 'Next: Harvest ▶'; nextPlain = empties > 0;
+    if (empties) why = `${plural(empties, 'empty plot')} left`;
+  } else if (step === 'tomorrow') {
+    const v = Core.tonight(S), n = v.length; S.kitchen = Math.min(S.kitchen || 0, n);
+    const need = S.plots.filter(p => p.owned && (!p.crop || Core.readyDay(S, p) === S.day)).length;
+    const k = S.kitchen, sauce = v.slice(0, k).reduce((a, x) => a + Math.round(x * C.sauceMult), 0), cash = v.slice(k).reduce((a, x) => a + x, 0), broke = !last && k > 0 && S.cash + cash < need * C.crops.chili.seed;
+    body = !n ? `<h2>Nothing to pick tomorrow</h2><p>Your peppers are still growing. Nothing to split this time.</p><div>${cashPill()}</div>` : `<div id="tonightBox"><h2>Tomorrow's harvest: ${plural(n, 'crate')}</h2>
+      <div class="split"><button class="sbox paper${k < n ? ' sel' : ''}" data-act="kset" data-k="0"><div class="t">${last ? `${img('crate', 18)} Plain crates` : `${img('wheel', 20)} Cart`}</div><div class="v money">${money(cash)}</div><div class="d">${last ? 'sold at the market' : 'cash tomorrow night'}</div></button>
+      <div class="sctl"><button class="btn small" data-act="kset" data-k="${k - 1}" ${k <= 0 ? 'disabled' : ''} aria-label="Less sauce">◀</button><b>${k} of ${n}<br>to sauce</b><button class="btn small" data-act="kset" data-k="${k + 1}" ${k >= n ? 'disabled' : ''} aria-label="More sauce">▶</button></div>
+      <button class="sbox paper${k > 0 ? ' sel' : ''}" data-act="kset" data-k="${n}"><div class="t">${img('bottle', 20)} Hot sauce</div><div class="v money">${money(sauce)}</div><div class="d">on market day (${C.sauceMult}×)</div></button></div>
+      ${broke ? `<div class="warnline">Careful: only ${money(S.cash + cash)} left for seeds tomorrow.</div>` : ''}</div>`;
+    nextLabel = 'Next: Market ▶';
+  } else {
+    body = marketPlanHTML();
     nextLabel = `Start day ${S.day} ▶`; nextAct = 'go';
+    if (empties) why = `<span class="pill warn">${plural(empties, 'empty plot')}: plant first?</span>`;
   }
-  return `${stepsHTML()}<div class="content">${body}</div><div class="next"><button class="btn ${step === 'tomorrow' ? 'gold' : nextPlain ? 'plain' : ''}" id="nextBtn" data-act="${nextAct}">${nextLabel}</button><div class="why">${why}</div></div>`;
+  return `${stepsHTML()}<div class="content">${body}</div><div class="next"><button class="btn ${step === 'market' ? 'gold' : nextPlain ? 'plain' : ''}" id="nextBtn" data-act="${nextAct}">${nextLabel}</button><div class="why">${why}</div></div>`;
 }
-// The market pile so far: sauce bottles on the shelf plus crops set to ripen on the last farm day.
-function pileHTML() {
-  const b = bottleCount(S), f = Core.pileForecast(S), crates = f.n - b;
-  let icons = ''; for (let i = 0; i < Math.min(b, 16); i++) icons += img('bottle', 20); for (let i = 0; i < Math.min(crates, 8); i++) icons += img('crate', 16);
-  return `<div id="pileBox" class="paper meter"><div class="ch" style="font-family:var(--hd);font-size:13px;font-weight:700">Your market stall (day 7)</div>
-    <div class="pline">${img('bottle', 18)} Hot sauce to sell: <b>${b}</b></div>
-    <div class="pline">${img('crate', 14)} Crates to sell: <b>${crates}</b>${crates ? ` <span class="dim">(ripe on day ${C.days})</span>` : ''}</div>
-    ${crowdMeter(S, f.n)}</div>`;
-}
-// Crowd forecast for market day, light to heavy. Ads push it toward heavy.
-function crowdMeter(s, n) {
-  if (!n) return `<div class="crowd"><b>Shoppers</b><span class="dim">Add to your pile first</span></div>`;
-  const r = Core.crowdLevel(s, n) / n, u = Math.max(0, Math.min(1, (r - 1.2) / 1.4)), lbl = u < 0.25 ? 'Light' : u < 0.55 ? 'Busy' : u < 0.85 ? 'Heavy' : 'Packed';
-  const tip = u < 0.25 ? 'Few shoppers for your pile: ads help.' : u < 0.55 ? 'Enough shoppers to sell at Normal.' : 'Plenty of shoppers: you can Raise.';
-  return `<div class="crowd"><b>Shoppers: ${lbl}</b><div class="cwrap"><div class="cbar"><i style="left:${3 + u * 94}%"></i></div><div class="cends"><span>Light</span><span>Heavy</span></div></div></div><div class="dim" style="font-size:16px">${tip}</div>`;
+// Market step: what the stall will hold on day 7, the shoppers, the sales the game expects, and what each ad adds (the game does the math).
+function marketPlanHTML() {
+  const plan = Core.marketPlan(S), b = bottleCount(S), crates = plan.n - b;
+  const ad = k => { const a = C.ads[k], have = +S.ads[k] || 0, full = have >= a.max, poor = S.cash < a.cost, g = plan.gain[k];
+    const gain = full ? '' : plan.n ? `<span class="gain${g < a.cost ? ' low' : ''}">+${money(g)} sales</span>` : '';
+    return `<div class="adrow"><b>${a.name}${a.max > 1 && have ? ` ×${have}` : ''}</b><span>+${a.add} shoppers ${gain}</span>${full ? '<em>✓ Bought</em>' : `<button class="btn small plain${poor ? ' poor' : ''}" data-act="ad-${k}" ${poor ? 'disabled' : ''}>${money(a.cost)}</button>`}</div>`; };
+  const stall = plan.n ? `<div class="pline">${img('bottle', 20)} Sauce <b>${b}</b>${crates ? ` &nbsp;${img('crate', 16)} Crates <b>${crates}</b>` : ''}</div>
+      <div class="pline">${img('person', 20)} Shoppers <b>${Math.round(plan.crowd)}</b></div>
+      <div class="pline">${img('coin', 18)} Market sales about <b class="money">${money(plan.money)}</b></div>`
+    : `<div class="pline">Your stall is empty so far.</div><div class="dim" style="font-size:18px">Cook hot sauce in the Harvest step to fill it.</div>`;
+  return `<div class="mstep"><div id="pileBox" class="paper meter"><div class="ch">Your market stall on day 7</div>${stall}</div>
+    <div id="adCards" class="ads"><div class="adh">Ads bring more shoppers, so you can charge more</div>${C.adOrder.map(ad).join('')}</div></div>`;
 }
 function peopleIcons(n, buyers, h = 20, max = 24) {
   let s = ''; const shown = Math.min(n, max);
@@ -2275,87 +2484,111 @@ function showBanner() {
 }
 
 // ---------- plot popup ----------
+// One place for one plot: pick a pepper (tap again to un-pick) and tick upgrades (tap again or ✕ to remove), then pay once.
+const UPS = { speed: ['bolt', 'Ready 1 day sooner'], sprinkler: ['drop', '2 crates each harvest'], soil: ['bag', 'Sells for 50% more'] };
 function openPop(k) {
   const p = S.plots[k];
-  if (!p.owned && Core.ownedCount(S) !== k) { toast('Buy the lots to the left first.'); return; }
-  pop = { k, crop: pop && pop.k === k ? pop.crop : null, speed: false };
-  if (!p.owned || p.crop) pop.crop = null; else if (!pop.crop) pop.crop = S.cash >= C.crops.corn.seed && S.day + 1 <= C.days ? 'corn' : 'jal';
+  if (!p.owned && Core.ownedCount(S) !== k) { toast('Buy the lot next to your field first.'); return; }
+  pop = { k, crop: null, ups: new Set() };
+  if (p.owned && !p.crop && lastCrop && Core.fitsWeek(S, p, lastCrop) && S.cash >= C.crops[lastCrop].seed) pop.crop = lastCrop;
   G.sel = k; drawPop();
 }
 function closePop() { pop = null; G.sel = -1; const e = $('pop'); if (e) e.remove(); }
-// The three upgrades, same style: SpeedGro (this planting only), Sprinkler and Fertilizer (this plot, all week).
-function upTiles(p, sp, base) {
-  const planting = sp !== null;
-  const tile = (icon, name, what, state, act, extra = '') => `<button class="utile${state === 'on' ? ' on' : ''}" ${act ? `data-act="${act}" ${extra}` : 'disabled'}>${img(icon, 26)}<b>${name}</b><span class="uw">${what}</span><span class="us">${state === 'on' ? '✓ Added' : state}</span></button>`;
-  const speedState = !planting ? 'When planting' : pop.crop === 'jal' ? 'Not for Jalapeno' : sp ? 'on' : S.cash < base + C.speedCost ? `<span class="late">Need ${money(C.speedCost)}</span>` : `Add ${money(C.speedCost)}`;
-  const upState = kind => { const c = kind === 'sprinkler' ? C.sprinklerCost : C.soilCost; return p[kind] ? 'on' : S.cash < c ? `<span class="late">Need ${money(c)}</span>` : `Buy ${money(c)}`; };
-  const speedAct = planting && pop.crop && pop.crop !== 'jal' && (sp || S.cash >= base + C.speedCost) ? 'speed' : '';
-  const upAct = kind => !p[kind] && S.cash >= (kind === 'sprinkler' ? C.sprinklerCost : C.soilCost) ? 'popup' : '';
-  return `<div class="ups" id="popUps"><div class="uph">Upgrades</div><div class="utiles">
-    ${tile('bolt', 'SpeedGro', 'Ready 1 day sooner', speedState, speedAct)}
-    ${tile('drop', 'Sprinkler', '2 crates each harvest', upState('sprinkler'), upAct('sprinkler'), 'data-kind="sprinkler"')}
-    ${tile('bag', 'Fertilizer', 'Sells for 50% more', upState('soil'), upAct('soil'), 'data-kind="soil"')}</div><div class="dim" style="font-size:16px">SpeedGro is for this planting. Sprinkler and fertilizer stay on this plot all week.</div></div>`;
-}
+const popSpeed = p => p.speed || pop.ups.has('speed');
+const popTotal = p => (pop.crop && !p.crop ? C.crops[pop.crop].seed : 0) + [...pop.ups].reduce((a, u) => a + C.upgrades[u].cost, 0);
 function drawPop() {
   let e = $('pop'); if (!e) { e = document.createElement('div'); e.id = 'pop'; e.className = 'pop paper'; stage.append(e); }
   const k = pop.k, p = S.plots[k]; let h = '';
   if (!p.owned) {
     const c = Core.nextPlotCost(S);
-    h = `<h3>Lot for sale <button class="x" data-act="close" aria-label="Close">×</button></h3><p style="margin:0 0 10px">Buy this lot to grow one more crop at a time.</p><div class="popfoot"><span>Price <b class="money">${money(c)}</b> <span class="${S.cash < c ? 'late' : 'dim'}">${S.cash < c ? 'Not enough cash' : `you have ${money(S.cash)}`}</span></span><button class="btn" data-act="plot" ${S.cash < c ? 'disabled' : ''}>Buy plot</button></div>`;
-  } else if (p.crop) {
-    const cr = C.crops[p.crop], rd = Core.readyDay(S, p);
-    h = `<h3>Plot ${k + 1}: ${cr.name} <button class="x" data-act="close" aria-label="Close">×</button></h3><div style="display:flex;gap:12px;align-items:center">${plantImg(p.crop)}<div>Grown ${p.grown} of ${plural(p.need, 'day')}.<br>${rd > C.days ? '<span class="bad">Won\'t be ripe before market.</span>' : rd === C.days ? `<b class="money">Ready day ${rd}: goes to your market stall.</b>` : `Ready on day ${rd}.`}</div></div>${upTiles(p, null, 0)}`;
-  } else {
-    const sp = pop.speed && pop.crop !== 'jal', base = pop.crop ? Core.plantCost(pop.crop, false) : 0, mult = (p.soil ? 1 + C.soilBoost : 1);
-    h = `<h3>Plot ${k + 1}: what to grow? <button class="x" data-act="close" aria-label="Close">×</button></h3><div class="crops" id="popCrops">`;
-    for (const c of C.cropOrder) {
-      const cr = C.crops[c], need = Core.daysNeeded(c, pop.speed && c !== 'jal'), rd = S.day + need - 1;
-      const poor = S.cash < cr.seed, late = rd > C.days;
-      h += `<button class="crop${pop.crop === c ? ' sel' : ''}${poor || late ? ' no' : ''}" data-act="pick" data-crop="${c}">${plantImg(c)}<b>${cr.name}</b><span class="dd">${plural(need, 'day')}</span><span class="ln2${poor ? ' late' : ''}">Costs ${money(cr.seed)}</span><span class="ln2 sell">Sells ${money(cr.value * mult)}${p.sprinkler ? ' x2' : ''}</span>${late ? '<span class="late">Too late</span>' : poor ? '<span class="late">Not enough cash</span>' : rd === C.days ? '<span class="mk">For market</span>' : ''}</button>`;
-    }
-    h += `</div>${upTiles(p, sp, base)}`;
-    const cost = pop.crop ? Core.plantCost(pop.crop, sp) : 0, tooLate = pop.crop && S.day + Core.daysNeeded(pop.crop, sp) - 1 > C.days;
-    h += `<div class="popfoot"><span>Total <b class="money">${money(cost)}</b> <span class="${S.cash < cost ? 'late' : 'dim'}">you have ${money(S.cash)}</span></span><button class="btn" data-act="plant" ${!pop.crop || tooLate || S.cash < cost ? 'disabled' : ''}>${tooLate ? 'Too late' : 'Plant'}</button></div>`;
+    h = `<h3>Land for sale <button class="x" data-act="close" aria-label="Close">✕</button></h3><p class="ptext">One more plot means one more pepper growing every day.</p>
+      <div class="popfoot"><div class="tot"><b class="money">${money(c)}</b><span class="${S.cash < c ? 'late' : 'dim'}">You have ${money(S.cash)}</span></div><button class="btn gold" data-act="plot" ${S.cash < c ? 'disabled' : ''}>Buy plot</button></div>${S.cash < c ? `<div class="warnline">You need ${money(c - S.cash)} more.</div>` : ''}`;
+    e.innerHTML = h; placePop(); return;
   }
+  h = `<h3>Plot ${k + 1} <button class="x" data-act="close" aria-label="Close">✕</button></h3>`;
+  const sp = popSpeed(p), mult = p.soil || pop.ups.has('soil') ? 1 + C.soilBoost : 1, x2 = p.sprinkler || pop.ups.has('sprinkler');
+  if (!p.crop) {
+    h += `<div class="crops" id="popCrops">`;
+    for (const c of C.cropOrder) {
+      const cr = C.crops[c], need = Core.daysNeeded(c, sp), fits = Core.fitsWeek(S, p, c, sp), sel = pop.crop === c;
+      h += `<button class="crop${sel ? ' sel' : ''}${fits ? '' : ' no'}" data-act="pick" data-crop="${c}" aria-pressed="${sel}">${sel ? '<span class="ck">✓</span>' : ''}${plantImg(c)}<b>${cr.name}</b>${heat(c)}<span class="dd">${plural(need, 'day')}</span>${fits ? `<span class="pr"><span>${money(cr.seed)}</span> → <span class="sell">${money(cr.value * mult)}${x2 ? ' ×2' : ''}</span></span>` : `<span class="why">Not ready by market day</span>`}</button>`;
+    }
+    h += `</div>`;
+  } else {
+    const left = p.need - p.grown, rd = Core.readyDay(S, p);
+    h += `<div class="growing">${plantImg(p.crop)}<div><b>${C.crops[p.crop].name}</b> is growing<br>${rd >= C.days ? `Ready on day ${rd}: it goes to your market stall.` : left === 1 ? 'Ready tomorrow!' : `Ready in ${plural(left, 'day')}.`}</div></div>`;
+  }
+  h += `<div class="ups" id="popUps"><div class="uph">Upgrades for this plot (all week)</div>`;
+  const spare = S.cash - popTotal(p);
+  for (const u of C.upgradeOrder) {
+    const U = C.upgrades[u], own = p[u], on = pop.ups.has(u), poor = !own && !on && spare < U.cost;
+    const useless = u === 'speed' && !own && p.crop && p.need - p.grown <= 1;
+    const what = useless ? 'Already ready tomorrow' : UPS[u][1];
+    const side = own ? '<span class="pchip own">✓ Yours</span>' : on ? `<span class="pchip on">✓ ${money(U.cost)}</span><span class="rm" aria-hidden="true">✕</span>` : `<span class="pchip${poor ? ' poor' : ''}">${money(U.cost)}</span>`;
+    h += `<button class="uprow${own ? ' own' : on ? ' on' : ''}${useless ? ' dis' : ''}" data-act="${own || useless ? 'none' : 'up'}" data-kind="${u}" ${own || useless ? 'aria-disabled="true"' : ''} aria-pressed="${on}">${img(UPS[u][0], 28)}<span class="nm"><b>${U.name}</b><span>${what}</span></span>${side}</button>`;
+  }
+  h += `</div>`;
+  const total = popTotal(p), can = total <= S.cash, label = !p.crop ? (pop.crop ? 'Plant ✓' : 'Pick a pepper') : pop.ups.size ? 'Buy ✓' : 'Done';
+  h += `<div class="popfoot"><div class="tot"><b class="${can ? 'money' : 'late'}">${money(total)}</b><span class="dim">You have ${money(S.cash)}</span></div><button class="btn gold" data-act="${p.crop && !pop.ups.size ? 'close' : 'checkout'}" ${(!p.crop && !pop.crop) || !can ? 'disabled' : ''}>${label}</button></div>`;
+  if (!can) h += `<div class="warnline">Not enough cash. ${TAP} an upgrade again to take it off.</div>`;
   e.innerHTML = h; placePop();
 }
 function placePop() {
   const e = $('pop'); if (!e || !pop) return; const p = G.plots[pop.k];
   const w = e.offsetWidth, hh = e.offsetHeight, SW = VW * K, SH = VH * K;
   let x = (p.x + p.w + 8) * K + 4; if (x + w > SW - 6) x = (p.x - 8) * K - w + 4; if (x < 6) x = Math.max(6, (SW - w) / 2);
-  let y = (p.y + p.h / 2) * K - hh / 2 + 4; y = Math.max(33 * K, Math.min(SH - hh, y)); // stay below the day and cash panels
+  let y = (p.y + p.h / 2) * K - hh / 2 + 4; y = Math.max(6, Math.min(SH - hh - 4, y));
   e.style.left = x + 'px'; e.style.top = y + 'px';
 }
 stage.addEventListener('click', e => {
   const b = e.target.closest('#pop [data-act]'); if (!b || b.disabled) return; e.stopPropagation();
-  const a = b.dataset.act, k = pop.k;
+  const a = b.dataset.act, k = pop.k, p = S.plots[k];
+  if (a === 'none') return;
   if (a === 'close') return closePop();
-  if (a === 'pick') { pop.crop = b.dataset.crop; if (pop.crop === 'jal') pop.speed = false; }
-  else if (a === 'speed') pop.speed = !pop.speed;
-  else if (a === 'plot') { const r = Core.buyPlot(S); if (!r.ok) return toast(r.msg); G.sync(S); openPop(k); render(); return; }
-  else if (a === 'popup') { const r = Core.buyUpgrade(S, k, b.dataset.kind); if (!r.ok) return toast(r.msg); G.sync(S); G.sel = k; render(); }
-  else if (a === 'plant') { const r = Core.plant(S, k, pop.crop, pop.speed && pop.crop !== 'jal'); if (!r.ok) return toast(r.msg); lastCrop = pop.crop; G.sync(S); closePop(); render(); const nx = S.plots.findIndex(p => p.owned && !p.crop); if (nx >= 0 && !tut) openPop(nx); return; }
+  if (a === 'pick') {
+    const c = b.dataset.crop;
+    if (!Core.fitsWeek(S, p, c, popSpeed(p))) return toast(`${C.crops[c].name} needs ${plural(Core.daysNeeded(c, popSpeed(p)), 'day')}. Market day comes first.`);
+    pop.crop = pop.crop === c ? null : c;
+  } else if (a === 'up') {
+    const u = b.dataset.kind;
+    if (pop.ups.has(u)) {
+      pop.ups.delete(u);
+      if (u === 'speed' && pop.crop && !Core.fitsWeek(S, p, pop.crop, p.speed)) { toast(`Without SpeedGro, ${C.crops[pop.crop].name} would not be ready in time.`); pop.crop = null; }
+    } else {
+      const short = C.upgrades[u].cost - (S.cash - popTotal(p));
+      if (short > 0) return toast(`You need ${money(short)} more for ${C.upgrades[u].name}.`);
+      pop.ups.add(u);
+    }
+  } else if (a === 'plot') { const r = Core.buyPlot(S); if (!r.ok) return toast(r.msg); G.sync(S); render(); openPop(k); return; }
+  else if (a === 'checkout') {
+    const planted = !p.crop ? pop.crop : null;
+    const r = Core.checkout(S, k, planted, [...pop.ups]); if (!r.ok) return toast(r.msg);
+    if (planted) lastCrop = planted;
+    G.sync(S); closePop(); render();
+    const nx = S.plots.findIndex(q => q.owned && !q.crop); if (planted && nx >= 0 && !tut) openPop(nx);
+    return;
+  }
   drawPop();
 });
 
-// ---------- market (day 7): one pile, one price lever, a closing bell ----------
+// ---------- market (day 7): one pile, one price dial, a closing bell ----------
+// Shoppers come at a steady pace all day. Higher price: fewer of them buy, each pays more.
+// The helper always knows the answer: the highest price that still sells the whole pile by 4 PM.
 const MKT_TICK = 1;            // real seconds per market tick (40 ticks = 40 seconds)
-const tickTime = t => { const mins = 8 * 60 + Math.floor(t * 8 * 6 / C.marketTicks) * 10, h = Math.floor(mins / 60), m = mins % 60; return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+const tickTime = Core.tickTime;
 function startMarket() {
   mode = 'market'; G.sync(S); G.mode = 'market'; G.walkers = []; G.mktNow = 0; marketClock = 2 / 18;
   const best = Math.max((store.get(LB_KEY, [])[0] || {}).score || 0, store.get(BEST_KEY, 0) || 0);
-  mkt = { open: false, t: 0, now: 0, base: S.cash, best, soldOutTick: null, done: !S.market || S.market.done };
+  mkt = { open: false, t: 0, now: 0, base: S.cash, best, done: !S.market || S.market.done };
   G.marketStock = S.market ? S.market.left : 0; shownCash = S.cash; coinTarget = S.cash;
   if (mkt.done) { Core.closeMarket(S); mode = 'over'; G.mode = 'over'; }
   render();
-  needleWas = 0;
-  if (!mkt.done) notice('MARKET DAY', 'Sell your whole pile right by the 4 PM bell.', `<div class="howto">
-    <div class="hrow"><b class="hn">1</b><div class="hvis">${paceMeter(0.3, true)}</div><div>Watch the <b>pace meter</b>. It shows if you're selling too fast or too slow for the time left.</div></div>
-    <div class="hrow"><b class="hn">2</b><div class="hvis"><div class="minilever"><span class="mlo">◀ Sale</span><span>Normal</span><span class="mhi">Raise ▶</span></div></div><div><b>Too fast?</b> Raise your price: fewer buyers, bigger coins. <b>Too slow?</b> Lower it so more shoppers buy.</div></div>
-    <div class="hrow"><b class="hn">3</b><div class="hvis">${dayStrip({ tick: 0 }, true)}</div><div>Shoppers come in waves, busiest at the <b>lunch rush</b>. The meter already counts everyone still coming, so just follow it.</div></div>
-    <div class="hfoot">Follow the meter. Anything left at 4 PM goes to waste.</div></div>`, 'Set up my stall ▶');
+  if (!mkt.done) notice('MARKET DAY', 'Sell everything by the 4 PM bell.', `<div class="howto">
+    <div class="hrow"><b class="hn">1</b><div class="hvis"><span class="mdial demo"><span class="pm">−</span><span class="lvl">Price ×1.5</span><span class="pm">+</span></span></div><div><b>Higher price:</b> fewer shoppers buy, but each one pays more.</div></div>
+    <div class="hrow"><b class="hn">2</b><div class="hvis"><span class="say raise demo">Sells out at 11:00 AM. Raise it!</span></div><div>The helper shows <b>when you'll sell out</b>. Selling out early means you could charge more.</div></div>
+    <div class="hrow"><b class="hn">3</b><div class="hvis"><span class="say keep demo">Sells out at 3:48 PM. Keep it.</span></div><div>Best finish: your last bottle goes right before the bell. <b>Just do what the helper says.</b></div></div></div>`, 'Set up my stall ▶');
 }
-function setLever(k) { Core.setNotch(S, k); render(); }
+function setPrice(k) { Core.setStep(S, k); render(); }
 function marketTick(dt) {
   if (!mkt) return; mkt.now += dt; G.mktNow = mkt.now;
   // a few people stroll by before opening so the street feels alive
@@ -2363,59 +2596,48 @@ function marketTick(dt) {
   mkt.t -= dt; if (mkt.t > 0) return; mkt.t = MKT_TICK;
   const r = Core.marketTick(S), m = S.market;
   for (let i = 0; i < Math.min(2, Math.max(0, r.passers - r.buyers)); i++) G.addWalker(false, mkt.now - i * 0.35);
-  for (let i = 0; i < Math.min(3, r.buyers); i++) G.addWalker(true, mkt.now - i * 0.5);
+  for (let i = 0; i < Math.min(3, r.buyers); i++) G.addWalker(true, mkt.now - i * 0.5, r.bought[i]);
   G.marketStock = m.left;
   marketClock = (2 + 8 * m.tick / C.marketTicks) / 18;
   if (r.money) coinBurst({ x: 228, y: 170 }, r.money, S.cash);
-  if (m.left === 0 && mkt.soldOutTick == null) mkt.soldOutTick = m.tick;
   if (m.done) { mkt.done = true; mode = 'over'; G.mode = 'over'; }
   render();
 }
-// Starting price tip: compare the pile with the day's shoppers.
-function startTip(m) { return Core.marketPace(S).rec; }
-function paceMeter(u, small) { return `<div class="pace${small ? ' small' : ''}"><div class="pz slow">Too slow</div><div class="pz ok">On pace</div><div class="pz fast">Too fast</div><i class="needle" style="left:${50 + u * 50}%"></i></div>`; }
-function dayStrip(m, done) {
-  const u = Math.min(1, m.tick / C.marketTicks), wmax = Math.max(...C.periods.map(p => p.w)), per = Core.periodAt(Math.min(m.tick, C.marketTicks - 1));
-  const heat = w => { const x = w / wmax; return x > 0.8 ? '#d8452e' : x > 0.42 ? '#e8943a' : '#e8cf6a'; };
-  return `<div class="dstrip"><span>8 AM</span><div class="sunbar"><div class="segs">${C.periods.map(p => `<div class="seg${p === per && !done ? ' now' : ''}" style="flex:${p.to - p.from};background:${heat(p.w)}" title="${p.name}"><span>${p.short}</span></div>`).join('')}</div><i style="left:${u * 100}%"></i></div><span>4 PM</span></div>`;
+// What the helper says, from the exact forecast (no guessing, no delay).
+function advice(m) {
+  const A = Core.marketAdvice(S); if (!A) return null;
+  const f = A.f, when = tickTime(f.tick), up = Core.multOf(A.rec) > Core.multOf(m.step);
+  if (A.say === 'raise') return { cls: 'raise', dir: 1, msg: `At this price you sell out at <b>${when}</b>. ${mkt.open ? 'Raise' : 'Start higher'}: bigger coins! <b>+</b>` };
+  if (A.say === 'lower') return { cls: 'lower', dir: -1, msg: `At this price <b>${plural(f.left, 'item')}</b> will be left at 4 PM. <b>−</b> Lower it!` };
+  if (A.say === 'cheapest') return { cls: 'lower', dir: 0, msg: `Lowest price, and still ${plural(f.left, 'item')} left at 4 PM. Next time, buy ads.` };
+  return { cls: 'keep', dir: 0, msg: `You sell out at <b>${when}</b> with nothing wasted. Best price now: <b>keep it.</b>` };
 }
-let needleWas = 0;
+function sunBar(m, f) {
+  const u = Math.min(1, m.tick / C.marketTicks), at = f && f.sellsOut ? Math.min(1, f.tick / C.marketTicks) : null;
+  return `<div class="dstrip"><span>8 AM</span><div class="sunbar"><div style="width:${u * 100}%"></div>${at != null ? `<span class="soldmk" style="left:${at * 100}%" title="Sells out">${img('bottle', 18)}</span>` : ''}<i style="left:${u * 100}%"></i></div><span>4 PM ${img('sun', 14)}</span></div>`;
+}
 function marketBar() {
   const m = S.market, mk = mkt; if (!m || !mk) return '';
   let pile = ''; const shown = Math.min(m.start, 24);
-  const ord = m.start <= 24 ? (m.kinds || []) : []; for (let i = 0; i < shown; i++) { const x = ord[i] ? { kind: ord[i] } : (S.stock[i] || { kind: 'crate' }); const gone = m.start <= 24 ? i < m.sold : i >= Math.round(m.left * shown / Math.max(1, m.start)); pile += `<span style="opacity:${gone ? 0.2 : 1}">${x.kind === 'bottle' ? img('bottle', 18) : img('crate', 14)}</span>`; }
+  for (let i = 0; i < shown; i++) { const gone = m.start <= 24 ? i < m.sold : i >= Math.round(m.left * shown / Math.max(1, m.start)); const kind = m.kinds[i] || 'crate'; pile += `<span style="opacity:${gone ? 0.2 : 1}">${kind === 'bottle' ? bottleOf(m.crops[i], 20) : img('crate', 15)}</span>`; }
   const pileBox = `<div class="mpile"><div class="big2">${m.left} <span>left</span></div><div class="crates">${pile || '<span class="dim">empty</span>'}</div><div class="msales">Sales <b class="money">${money(m.earned)}</b></div></div>`;
-  if (!m.start) return `<div class="mkt3">${pileBox}<div class="content"><h2>Nothing to sell</h2><p>Your pile is empty. Next time, cook sauce in the kitchen or plant crops that ripen on day ${C.days}.</p></div><div class="next"><button class="btn gold" data-act="final">See your score ▶</button></div></div>`;
-  const per = Core.periodAt(Math.min(m.tick, C.marketTicks - 1));
-  let rec = -1, msg, cls = '', u = 0;
+  if (!m.start) return `<div class="mkt3">${pileBox}<div class="content"><h2>Nothing to sell</h2><p>Your stall is empty. Next time, cook hot sauce or plant peppers that ripen on day ${C.days}.</p></div><div class="next"><button class="btn gold" data-act="final">See your score ▶</button></div></div>`;
+  let say = '', A = null, f = null;
   if (mk.done) {
-    const won = m.earned, isBest = S.cash > mk.best && mk.best > 0;
+    const won = m.earned, top = Math.round(Core.bestMarketMoney(m.items, m.crowd)), isBest = S.cash > mk.best && mk.best > 0;
     if (!mk.savedBest) { mk.savedBest = true; if (S.cash > (store.get(BEST_KEY, 0) || 0)) store.set(BEST_KEY, S.cash); }
-    const top = Math.round(Core.topMarketMoney(m.items, m.crowd));
-    msg = won >= top ? `<span class="good">Perfect! That's the most this pile could earn.</span>` : m.left ? `<span class="bad">${plural(m.left, 'item')} left at the bell, wasted.</span> Best possible: ${money(top)}.` : `Sold out at ${tickTime(mk.soldOutTick)}. Best possible: ${money(top)}.`;
-    msg += `<br>Market sales <b class="money">${money(won)}</b>${isBest ? ' <span class="newbest">Your best week yet!</span>' : ''}`;
-  } else if (!mk.open) {
-    rec = startTip(m);
-    msg = `Pick a starting price, then open the stall. Good start: <b>${C.lever[rec].name}</b>.`;
+    say = `<div class="say ${m.left ? 'lower' : 'keep'}">${m.left ? `${plural(m.left, 'item')} left at the bell.` : `Sold out at ${tickTime(m.soldOutTick)}!`} Sales <b>${money(won)}</b>${won >= top ? ' · the most this stall could earn!' : ` · best possible ${money(top)}`}${isBest ? ' · <b>your best week yet!</b>' : ''}</div>`;
   } else {
-    const p = Core.marketPace(S), raw = Math.sign(p.rec - m.notch);
-    // Steady advice: a new suggestion must hold for a few ticks; after the player moves the lever, start from "keep".
-    const A = mk.adv || (mk.adv = { dir: 0, notch: m.notch, cnt: 0, tick: m.tick });
-    if (A.notch !== m.notch) { A.notch = m.notch; A.dir = 0; A.cnt = 0; A.tick = m.tick; }
-    else if (A.tick !== m.tick) { A.tick = m.tick; if (raw === A.dir) A.cnt = 0; else if (++A.cnt >= (raw ? 3 : 2)) { A.dir = raw; A.cnt = 0; } }
-    const dir = A.dir, lo = p.leftover, items = plural(lo, 'item');
-    if (dir > 0) { cls = 'fast'; rec = m.notch + 1; u = Math.max(0.55, p.u); msg = lo ? `Bigger coins earn more here. <b>Raise price ▶</b>` : `Too fast: you'd sell out early. <b>Raise price ▶</b>`; }
-    else if (dir < 0) { cls = 'slow'; rec = m.notch - 1; u = Math.min(-0.55, p.u); msg = lo ? `Too slow: ${lo} left at 4 PM! <b>◀ Lower price</b>` : `Big crowd now: sell more! <b>◀ Lower price</b>`; }
-    else { cls = 'ok'; u = lo ? -0.2 : Math.max(-0.22, Math.min(0.22, p.u));
-      msg = lo ? (m.notch ? (m.tick < 28 ? `Good price for now. <b>Keep it.</b>` : `Best price, even with ${items} left. <b>Keep it.</b>`) : `Even on Sale, ${items} will be left.`) : m.notch === 2 ? 'On pace at Raise. <b>Keep it!</b>' : 'On pace to sell out at 4 PM. <b>Keep it.</b>'; }
+    A = advice(m); f = Core.forecast(m);
+    say = `<div class="say ${A.cls}" id="say">${A.msg}</div>`;
   }
-  const lever = `<div class="lever" id="lever" role="radiogroup" aria-label="Price">${C.lever.map((L, i) => `<button class="notch${m.notch === i ? ' on' : ''}${rec === i ? ' rec' : ''}" data-act="lever" data-k="${i}" role="radio" aria-checked="${m.notch === i}" ${mk.done ? 'disabled' : ''}><span class="knob"></span><span class="lbl">${L.name} <small>${['more buyers', '', 'bigger coins'][i]}</small></span></button>`).join('')}</div>`;
-  const head = mk.done ? (m.left ? 'Closing bell!' : 'Sold out!') : mk.open ? `${tickTime(m.tick)} · ${per.name}` : 'Market Day';
-  const meter = mk.done ? '' : paceMeter(needleWas);
+  const steps = C.priceSteps.length, pips = C.priceSteps.map((_, i) => `<i class="${i === m.step ? 'on' : i < m.step ? 'lo' : ''}"></i>`).join('');
+  const dial = `<div class="mdial" id="dial"><button class="pm${A && A.dir < 0 ? ' rec' : ''}" data-act="price" data-d="-1" ${mk.done || m.step === 0 ? 'disabled' : ''} aria-label="Lower price">−</button>
+    <div class="mid"><div class="lvl">Price ×${Core.multOf(m.step)}</div><div class="pips">${pips}</div><div class="ends"><span>more buyers</span><span>bigger coins</span></div></div>
+    <button class="pm${A && A.dir > 0 ? ' rec' : ''}" data-act="price" data-d="1" ${mk.done || m.step === steps - 1 ? 'disabled' : ''} aria-label="Raise price">+</button></div>`;
+  const head = mk.done ? (m.left ? 'Closing bell!' : 'Sold out!') : mk.open ? `${tickTime(m.tick)}` : 'Set your price, then open';
   const btn = mk.done ? '<button class="btn gold" data-act="final">See your score ▶</button>' : !mk.open ? '<button class="btn gold" data-act="open">Open the stall ▶</button>' : `<button class="btn plain small" data-act="mfast">${mk.fast ? 'Normal speed' : 'Faster ▶▶'}</button>`;
-  const html = `<div class="mkt3">${pileBox}<div class="content mcore"><div class="mtop"><h2>${head}</h2>${dayStrip(m, mk.done)}</div>${meter}<p class="mhelp ${cls}${mk.open && !mk.done ? ' live' : ''}" id="mhelp">${msg}</p>${lever}</div><div class="next">${btn}</div></div>`;
-  const target = u; requestAnimationFrame(() => { const n = document.querySelector('#bar .needle'); if (n) n.style.left = (50 + target * 50) + '%'; needleWas = target; });
-  return html;
+  return `<div class="mkt3">${pileBox}<div class="content mcore"><div class="mtop"><h2>${head}</h2>${sunBar(m, f)}</div>${say}${dial}</div><div class="next">${btn}</div></div>`;
 }
 
 // ---------- money feels good: coins fly into the cash counter ----------
@@ -2455,12 +2677,12 @@ bar.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act; let r = { ok: true };
   if (a === 'step') return go(b.dataset.step);
-  if (a === 'next') { const i = STEPS.findIndex(s => s[0] === step); return go(STEPS[Math.min(3, i + 1)][0]); }
+  if (a === 'next') { const i = STEPS.findIndex(s => s[0] === step); return go(STEPS[Math.min(STEPS.length - 1, i + 1)][0]); }
   if (a === 'go') return startDay();
   if (a === 'skip') { speed = 6; return; }
   if (a === 'final') return showEnd();
-  if (a === 'lever') return setLever(+b.dataset.k);
-  if (a === 'replant') { let n = 0; S.plots.forEach((p, i) => { if (p.owned && !p.crop && Core.plant(S, i, lastCrop, false).ok) n++; }); if (!n) toast('Not enough cash, or too late in the week for that crop.'); G.sync(S); closePop(); return render(); }
+  if (a === 'price') return setPrice(S.market.step + (+b.dataset.d));
+  if (a === 'replant') { let n = 0; S.plots.forEach((p, i) => { if (p.owned && !p.crop && Core.fitsWeek(S, p, lastCrop) && Core.plant(S, i, lastCrop).ok) n++; }); if (!n) toast('Not enough cash.'); G.sync(S); closePop(); return render(); }
   if (a === 'open') { mkt.open = true; mkt.t = 0.2; return render(); }
   if (a === 'mfast') { mkt.fast = !mkt.fast; return render(); }
   if (a === 'plot') { r = Core.buyPlot(S); }
@@ -2480,77 +2702,64 @@ cv.addEventListener('click', e => {
 });
 cv.addEventListener('mousemove', e => { const p = toBoard(e); G.hover = mode === 'evening' ? G.plotAt(p.x, p.y) : -1; cv.style.cursor = G.hover >= 0 || mode === 'day' ? 'pointer' : 'default'; });
 cv.addEventListener('mouseleave', () => { G.hover = -1; });
-addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); if ((mode === 'market') && S && S.market && !S.market.done && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { setLever(S.market.notch + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); if ((mode === 'market') && S && S.market && !S.market.done && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { setPrice(S.market.step + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault(); } });
 function toBoard(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * VW, y: (e.clientY - r.top) / r.height * VH }; }
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); }
 
-// ---------- score page ----------
-function tipsFor(s) {
-  const tips = [], st = s.stats, m = s.market;
+// ---------- score page: short and visual ----------
+// One tip, the most useful one.
+function tipFor(s) {
+  const st = s.stats, m = s.market;
   if (m && m.start) {
-    const coach = Core.coachMarketMoney(m.items, m.crowd), best = Math.round(Core.topMarketMoney(m.items, m.crowd));
-    if (m.left) tips.push(`${plural(m.left, 'item')} went to waste at the closing bell. Switch to Normal or Sale sooner so the pile clears by 4 PM.`);
-    else if (best - m.earned >= 5 && mkt && mkt.soldOutTick != null && mkt.soldOutTick < C.marketTicks - 2) tips.push(`You sold out at ${tickTime(mkt.soldOutTick)}. A higher price would have earned more: the best finish sells the last item right at the bell.`);
-    if (best - m.earned >= 10) tips.push(`Moving the lever the moment the pace meter says so earns about ${money(coach)} with this pile (you made ${money(m.earned)}).`);
-    if (!Core.adShoppers(s) && m.start >= 10) tips.push('A heavier crowd lets you charge more. With a big pile, ads pay for themselves.');
+    const best = Math.round(Core.bestMarketMoney(m.items, m.crowd));
+    if (m.left) return `${plural(m.left, 'item')} went to waste. Lower the price when the helper says so.`;
+    if (best - m.earned >= 10 && m.soldOutTick != null && m.soldOutTick < C.marketTicks - 2) return `You sold out at ${tickTime(m.soldOutTick)}. Raise the price when the helper says so.`;
   }
-  if (!st.bottles) tips.push(`You never cooked sauce. Each bottle is worth ${C.sauceMult} times what the cart pays.`);
-  else if (st.cartSales < 40) tips.push('Early cart sales pay for plots and upgrades. Sell to the cart early, cook sauce later.');
-  if (s.plots.some(p => p.wasted)) tips.push(`Some crops were still growing after day ${C.days} and were worth nothing. Try SpeedGro late in the week.`);
-  if (Core.ownedCount(s) < 4) tips.push('More plots mean more crops. Buy land early so it pays for itself.');
-  if (!tips.length) tips.push(s.cash >= C.bestKnown * 0.8 ? 'Great week! Try a different plan and see if it beats this one.' : 'Upgrade plots early: a sprinkler doubles every harvest from that plot for the rest of the week.');
-  return tips.slice(0, 3);
+  if (!st.bottles) return `Cook some hot sauce: a bottle sells for ${C.sauceMult}× the cart price.`;
+  if (Core.ownedCount(s) < 4) return 'Buy land early. More plots, more peppers.';
+  if (s.plots.some(p => p.wasted)) return `Some peppers weren't ripe by day ${C.days}. Plant Chili late in the week.`;
+  if (!Core.adShoppers(s) && m && m.start >= 10) return 'Ads bring more shoppers, so you can charge more.';
+  return s.cash >= C.bestKnown * 0.8 ? 'Amazing week! Try a new plan to beat it.' : 'Sprinklers early: 2 crates every harvest, all week.';
 }
 function showEnd(saved) {
   closeOverlays(); mode = 'over'; G.mode = 'over';
   const s = S, st = s.stats, score = s.cash, lb = store.get(LB_KEY, []);
   const qualifies = !saved && (lb.length < 10 || score > lb[lb.length - 1].score);
+  const rank = saved ? lb.findIndex(r => r.id === saved) + 1 : 0;
   const o = document.createElement('div'); o.className = 'over endw'; o.id = 'endScr';
-  o.innerHTML = `<div class="endbox wood">
-    <div class="ledger paper">
-      <div>${esc(farmName())} finished the week with</div>
-      <div class="score">${money(score)}</div>
-      <div class="dim">Best plan our computer found: ${money(C.bestKnown)}. ${score >= C.bestKnown ? '<b>You beat it!</b>' : 'Can you beat it?'}</div>
-      ${qualifies ? `<div><b>Top 10! Sign the board:</b></div><div class="nameIn"><input id="lbName" maxlength="14" placeholder="Your name" aria-label="Your name"><button class="btn" id="lbSave">Save</button></div>` : ''}
-      <h3>Tips for next time</h3><ul>${tipsFor(s).map(t => `<li>${t}</li>`).join('')}</ul>
-      <h3>Your week</h3>
-      <div class="ln"><span>Started with</span><b>${money(C.startCash)}</b></div>
-      <div class="ln"><span>Night cart sales</span><b>${money(st.cartSales)}</b></div>
-      <div class="ln"><span>Market sales</span><b>${money(st.marketSales)}</b></div>
-      <div class="ln"><span>Spent on seeds and boosts</span><b>${money(st.spentSeeds)}</b></div>
-      <div class="ln"><span>Spent on plots and upgrades</span><b>${money(st.spentFarm)}</b></div>
-      <div class="ln"><span>Spent on ads</span><b>${money(st.spentAds)}</b></div>
-      <div class="ln"><span>Bottles of sauce cooked · items wasted</span><b>${st.bottles} · ${st.leftover}</b></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <div class="board chalk"><h3>Top 10 farms</h3><table>${Array.from({ length: 10 }, (_, i) => { const r = lb[i]; return r ? `<tr class="${saved && r.id === saved ? 'meRow' : ''}"><td>${i + 1}.</td><td>${esc(r.name)}</td><td style="color:#b8c8b0">${esc(r.farm || '')}</td><td class="n">${money(r.score)}</td></tr>` : `<tr><td>${i + 1}.</td><td style="color:#6a7a70">...</td><td></td><td></td></tr>`; }).join('')}</table></div>
-      <button class="btn gold" id="again" style="font-size:18px;padding:12px">Play again</button>
-      <button class="btn plain" id="toTitle">Title screen</button>
-    </div></div>`;
+  o.innerHTML = `<div class="endcard paper">
+    <div class="endart">${img('bigbottle', 120)}</div>
+    <div class="endsauce">${esc(farmName())}</div>
+    <div class="score">${money(score)}</div>
+    ${rank ? `<div class="rankb">#${rank} on your Top 10!</div>` : ''}
+    <div class="stats3"><div>${img('wheel', 30)}<b class="money">${money(st.cartSales)}</b><span>cart</span></div><div>${img('tent', 30)}<b class="money">${money(st.marketSales)}</b><span>market</span></div><div>${img('bottle', 30)}<b>${st.bottles}</b><span>bottles</span></div></div>
+    <div class="tip1">${img('flame', 20)} ${tipFor(s)}</div>
+    ${qualifies ? `<div class="nameIn"><label for="lbName">${img('coin', 18)} Top 10! Your name:</label><input id="lbName" maxlength="14" placeholder="Your name"><button class="btn gold" id="lbSave">Save</button></div>` : ''}
+    <div class="endbtns"><button class="btn gold" id="again">Play again</button><button class="btn plain" id="eTop">Top 10</button><button class="btn plain" id="toTitle">Home</button></div>
+  </div>`;
   wrapEl.append(o); bar.hidden = true;
-  $('again').onclick = () => newGame(false); $('toTitle').onclick = showTitle;
+  $('again').onclick = () => newGame(false); $('toTitle').onclick = showTitle; $('eTop').onclick = () => showScores(() => showEnd(saved || 'x'));
   if (qualifies) { const inp = $('lbName'); inp.value = prefs.player || ''; setTimeout(() => inp.focus(), 50);
     const save = () => { const name = inp.value.trim() || 'Farmer'; prefs.player = name; store.set(PREF_KEY, prefs); const id = Date.now() + ''; lb.push({ id, name, farm: farmName(), score, date: new Date().toISOString().slice(0, 10) }); lb.sort((a, b) => b.score - a.score); store.set(LB_KEY, lb.slice(0, 10)); showEnd(id); };
     $('lbSave').onclick = save; inp.onkeydown = e => { if (e.key === 'Enter') save(); }; }
 }
-function showScores() {
+function showScores(back) {
   closeOverlays(); const lb = store.get(LB_KEY, []);
   const o = document.createElement('div'); o.className = 'over endw'; o.id = 'endScr';
-  o.innerHTML = `<div class="wood" style="padding:16px;width:min(520px,100%)"><div class="board chalk"><h3>Top 10 farms</h3><table>${lb.map((r, i) => `<tr><td>${i + 1}.</td><td>${esc(r.name)}</td><td style="color:#b8c8b0">${esc(r.farm || '')}</td><td class="n">${money(r.score)}</td></tr>`).join('') || '<tr><td>No scores yet. Go set one!</td></tr>'}</table></div><button class="btn plain" id="toTitle" style="width:100%;margin-top:12px">Back</button></div>`;
-  wrapEl.append(o); $('toTitle').onclick = showTitle;
+  o.innerHTML = `<div class="endcard paper" style="width:min(540px,100%)"><h3 class="lbh">${img('coin', 22)} Top 10</h3><table class="lbt">${lb.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.name)}</td><td class="dim">${esc(r.farm || '')}</td><td class="n money">${money(r.score)}</td></tr>`).join('') || '<tr><td>No scores yet. Go set one!</td></tr>'}</table><div class="endbtns"><button class="btn plain" id="toTitle">Back</button></div></div>`;
+  wrapEl.append(o); $('toTitle').onclick = back || showTitle;
 }
 
 // ---------- tutorial ----------
 const boardRect = (x, y, w, h) => () => { const r = cv.getBoundingClientRect(), k = r.width / VW; return { left: r.left + x * k, top: r.top + y * k, width: w * k, height: h * k }; };
 const TSTEPS = [
-  { t: 'Welcome to Fuego Farm!', p: `You run a pepper farm for one week. Each evening you plant peppers and upgrade your plots. Each day your farmhands grow and pick them. Sell peppers to the night cart for cash, or cook them into hot sauce worth ${C.sauceMult} times as much. On day 7, sell all your sauce at the farmers market. Finish with the most money to win!` },
-  { el: boardRect(G.FX0 - 4, G.FY0 - 6, G.FX1 - G.FX0 + 8, G.FY1 - G.FY0 + 8), t: 'Your field', p: `You start with 1 plot. Every plot you own grows by itself. Flashing plots are empty: ${tap} one to plant it. ${TAP} a FOR SALE lot to buy more land.`, before: () => closePop() },
-  { el: '#popCrops', t: 'Pick a pepper', p: 'Jalapeno is ready in 1 day, Habanero in 2, Chili in 3. Slower peppers sell for more.', before: () => openPop(0) },
-  { el: '#popUps', t: 'Upgrades', p: `SpeedGro (${money(C.speedCost)}) makes Habanero or Chili ready a day sooner. Sprinkler and fertilizer stay on the plot all week. Sprinkler (${money(C.sprinklerCost)}): 2 crates per harvest. Fertilizer (${money(C.soilCost)}): its peppers sell for 50% more. ${TAP} any plot you own to upgrade it.`, before: () => openPop(0) },
-  { el: '#pileBox', t: 'Your market stall', p: 'Step 2 shows what you will sell on day 7 and how many shoppers will come. A big pile needs more shoppers: buy ads, or you will have to put things on Sale.', before: () => go('market') },
-  { el: '#tonightBox', t: 'Cash now, or sauce later?', p: `Step 3 splits the day's harvest. The cart pays cash that evening, for seeds and upgrades. The kitchen cooks the rest into sauce worth ${C.sauceMult} times as much, paid at the market.`, before: () => { go('tomorrow'); } },
-  { t: 'Market day', p: 'On day 7 you sell your pile. A pace meter shows if you are selling too fast or too slow. Too fast: raise your price. Too slow: lower it. Try to sell your last item right at the 4 PM bell.' },
-  { el: '#steps', t: 'Every evening', p: 'Go through Plant, Market and Tonight, then press Start. Now plant your first plot. Good luck!', before: () => go('plant'), after: () => { go('plant'); openPop(0); } },
+  { t: 'Welcome to Fuego Farm!', p: `Grow peppers for 6 days. Sell them for cash, or cook them into hot sauce worth ${C.sauceMult}× as much. On day 7, sell your sauce at the market. Most money wins!` },
+  { el: boardRect(G.FX0 - 4, G.FY0 - 6, G.FX1 - G.FX0 + 8, G.FY1 - G.FY0 + 8), t: 'Your field', p: `Every plot you own grows by itself. ${TAP} a flashing plot to plant it. ${TAP} the FOR SALE lot to buy more land.`, before: () => closePop() },
+  { el: '#popCrops', t: 'Pick a pepper', p: 'Hotter peppers take longer and sell for more. Chili: 1 day. Jalapeño: 2 days. Habanero: 3 days.', before: () => openPop(0) },
+  { el: '#popUps', t: 'Upgrades', p: `They stay on the plot all week. ${TAP} one to add it, ${tap} again to take it off.`, before: () => openPop(0) },
+  { el: '#tonightBox', t: 'Cash now, or sauce later?', p: `Cash pays for seeds and land tomorrow. Sauce is worth ${C.sauceMult}× on market day.`, before: () => { go('tomorrow'); } },
+  { el: '#pileBox', t: 'Your market stall', p: 'Shows what you will sell on day 7 and about how much it will earn. Ads bring more shoppers.', before: () => go('market') },
+  { el: '#steps', t: 'Every evening', p: 'Plant, Harvest, Market, then start the day. Now plant your first plot!', before: () => go('plant'), after: () => { go('plant'); openPop(0); } },
 ];
 function startTutorial() { tut = { i: 0 }; const hole = document.createElement('div'); hole.className = 'hole'; hole.id = 'hole'; const card = document.createElement('div'); card.className = 'tut paper'; card.id = 'tutCard'; const blk = document.createElement('div'); blk.className = 'tblock'; blk.id = 'tblock'; document.body.append(blk, hole, card); showStep(); }
 function endTutorial() { const s = TSTEPS[tut.i]; tut = null; visited = new Set(['plant']); $('hole') && $('hole').remove(); $('tblock') && $('tblock').remove(); $('tutCard') && $('tutCard').remove(); if (s.after) s.after(); else { go('plant'); openPop(0); } }

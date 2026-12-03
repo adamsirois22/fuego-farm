@@ -373,6 +373,8 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
 .stats3>div{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fffaf0;border:3px solid #e6d3a8;border-radius:12px;padding:8px 4px}
 .stats3 b{font-family:var(--hd);font-size:24px;font-weight:700}.stats3 span{font-size:14px;color:#6b5a6e}
+/* score = cash going into market day + market sales (person, 2026-12-03: the boxes must add up) */
+.stats3.sum{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}.stats3.sum>i{font-style:normal;font-family:var(--hd);font-weight:700;font-size:28px;color:#6b5a6e}.stats3.sum .tot{border-color:var(--green)}
 .tip1{font-size:17px;display:flex;gap:8px;align-items:center;justify-content:center}
 .nameIn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}.nameIn label{font-family:var(--hd);font-weight:600}
 .nameIn input{font:inherit;font-size:18px;border-radius:10px;padding:6px 10px;border:3px solid var(--ink);width:200px}
@@ -390,6 +392,69 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 .banner h2{font-size:24px}.banner h2 small{font-size:15px}
 .ship{font-size:17px}.ship .h{font-size:16px;font-family:var(--hd);font-weight:600}
 .cash .big{font-size:34px}.cash .from{font-size:16px}
+
+/* v8: farm event card (pops up during the day) */
+.evcard{line-height:1.2;position:absolute;z-index:9;left:50%;top:17%;transform:translateX(-50%);width:min(520px,92%);padding:14px 16px 12px;border-radius:18px;box-shadow:0 14px 40px #000a;animation:evIn .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes evIn{from{transform:translateX(-50%) scale(.7);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.evtop{display:flex;gap:14px;align-items:center}
+.evem{font-size:54px;line-height:1;filter:drop-shadow(0 3px 0 #0003)}
+.evcard h3{margin:0;font-family:var(--hd);font-size:28px;color:var(--red-d)}
+.evcard p{margin:2px 0 0;font-size:18px}
+.evbtns{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:12px}
+.evbtns .btn{height:auto;min-height:58px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;font-size:18px}
+.evbtns .btn:disabled{opacity:.6;filter:grayscale(.7);cursor:not-allowed}.evbtns .btn:disabled span{color:var(--red-d);opacity:1}
+.evbtns .btn span{font-family:var(--bd,inherit);font-size:14px;font-weight:600;opacity:.85}
+.evres{grid-column:1/-1;text-align:center;font-family:var(--hd);font-size:24px;color:var(--green);padding:10px 0}
+.evres.bad{color:var(--red-d)}
+.evtime{height:8px;border-radius:6px;background:#0002;margin-top:10px;overflow:hidden}
+.evtime div{height:100%;width:100%;background:var(--red);border-radius:6px}
+.evcard.done .evtime{visibility:hidden}
+/* v8b: market waves (timeline segments, wave arrival callout) */
+.sunbar.waves{height:30px;border-radius:10px;display:flex;overflow:visible}
+.sunbar.waves .wseg{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:700;color:var(--ink);border-right:2px solid #0c2326;white-space:nowrap;overflow:hidden;background:var(--wc)}
+.sunbar.waves .wseg:first-child{border-radius:8px 0 0 8px}.sunbar.waves .wseg:last-child{border-right:0;border-radius:0 8px 8px 0}
+.sunbar.waves .wseg b{color:#1d5a2a;letter-spacing:-1px}
+.sunbar.waves .wseg.past{filter:saturate(.25) brightness(.55)}
+.sunbar.waves .wseg.now{box-shadow:inset 0 0 0 3px #fff}
+.sunbar.waves>div.done{position:absolute;left:0;top:0;bottom:0;background:#0c232688;border-radius:8px 0 0 8px;pointer-events:none}
+.mtop h2 .wnow{font-size:16px;font-weight:600;font-family:var(--bd,inherit);color:#ffe3a3;margin-left:8px}
+.wavecall{line-height:1.15;position:absolute;z-index:8;left:50%;top:19%;transform:translateX(-50%);padding:8px 18px;border-radius:16px;font-family:var(--hd);font-size:26px;font-weight:700;text-align:center;box-shadow:0 10px 30px #0008;pointer-events:none;animation:evIn .35s cubic-bezier(.2,1.4,.4,1)}
+.wavecall small{display:block;font-family:var(--bd,inherit);font-size:17px;font-weight:600;color:var(--ink)}
+.wavecall.out{opacity:0;transition:opacity .5s}
+.dstrip>span{white-space:nowrap}
+@media (max-width:1000px){.sunbar.waves .wseg .wn{display:none}.sunbar.waves .wseg{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.wavecall{animation:none}}
+/* v8: level up */
+.lvsign{position:relative}
+.lvstar{font-size:64px;line-height:1;color:var(--gold);text-shadow:0 4px 0 var(--wood-d);margin-top:-6px}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.skill{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border-radius:16px;border:3px solid var(--ink);cursor:pointer;font:inherit;color:var(--ink)}
+.skill:hover{outline:4px solid var(--gold)}
+.skill .sem{font-size:44px;line-height:1}
+.skill b{font-family:var(--hd);font-size:22px}
+.skill span:last-child{font-size:17px}
+.lvup{color:var(--red-d)}
+.endlvl{font-family:var(--hd);font-size:20px;color:var(--red-d);margin-top:-4px}
+@media (max-width:560px){.skills{grid-template-columns:1fr}.evbtns{grid-template-columns:1fr}}
+/* v8b (2026-12-03): crop prices, harvest tradeoff, three-box banner, sound buttons */
+.crop .pr2{display:flex;justify-content:space-between;align-items:baseline;gap:4px;width:100%;padding:0 8px;font-size:14px;line-height:1.3;color:#6b5a6e}
+.crop .pr2 b{font-family:var(--hd);font-weight:700;font-size:18px;color:var(--ink)}.crop .pr2 b.sell{color:var(--green)}
+.trade{margin:0 0 3px;font-size:15px;line-height:1.2;color:#e8f4f1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trade b{color:var(--gold-l)}
+#tonightBox h2{margin:0 0 1px}#tonightBox .split{margin-top:2px}#tonightBox .sbox{padding:5px 12px}#tonightBox .sbox .v{font-size:25px}
+.banner{grid-template-columns:repeat(3,minmax(0,1fr)) 200px;grid-template-rows:auto 1fr auto;gap:10px 14px}
+.banner .cash{grid-column:4;grid-row:2/4}
+.banner .ship{font-size:18px;gap:4px;padding:9px 13px}.banner .ship .h{display:flex;align-items:center;gap:6px;font-size:17px}
+.banner .ship .ln{gap:6px;line-height:1.2}.banner .ship .ln b{white-space:nowrap}
+.banner .ship .flag{color:#b3261e;font-weight:700;display:block}
+.banner .ship .tip{margin-top:auto;padding-top:5px;border-top:2px dashed #e6d3a8;font-size:16px;line-height:1.25;color:#5b4a5e;display:flex;gap:6px;align-items:flex-start}
+.banner .rcrops{display:inline-flex;gap:1px;flex:0 0 auto !important}
+.bstrip{grid-column:1/4;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;line-height:1.25;color:#fff4d0;align-items:center}
+.bstrip span{display:inline-flex;align-items:center;gap:5px}.bstrip .lvup{color:var(--gold-l)}.bstrip .dim2{color:#cfe3df}.bstrip .bad{color:#ffb4a8}.bstrip .money{color:#bff0a8}
+.sndbtns{position:absolute;left:8px;top:calc(16.3% + 3px);display:flex;gap:6px;z-index:4;line-height:1}
+.sndbtns button{width:34px;height:34px;border-radius:50%;border:2px solid #2b1b2e;background:#fff8e4e6;color:#2b1b2e;font-size:17px;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 0 #0005}
+.sndbtns button.off{opacity:.55;text-decoration:line-through}
+@media (max-width:860px){.banner{grid-template-columns:1fr 1fr}.banner .cash{grid-column:1/-1;grid-row:auto}.bstrip{grid-column:1/-1}#bNext{grid-column:1/-1}}
+.split.one{grid-template-columns:minmax(0,420px)}
 </style>
 </head>
 <body>
@@ -402,7 +467,7 @@ canvas#game{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
 <div class="toast paper" id="toast"></div>
 
 <script>
-// Fuego Farm v7 rules and numbers. No DOM. The page, the simulators and the test suite all run this file.
+// Fuego Farm v8 rules and numbers (v7 plus levels, skills and farm events). No DOM. The page, the simulators and the test suite all run this file.
 // Deterministic: no randomness anywhere, so the same choices always give the same score.
 const Core = (() => {
   const CFG = {
@@ -426,25 +491,63 @@ const Core = (() => {
     upgradeOrder: ['speed', 'sprinkler', 'soil'],
     soilBoost: 0.5,
     sauceMult: 3,                        // kitchen: a crate becomes a bottle worth 3x its cart price
-    ads: {                               // ads bring extra shoppers on market day; Fliers can be bought again and again
-      fliers:  { name: 'Fliers',     cost: 5,  add: 4,  max: 5 },
-      viral:   { name: 'Viral post', cost: 10, add: 9,  max: 1 },
-      podcast: { name: 'Podcast ad', cost: 15, add: 15, max: 1 },
-    },
-    adOrder: ['fliers', 'viral', 'podcast'],
+    // Ads (the evening Market step) were removed 2026-12-03 at the person's request. Market crowd now comes from the pile,
+    // the day 6 farm event and the Crowd Pleaser skill.
+    ads: {},
+    adOrder: [],
     // Market day. Shoppers over the day = crowdBase + crowdPerItem x pile + ads, spread evenly over the day.
     // Each shopper buys if the price suits them: share who buy = min(1, (fair / price)^elastic).
     // Price is one dial for the whole stall: every item sells for its value x the dial's multiplier.
     // With this rule the most money always comes from selling the whole pile, at the highest price that still clears it
     // by the bell: higher price, fewer buyers, bigger coins; there is always a price that sells out right at 4 PM.
-    crowdBase: 8,
-    crowdPerItem: 1.1,
+    crowdBase: 16,                       // raised 2026-12-03 when ads were removed (was 8 + 1.1 per item, plus ads)
+    crowdPerItem: 1.8,
     fair: 0.6,                           // at this multiplier (or lower) every shopper buys
     elastic: 2,
-    priceSteps: [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.35, 1.5, 1.65, 1.8, 2, 2.2, 2.4, 2.7, 3, 3.3, 3.6, 4, 4.5, 5],
-    startStep: 4,                        // the dial starts at x1 (each item at its normal value)
+    // v8b: finer steps where the good prices are, nothing above x3 (no wave pays more)
+    priceSteps: [0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.8, 2, 2.2, 2.4, 2.7, 3],
+    startStep: 5,                        // the dial starts at x1 (each item at its normal value)
+    leftoverMult: 0.5,                   // bottles left at the bell go to the corner store at half their value
     marketTicks: 40,                     // 40 ticks from 8 AM to 4 PM (one per real second, 12 game minutes each)
-    bestKnown: 2208,                     // best score tools/sim-v7 found (2026-12-03 run)
+    // Market day crowd comes in waves (person, 2026-12-03: "make the crowd swings more dynamic" so perfect is hard, but market
+    // skill should move the score by about 25% at most). Same waves every game, so the leaderboard stays fair.
+    // share = part of the day's shoppers in this wave. Each shopper in a wave will pay some price between x lo and x hi
+    // (spread evenly): at x lo everyone buys, at x hi nobody does. Different waves want different prices, so one price all day
+    // is never the best plan (with the old one-curve rule it always was, whatever the crowd did).
+    // Tuned 2026-12-03 with tools/market-tune-v8: vs a perfect market, a thoughtful player gets about 97%, following the
+    // helper 88%, setting one price 85%, never touching the dial 75%.
+    waves: [
+      { id: 'early',  name: 'Early birds', ticks: 8, share: 0.12, lo: 0.45, hi: 1.2, mood: 'careful shoppers' },
+      { id: 'bus',    name: 'Tour bus',    ticks: 8, share: 0.22, lo: 0.65, hi: 2.6, mood: 'big spenders' },
+      { id: 'lunch',  name: 'Lunch crowd', ticks: 8, share: 0.30, lo: 0.4,  hi: 1.1, mood: 'bargain hunters' },
+      { id: 'siesta', name: 'Siesta',      ticks: 8, share: 0.10, lo: 0.35, hi: 0.95, mood: 'sleepy and cheap' },
+      { id: 'rush',   name: 'Last rush',   ticks: 8, share: 0.26, lo: 0.55, hi: 1.7, mood: 'dinner shoppers' },
+    ],
+    bestKnown: 5142,                     // best score the v8 tools found (2026-12-03 evening, market waves, helper-level market)
+    // Farming levels (v8, the person's ask 2026-12-03). Farm points = dollars of peppers harvested (cart price),
+    // wherever they go. Each level up offers a pick of two skills that apply to everything.
+    levels: [
+      { name: 'Green Thumb',   at: 30,  pick: ['cart', 'handy'] },     // early: grow the farm (cash now, or cheaper upgrades)
+      { name: 'Pepper Pro',    at: 240, pick: ['sauce', 'baskets'] },  // middle: more from each harvest (sauce, or sprinklers)
+      { name: 'Master Farmer', at: 600, pick: ['crowd', 'golden'] },
+    ],
+    skills: {
+      cart:    { name: 'Cart Friend',   what: 'The night cart pays double' },
+      sauce:   { name: 'Sauce Secret',  what: 'Hot sauce is worth 4× (not 3×)' },
+      handy:   { name: 'Handy Farmer',  what: 'Upgrades cost half' },
+      baskets: { name: 'Super Sprinklers', what: 'Sprinklers give 3× peppers (not 2×)' },
+      crowd:   { name: 'Crowd Pleaser', what: '+40 shoppers on market day' },
+      golden:  { name: 'Golden Peppers', what: 'Peppers and sauce are worth 20% more' },
+    },
+    // Pairs set with tools/calib-v8b-2026-12-03.js so both picks of each level score within a few % of each other.
+    cartSkill: 2, sauceSkill: 4, superSprinkler: 3, handyCut: 0.5, handyOn: 'up', crowdSkill: 40, goldenSkill: 1.2,
+    // Farm events (v8): one pops up during days 2, 4 and 6. The money math is fixed per day so every game is fair;
+    // only the story is picked at random (by the page). Ignoring (or letting the timer run out) picks "ignore".
+    events: {
+      2: { kind: 'protect', cost: 5, minLoss: 3 },     // pay, or lose your best crate of the day ($3 of seedlings if nothing is ripe)
+      4: { kind: 'boost', cost: 8, share: 0.3 },       // pay, and tonight's cart pays 30% more
+      6: { kind: 'market', cost: 12, add: 12 },        // pay for 12 more shoppers on market day
+    },
   };
 
   function newGame() {
@@ -460,16 +563,25 @@ const Core = (() => {
       stock: [],             // market pile: [{kind: 'crate'|'bottle', crop, value}]
       market: null,          // market day state
       log: [],               // one entry per farm day
-      stats: { cartSales: 0, marketSales: 0, spentSeeds: 0, spentFarm: 0, spentAds: 0, crates: 0, bottles: 0, leftover: 0 },
+      stats: { cartSales: 0, marketSales: 0, spentSeeds: 0, spentFarm: 0, spentAds: 0, crates: 0, bottles: 0, leftover: 0, events: 0 },
+      xp: 0,                 // farm points: dollars of peppers harvested
+      level: 0,              // 0 to 3
+      skills: [],            // skill ids picked at level ups
+      picks: [],             // level ups still waiting for a skill pick
+      extraShoppers: 0,      // from farm events
     };
   }
 
   const ownedCount = s => s.plots.filter(p => p.owned).length;
-  const nextPlotCost = s => ownedCount(s) >= CFG.maxPlots ? null : CFG.plotCost[ownedCount(s)];
+  const nextPlotCost = s => ownedCount(s) >= CFG.maxPlots ? null : has(s, 'handy') && CFG.handyOn !== 'up' ? Math.ceil(CFG.plotCost[ownedCount(s)] * (1 - CFG.handyCut)) : CFG.plotCost[ownedCount(s)];
+  const has = (s, k) => !!(s && s.skills && s.skills.includes(k));
   const daysNeeded = (crop, speed) => Math.max(1, CFG.crops[crop].days - (speed ? 1 : 0));
-  const cratesOf = p => p.sprinkler ? 2 : 1;
-  const crateValue = (p, crop) => CFG.crops[crop || p.crop].value * (p.soil ? 1 + CFG.soilBoost : 1);
-  const adShoppers = s => CFG.adOrder.reduce((a, k) => a + (+s.ads[k] || 0) * CFG.ads[k].add, 0);
+  const cratesOf = (p, s) => p.sprinkler ? (has(s, 'baskets') ? CFG.superSprinkler : 2) : 1;
+  const upgradeCost = (s, k) => has(s, 'handy') && CFG.handyOn !== 'land' ? Math.ceil(CFG.upgrades[k].cost * (1 - CFG.handyCut)) : CFG.upgrades[k].cost;
+  const cartPay = (s, v) => Math.round(v * (has(s, 'cart') ? CFG.cartSkill : 1));
+  const sauceMult = s => has(s, 'sauce') ? CFG.sauceSkill : CFG.sauceMult;
+  const crateValue = (p, crop, s) => CFG.crops[crop || p.crop].value * (p.soil ? 1 + CFG.soilBoost : 1) * (has(s, 'golden') ? CFG.goldenSkill : 1);
+  const adShoppers = s => CFG.adOrder.reduce((a, k) => a + (+s.ads[k] || 0) * CFG.ads[k].add, 0) + (s.extraShoppers || 0) + (has(s, 'crowd') ? CFG.crowdSkill : 0);
   const crowdFor = (n, ads) => CFG.crowdBase + CFG.crowdPerItem * n + ads;
   const crowdLevel = (s, n) => { if (n == null) n = pileForecast(s).n; return crowdFor(n, adShoppers(s)); };
   // Day the crop will be ready (every planted plot grows every day).
@@ -477,12 +589,12 @@ const Core = (() => {
   // Can this crop still ripen by the last farm day if planted on plot p tonight?
   const fitsWeek = (s, p, crop, speed = p.speed) => s.day + daysNeeded(crop, speed) - 1 <= CFG.days;
   // Tomorrow's harvest as crate values, best first (the kitchen takes the best ones).
-  function tonight(s) { const v = []; for (const p of s.plots) if (p.owned && p.crop && readyDay(s, p) === s.day) for (let k = 0; k < cratesOf(p); k++) v.push(Math.round(crateValue(p))); return v.sort((a, b) => b - a); }
+  function tonight(s) { const v = []; for (const p of s.plots) if (p.owned && p.crop && readyDay(s, p) === s.day) for (let k = 0; k < cratesOf(p, s); k++) v.push(Math.round(crateValue(p, null, s))); return v.sort((a, b) => b - a); }
   const pileValue = s => s.stock.reduce((a, x) => a + x.value, 0);
-  // What will be in the market pile: what is already in it plus crops set to ripen on the last farm day (as crates).
+  // What will be in the market pile: the sauce already made plus crops set to ripen on the last farm day (cooked into sauce).
   function pileForecast(s) {
     const items = s.stock.map(x => x.value);
-    if (s.phase === 'evening') for (const p of s.plots) if (p.crop && readyDay(s, p) === CFG.days) for (let k = 0; k < cratesOf(p); k++) items.push(Math.round(crateValue(p)));
+    if (s.phase === 'evening') for (const p of s.plots) if (p.crop && readyDay(s, p) === CFG.days) for (let k = 0; k < cratesOf(p, s); k++) items.push(Math.round(crateValue(p, null, s) * sauceMult(s)));
     return { n: items.length, v: items.reduce((a, b) => a + b, 0), items };
   }
 
@@ -503,14 +615,16 @@ const Core = (() => {
     if (!u) return err('Unknown upgrade.');
     if (!p || !p.owned) return err('Buy the plot first.');
     if (p[kind]) return err('Already done.');
-    if (s.cash < u.cost) return err('Not enough cash.');
-    s.cash -= u.cost; s.stats.spentFarm += u.cost; p[kind] = true;
+    const cost = upgradeCost(s, kind);
+    if (s.cash < cost) return err('Not enough cash.');
+    s.cash -= cost; s.stats.spentFarm += cost; p[kind] = true;
     // SpeedGro also speeds up what is already growing there
     if (kind === 'speed' && p.crop) p.need = Math.max(p.grown + 1, daysNeeded(p.crop, true));
     return OK;
   }
   function buyAd(s, k) {
     if (!evening(s)) return err('Only in the evening.');
+    if (!CFG.ads[k]) return err('No ads.');
     if ((+s.ads[k] || 0) >= CFG.ads[k].max) return err('Already bought.');
     if (s.cash < CFG.ads[k].cost) return err('Not enough cash.');
     s.cash -= CFG.ads[k].cost; s.stats.spentAds += CFG.ads[k].cost; s.ads[k] = (+s.ads[k] || 0) + 1; return OK;
@@ -530,7 +644,7 @@ const Core = (() => {
   // Popup checkout: buy the ticked upgrades, then plant (all or nothing).
   function checkout(s, i, crop, ups = []) {
     const p = s.plots[i]; if (!p || !p.owned) return err('You do not own that plot.');
-    const cost = ups.reduce((a, k) => a + (p[k] ? 0 : CFG.upgrades[k].cost), 0) + (crop && !p.crop ? CFG.crops[crop].seed : 0);
+    const cost = ups.reduce((a, k) => a + (p[k] ? 0 : upgradeCost(s, k)), 0) + (crop && !p.crop ? CFG.crops[crop].seed : 0);
     if (s.cash < cost) return err('Not enough cash.');
     if (crop && !p.crop && !fitsWeek(s, p, crop, p.speed || ups.includes('speed'))) return err('That pepper would not be ready before market day.');
     for (const k of ups) if (!p[k]) { const r = buyUpgrade(s, i, k); if (!r.ok) return r; }
@@ -548,12 +662,13 @@ const Core = (() => {
     s.plots.forEach((p, i) => { if (p.owned && p.crop) { p.grown++; tended.push(i); } });
     s.plots.forEach((p, i) => {
       if (p.crop && p.grown >= p.need) {
-        harvest.push({ plot: i, crop: p.crop, crates: cratesOf(p), value: crateValue(p) });
+        harvest.push({ plot: i, crop: p.crop, crates: cratesOf(p, s), value: crateValue(p, null, s) });
         Object.assign(p, { crop: null, need: 0, grown: 0 });
       }
     });
-    // the kitchen takes the best crates first; h.kitchen = how many of this plot's crates were cooked
-    let left = s.kitchen;
+    // the kitchen takes the best crates first; h.kitchen = how many of this plot's crates were cooked.
+    // The market sells only hot sauce (person, 2026-12-03), so the last day's whole harvest is cooked.
+    let left = last ? Infinity : s.kitchen;
     harvest.sort((a, b) => b.value - a.value);
     for (const h of harvest) { h.kitchen = Math.min(h.crates, left); left -= h.kitchen; }
     harvest.sort((a, b) => a.plot - b.plot);
@@ -561,13 +676,15 @@ const Core = (() => {
     for (const h of harvest) {
       s.stats.crates += h.crates;
       for (let k = 0; k < h.crates; k++) {
-        if (k < h.kitchen) { const v = Math.round(h.value * CFG.sauceMult); s.stock.push({ kind: 'bottle', crop: h.crop, value: v }); entry.bottles++; entry.sauceValue += v; s.stats.bottles++; }
-        else if (last) { s.stock.push({ kind: 'crate', crop: h.crop, value: Math.round(h.value) }); entry.toMarket++; }
-        else { entry.cart += Math.round(h.value); entry.cartCrates++; }
+        if (k < h.kitchen) { const v = Math.round(h.value * sauceMult(s)); s.stock.push({ kind: 'bottle', crop: h.crop, value: v }); entry.bottles++; entry.sauceValue += v; s.stats.bottles++; }
+        else { entry.cart += cartPay(s, h.value); entry.cartCrates++; }
       }
     }
     if (!last) entry.spot = entry.bottles && entry.cartCrates ? 'split' : entry.bottles ? 'kitchen' : 'cart';
     s.cash += entry.cart; s.stats.cartSales += entry.cart;
+    // farm points and level ups (the skill is picked in the evening, before planting)
+    const pts = harvest.reduce((a, h) => a + Math.round(h.value) * h.crates, 0); s.xp += pts; entry.points = pts; entry.levelUps = [];
+    while (s.level < CFG.levels.length && s.xp >= CFG.levels[s.level].at) { s.level++; s.picks.push(s.level); entry.levelUps.push(s.level); }
     s.log.push(entry);
     s.kitchen = 0;
     if (last) { s.phase = 'market'; for (const p of s.plots) if (p.crop) p.wasted = true; s.market = newMarket(s); }
@@ -577,7 +694,23 @@ const Core = (() => {
 
   // ---- market day: one pile, one price dial, a clock ----
   const T = () => CFG.marketTicks;
-  const buyShare = step => Math.min(1, Math.pow(CFG.fair / CFG.priceSteps[step], CFG.elastic));
+  // Which wave is at the stall at tick t (null when the crowd is flat)
+  // (one entry per tick, rebuilt when CFG.waves is replaced; callers must not change the returned object)
+  let waveTab = null, waveKey = null;
+  function waveAt(t) {
+    if (!CFG.waves) return null;
+    if (waveKey !== CFG.waves || waveTab.length !== T()) {
+      waveKey = CFG.waves; waveTab = []; let a = 0;
+      CFG.waves.forEach((w, i) => { const x = Object.assign({ from: a, idx: i }, w); for (let k = 0; k < w.ticks; k++) waveTab.push(x); a += w.ticks; });
+      while (waveTab.length < T()) waveTab.push(waveTab[waveTab.length - 1]);
+    }
+    return waveTab[t] || null;
+  }
+  const buyShare = (step, t = 0) => {
+    const w = waveAt(t), p = CFG.priceSteps[step];
+    if (!w) return Math.min(1, Math.pow(CFG.fair / p, CFG.elastic));
+    return Math.max(0, Math.min(1, (w.hi - p) / (w.hi - w.lo)));
+  };
   const multOf = step => CFG.priceSteps[step];
   // Selling order: shoppers grab the cheapest items first, so the best bottles go last (and are what is wasted if the price is too high).
   // With this order, following the advice (the highest price that still clears the pile, rechecked every tick) is always the best plan.
@@ -587,12 +720,13 @@ const Core = (() => {
     return { tick: 0, left: n, start: n, items: ord.map(x => x.value), kinds: ord.map(x => x.kind || 'crate'), crops: ord.map(x => x.crop || 'chili'),
       step: CFG.startStep, acc: 0, passAcc: 0, earned: 0, sold: 0, crowd: crowdLevel(s, n), done: !n, soldOutTick: null };
   }
-  const perTick = m => m.crowd / T();
+  const rateAt = (crowd, t) => { const w = waveAt(t); return w ? crowd * w.share / w.ticks : crowd / T(); };
+  const perTick = (m, t = m.tick) => rateAt(m.crowd, t);
   // Keep the dial at `step` from now to the bell: when does the pile sell out, or how many are left at 4 PM?
   function forecast(m, step) {
     if (step == null) step = m.step;
-    let acc = m.acc, left = m.left; const d = perTick(m) * buyShare(step);
-    for (let t = m.tick; t < T(); t++) { acc += d; const k = Math.min(left, Math.floor(acc + 1e-9)); acc -= k; left -= k; if (!left) return { sellsOut: true, tick: t + 1, left: 0 }; }
+    let acc = m.acc * (step > m.step ? Math.min(1, buyShare(step, m.tick) / Math.max(1e-9, buyShare(m.step, m.tick))) : 1), left = m.left;
+    for (let t = m.tick; t < T(); t++) { acc += perTick(m, t) * buyShare(step, t); const k = Math.min(left, Math.floor(acc + 1e-9)); acc -= k; left -= k; if (!left) return { sellsOut: true, tick: t + 1, left: 0 }; }
     return { sellsOut: false, tick: T(), left };
   }
   // The coach: the highest price that still sells everything by the bell. Recomputed every tick, so it can
@@ -617,7 +751,7 @@ const Core = (() => {
     const m = s.market; if (!m || m.done) return { passers: 0, buyers: 0, money: 0, bought: [] };
     const d = perTick(m);
     m.passAcc += d; const passers = Math.floor(m.passAcc + 1e-9); m.passAcc -= passers;
-    m.acc += d * buyShare(m.step); let buyers = 0, money = 0; const bought = [];
+    m.acc += d * buyShare(m.step, m.tick); let buyers = 0, money = 0; const bought = [];
     while (m.acc >= 1 - 1e-9 && m.left > 0) { m.acc -= 1; m.left--; buyers++; const v = Math.round(m.items[m.sold] * multOf(m.step)); money += v; bought.push({ crop: m.crops[m.sold], kind: m.kinds[m.sold], value: v }); m.sold++; }
     m.earned += money; s.cash += money; s.stats.marketSales += money;
     m.tick++;
@@ -625,8 +759,56 @@ const Core = (() => {
     if (m.tick >= T() || m.left <= 0) closeMarket(s);
     return { passers, buyers, money, bought };
   }
-  function closeMarket(s) { const m = s.market; m.done = true; s.stats.leftover = m.left; s.phase = 'over'; }
-  function setStep(s, k) { if (s.market && !s.market.done) s.market.step = Math.max(0, Math.min(CFG.priceSteps.length - 1, k)); }
+  // At the bell, the corner store buys any leftover bottles at a low price (so a too-high price is a loss, not a disaster).
+  const leftoverPay = (items, from) => { let a = 0; for (let i = from; i < items.length; i++) a += Math.round(items[i] * (CFG.leftoverMult || 0)); return a; };
+  function closeMarket(s) {
+    const m = s.market; if (m.closed) return; m.done = true; m.closed = true; s.stats.leftover = m.left; s.phase = 'over';
+    m.salvage = m.left ? leftoverPay(m.items, m.sold) : 0;
+    if (m.salvage) { m.earned += m.salvage; s.cash += m.salvage; s.stats.marketSales += m.salvage; }
+  }
+  // ---- skills ----
+  const levelInfo = s => { const nx = CFG.levels[s.level]; const prev = s.level ? CFG.levels[s.level - 1].at : 0; return { level: s.level, name: s.level ? CFG.levels[s.level - 1].name : 'New Farmer', next: nx ? nx.name : null, at: nx ? nx.at : null, from: prev, xp: s.xp }; };
+  function pickSkill(s, id) {
+    const lv = s.picks[0]; if (!lv) return err('No level up to pick for.');
+    if (!CFG.levels[lv - 1].pick.includes(id)) return err('Not one of the choices.');
+    s.picks.shift(); s.skills.push(id);
+    // Golden Peppers also lifts what is already on the sauce shelf and in the market pile
+    if (id === 'golden') { for (const x of s.stock) x.value = Math.round(x.value * CFG.goldenSkill); if (s.market && !s.market.done && !s.market.tick) s.market = newMarket(s); }
+    if (s.market && !s.market.done) s.market.crowd = crowdLevel(s, s.market.start);
+    return OK;
+  }
+  // ---- farm events: the money math for the day's event (story text lives in the page) ----
+  // Call right after runDay with its entry. Returns null when the day has no event.
+  function eventFor(s, entry) {
+    const e = CFG.events[entry.day]; if (!e || entry.event) return null;
+    const cashNow = s.cash - entry.cart;           // the cart has not paid yet while the day is running
+    const ev = { day: entry.day, kind: e.kind, cost: e.cost, value: 0, canPay: cashNow >= e.cost };
+    if (e.kind === 'protect') { const best = entry.harvest.reduce((a, h) => Math.max(a, Math.round(h.value)), 0); ev.value = Math.max(e.minLoss, best); ev.crate = best > 0; }
+    else if (e.kind === 'boost') ev.value = Math.round(entry.cart * e.share);
+    else if (e.kind === 'market') {
+      const items = s.stock.map(x => x.value), crowd = crowdLevel(s, items.length);
+      ev.value = items.length ? Math.max(0, Math.round(quickMarketMoney(items, crowd + e.add) - quickMarketMoney(items, crowd))) : 0; ev.add = e.add;
+    }
+    return ev;
+  }
+  // pay = true pays the cost; false (or the timer running out) ignores it.
+  function resolveEvent(s, entry, ev, pay) {
+    if (!ev || entry.event) return entry.event;
+    pay = !!pay && ev.canPay && s.cash >= ev.cost;
+    const out = { kind: ev.kind, cost: ev.cost, value: ev.value, paid: pay, delta: 0 };
+    if (pay) { s.cash -= ev.cost; s.stats.events -= ev.cost; out.delta -= ev.cost; }
+    if (ev.kind === 'protect' && !pay) { const loss = Math.min(s.cash, ev.value); s.cash -= loss; s.stats.events -= loss; out.delta -= loss; out.lost = loss; }
+    if (ev.kind === 'boost' && pay) { s.cash += ev.value; s.stats.events += ev.value; out.delta += ev.value; }
+    if (ev.kind === 'market' && pay) { s.extraShoppers += ev.add; if (s.market && !s.market.done) s.market.crowd = crowdLevel(s, s.market.start); }
+    entry.event = out; return out;
+  }
+  // Changing the price: a shopper who was half decided at the old price is less keen at a higher one (no carry-over trick:
+  // a raise scales the part-shopper down by how many fewer people buy at the new price; a cut keeps it as it is).
+  function changeStep(m, k) {
+    k = Math.max(0, Math.min(CFG.priceSteps.length - 1, k)); if (k === m.step) return;
+    const was = buyShare(m.step, m.tick), r = was > 0 ? buyShare(k, m.tick) / was : 0; if (k > m.step && r < 1) m.acc *= r; m.step = k;
+  }
+  function setStep(s, k) { if (s.market && !s.market.done) changeStep(s.market, k); }
   // Pure helpers for planning and scoring (no game state needed).
   const marketFor = (items, crowd) => ({ tick: 0, left: items.length, start: items.length, items: mixOrder(items), kinds: items.map(() => 'bottle'), crops: items.map(() => 'chili'), step: CFG.startStep, acc: 0, passAcc: 0, earned: 0, sold: 0, crowd, done: !items.length, soldOutTick: null });
   // Money from keeping one price all day.
@@ -636,29 +818,114 @@ const Core = (() => {
     if (!items.length) return { money: 0, left: 0, soldOutTick: null, moves: 0 };
     const s = { market: marketFor(items, crowd), cash: 0, stats: { marketSales: 0 } }, m = s.market, q = [];
     m.step = bestStep(m); let moves = 0;
-    while (!m.done) { q.push(bestStep(m)); const want = q.length > lag ? q[q.length - 1 - lag] : m.step; if (want !== m.step) { moves++; m.step = want; } marketTick(s); }
+    while (!m.done) { q.push(bestStep(m)); const want = q.length > lag ? q[q.length - 1 - lag] : m.step; if (want !== m.step) { moves++; changeStep(m, want); } marketTick(s); }
     return { money: m.earned, left: m.left, soldOutTick: m.soldOutTick, moves };
   }
-  // Best money for a pile: the better of the best single price and following the coach.
-  function bestMarketMoney(items, crowd) {
+  // Quick estimate for planning and the simulator: the better of the best single price and following the helper.
+  function quickMarketMoney(items, crowd) {
     if (!items.length) return 0;
     let best = 0; for (let k = 0; k < CFG.priceSteps.length; k++) best = Math.max(best, constantMoney(items, crowd, k));
     return Math.max(best, coachMoney(items, crowd).money);
   }
+  // A perfect market: dynamic programming over (tick, bottles sold, part-shopper carried over, in 1/B steps), then that
+  // plan is played through the real stall so the number is one a player can actually reach.
+  // State: tick, bottles sold j, part-shopper bucket b, and the price k0 it was built at (a raise scales it down, see changeStep).
+  function perfectPlan(items, crowd, B = 24) {
+    const v = mixOrder(items), n = v.length, K = CFG.priceSteps.length, TT = T(), W = B * K;
+    const PR = CFG.priceSteps.map(mult => { const a = [0]; for (let j = 0; j < n; j++) a.push(a[j] + Math.round(v[j] * mult)); return a; });
+    let next = new Float64Array((n + 1) * W); const pol = new Array(TT);
+    for (let j = 0; j < n; j++) { const x = leftoverPay(v, j); for (let i = 0; i < W; i++) next[j * W + i] = x; }
+    for (let t = TT - 1; t >= 0; t--) {
+      const sh = CFG.priceSteps.map((_, k) => buyShare(k, t)), D = sh.map(x => rateAt(crowd, t) * x);
+      const cur = new Float64Array((n + 1) * W), pk = new Uint8Array((n + 1) * W);
+      for (let j = 0; j < n; j++) for (let b = 0; b < B; b++) for (let k0 = 0; k0 < K; k0++) {
+        let best = -1, bk = k0;
+        for (let k = 0; k < K; k++) {
+          const a = b / B * (k > k0 ? (sh[k0] > 0 ? Math.min(1, sh[k] / sh[k0]) : 0) : 1) + D[k], q = Math.min(n - j, Math.floor(a + 1e-9)), j2 = j + q;
+          let val = PR[k][j2] - PR[k][j];
+          if (j2 < n) val += next[j2 * W + Math.min(B - 1, Math.round((a - q) * B + 1e-9)) * K + k];
+          if (val > best + 1e-9) { best = val; bk = k; }
+        }
+        cur[j * W + b * K + k0] = best; pk[j * W + b * K + k0] = bk;
+      }
+      pol[t] = pk; next = cur;
+    }
+    return { pol, B, K };
+  }
+  function perfectMoney(items, crowd) {
+    if (!items.length) return { money: 0, steps: [] };
+    const P = perfectPlan(items, crowd), s = { market: marketFor(items, crowd), cash: 0, stats: { marketSales: 0 } }, m = s.market, steps = [];
+    while (!m.done) { changeStep(m, P.pol[m.tick][m.sold * P.B * P.K + Math.min(P.B - 1, Math.round(m.acc * P.B + 1e-9)) * P.K + m.step]); steps.push(m.step); marketTick(s); }
+    return { money: m.earned, steps };
+  }
+  // One price per wave: money from a list of steps (one per wave), played through the real stall.
+  function waveMoney(items, crowd, plan) {
+    const s = { market: marketFor(items, crowd), cash: 0, stats: { marketSales: 0 } }, m = s.market;
+    while (!m.done) { changeStep(m, plan[waveAt(m.tick).idx]); marketTick(s); }
+    return m.earned;
+  }
+  // A thoughtful player: at the start of each wave, tries every (price for this wave, price for the rest of the day)
+  // with the bottles actually left, and keeps the best. Returns the money and the price used in each wave.
+  function planAhead(items, crowd) {
+    if (!CFG.waves || !items.length) return { money: 0, plan: [] };
+    const s = { market: marketFor(items, crowd), cash: 0, stats: { marketSales: 0 } }, m = s.market, plan = [], K = CFG.priceSteps.length;
+    while (!m.done) {
+      const w = waveAt(m.tick);
+      if (w.from === m.tick) {
+        let best = -1, pick = m.step; const end = w.from + w.ticks;
+        for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) {
+          const x = { market: Object.assign({}, m), cash: 0, stats: { marketSales: 0 } }, mm = x.market; mm.earned = 0; changeStep(mm, a);
+          while (!mm.done) { if (mm.tick === end) changeStep(mm, b); marketTick(x); }
+          if (mm.earned > best) { best = mm.earned; pick = a; }
+        }
+        changeStep(m, pick); plan.push(pick);
+      }
+      marketTick(s);
+    }
+    return { money: m.earned, plan };
+  }
+  // Search one price per wave (start from the perfect plan's usual price in each wave, then improve one wave at a time).
+  function waveSearch(items, crowd, seed) {
+    if (!CFG.waves || !items.length) return { money: 0, plan: [] };
+    let plan = seed || CFG.waves.map(() => CFG.startStep), best = waveMoney(items, crowd, plan);
+    for (let pass = 0; pass < 6; pass++) {
+      let better = false;
+      for (let w = 0; w < CFG.waves.length; w++) for (let k = 0; k < CFG.priceSteps.length; k++) {
+        if (k === plan[w]) continue; const p = plan.slice(); p[w] = k; const x = waveMoney(items, crowd, p);
+        if (x > best) { best = x; plan = p; better = true; }
+      }
+      if (!better) break;
+    }
+    return { money: best, plan };
+  }
+  // Best money for a pile (what "best possible" means on the score screen): the best of the solver, one price per wave,
+  // and the quick plans. Rounded part-shoppers make the solver a little rough on small piles, hence the extra searches.
+  function bestMarketMoney(items, crowd) {
+    if (!items.length) return 0;
+    const P = perfectMoney(items, crowd); let best = Math.max(quickMarketMoney(items, crowd), P.money);
+    if (CFG.waves) {
+      // seed with the solver's most used price in each wave, and with the best single price
+      let a = 0; const seed = CFG.waves.map(w => { const c = {}; let top = CFG.startStep, n = 0; for (let t = a; t < a + w.ticks && t < P.steps.length; t++) { c[P.steps[t]] = (c[P.steps[t]] || 0) + 1; if (c[P.steps[t]] > n) { n = c[P.steps[t]]; top = P.steps[t]; } } a += w.ticks; return top; });
+      let kc = 0, mc = -1; for (let k = 0; k < CFG.priceSteps.length; k++) { const x = constantMoney(items, crowd, k); if (x > mc) { mc = x; kc = k; } }
+      const A = planAhead(items, crowd), full = A.plan.concat(CFG.waves.slice(A.plan.length).map(() => A.plan[A.plan.length - 1] || kc));
+      best = Math.max(best, A.money, waveSearch(items, crowd, seed).money, waveSearch(items, crowd, CFG.waves.map(() => kc)).money, waveSearch(items, crowd, full).money);
+    }
+    return best;
+  }
   // Evening planning: what would the market earn with the pile so far, and how much more with each ad?
   function marketPlan(s) {
-    const f = pileForecast(s), ads = adShoppers(s), crowd = crowdFor(f.n, ads), base = bestMarketMoney(f.items, crowd);
+    const f = pileForecast(s), ads = adShoppers(s), crowd = crowdFor(f.n, ads), base = quickMarketMoney(f.items, crowd);
     const gain = {};
-    for (const k of CFG.adOrder) gain[k] = (+s.ads[k] || 0) >= CFG.ads[k].max ? null : Math.round(bestMarketMoney(f.items, crowd + CFG.ads[k].add) - base);
+    for (const k of CFG.adOrder) gain[k] = (+s.ads[k] || 0) >= CFG.ads[k].max ? null : Math.round(quickMarketMoney(f.items, crowd + CFG.ads[k].add) - base);
     const m = marketFor(f.items, crowd);
     return { n: f.n, crowd, money: Math.round(base), gain, step: f.n ? bestStep(m) : CFG.startStep };
   }
   const clone = s => JSON.parse(JSON.stringify(s));
   const tickTime = t => { const mins = 8 * 60 + Math.round(t * 8 * 60 / CFG.marketTicks), h = Math.floor(mins / 60), mm = mins % 60; return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 
-  return { CFG, newGame, clone, ownedCount, nextPlotCost, daysNeeded, cratesOf, crateValue, crowdLevel, crowdFor, adShoppers, tonight, readyDay, fitsWeek, pileValue, pileForecast, lastDay,
+  return { CFG, has, upgradeCost, cartPay, sauceMult, levelInfo, pickSkill, eventFor, resolveEvent, newGame, clone, ownedCount, nextPlotCost, daysNeeded, cratesOf, crateValue, crowdLevel, crowdFor, adShoppers, tonight, readyDay, fitsWeek, pileValue, pileForecast, lastDay,
     buyPlot, buyUpgrade, buyAd, plant, checkout, setKitchen, runDay, newMarket, marketTick, setStep, forecast, bestStep, marketAdvice, buyShare, multOf, mixOrder,
-    constantMoney, coachMoney, bestMarketMoney, marketPlan, closeMarket, tickTime };
+    constantMoney, coachMoney, bestMarketMoney, quickMarketMoney, perfectMoney, perfectPlan, waveMoney, waveSearch, planAhead, waveAt, rateAt, marketPlan, closeMarket, tickTime };
 })();
 if (typeof module !== 'undefined') module.exports = Core;
 
@@ -2231,6 +2498,7 @@ const G = Object.assign(Object.create(F), {
     if (crop === 'jal') { R(ctx, x + 4, y + 3 + b, 2, 3, '#2a1410'); P(ctx, x + 4, y + 2 + b, '#2a1410'); R(ctx, x + 4, y + 3 + b, 1, 2, '#9ad8f0'); P(ctx, x + 5, y + 4 + b, '#5ab0d8'); return; }
     if (crop === 'chili') { const yy = y - 2 + b; R(ctx, x - 3, yy, 7, 6, '#2a1410'); R(ctx, x - 2, yy + 1, 5, 4, '#ffe17a'); P(ctx, x - 1, yy + 2, '#2a1410'); P(ctx, x + 1, yy + 2, '#2a1410'); P(ctx, x - 1, yy + 3, '#c98a1c'); P(ctx, x, yy + 4, '#2a1410'); P(ctx, x + 1, yy + 3, '#c98a1c'); }
   },
+  CASH_X: 279,   // left edge of the money box on the board (the page keeps pop-ups off it)
   drawUI(ctx, t, f, T) {
     for (const [cx, by] of this._ready || []) { paper(ctx, cx - 17, by, 34, 11, { o: '#2a1410', e: '#2f7a2a', m: '#e8f8c8', l: '#ffffff', s: '#b8d898' }); textC(ctx, 'READY', cx, by + 2, '#2f6a22'); }
     this._ready = [];
@@ -2246,13 +2514,23 @@ const G = Object.assign(Object.create(F), {
       if (d === 6) ctx.drawImage(ICON.tent, px + 1, py + 3); else if (done) { for (const [a, b] of [[3, 6], [4, 7], [5, 8], [6, 7], [7, 6], [8, 5]]) P(ctx, px + a, py + b, cream); } else if (cur) textC(ctx, String(day), px + 6, py + 3, ink);
     }
     else { ctx.drawImage(ICON.tent, 100, 12); text(ctx, 'DAY 7', 112, 12, '#ffe17a', dk); }
+    // farm level badge (v8): level number and progress to the next level
+    if (s && s.xp != null) {
+      const li = Core.levelInfo(s), u = li.at ? Math.max(0, Math.min(1, (li.xp - li.from) / (li.at - li.from))) : 1;
+      woodPanel(ctx, 177, 3, 42, 27);
+      if (this.lvlFlash > 0) { ctx.globalAlpha = Math.min(1, this.lvlFlash * 2); R(ctx, 179, 5, 38, 23, '#f2c53d'); ctx.globalAlpha = 1; }
+      textC(ctx, 'LV ' + li.level, 198, 7, li.level ? '#ffe17a' : cream, dk);
+      R(ctx, 181, 19, 34, 6, dk); R(ctx, 182, 20, 32, 4, '#123a3d'); R(ctx, 182, 20, Math.round(32 * u), 4, '#f2c53d'); if (u > 0) R(ctx, 182, 20, Math.round(32 * u), 1, '#ffe9a0');
+    }
+    // clock in the middle, money in the top right corner (the person's ask 2026-12-03: pop-ups must never cover the money)
     woodPanel(ctx, 221, 3, 136, 27);
-    if (this.cashFlash > 0) { ctx.globalAlpha = Math.min(1, this.cashFlash * 3); R(ctx, 223, 5, 76, 23, '#f2c53d'); R(ctx, 225, 7, 72, 19, '#123a3d'); ctx.globalAlpha = 1; }
-    ctx.drawImage(ICON.coin, 228, 10); text(ctx, '$' + (this.cashShown != null ? this.cashShown : this.cash(t)), 239, 9, cream, dk, 2);
     const hr = 6 + f * 18, h24 = Math.floor(hr) % 24, mm = Math.floor((hr % 1) * 6) * 10, h12 = ((h24 + 11) % 12) + 1;
-    R(ctx, 301, 7, 51, 19, dk); R(ctx, 302, 8, 49, 17, '#0f2f32');
-    ctx.drawImage(f > 0.74 || f < 0.04 ? ICON.moon : ICON.sun, 305, 12);
-    text(ctx, `${h12}:${String(mm).padStart(2, '0')}`, 317, 10, '#ffe9a0'); text(ctx, h24 < 12 ? 'AM' : 'PM', 327, 18, '#9fd6cf');
+    R(ctx, 225, 7, 51, 19, dk); R(ctx, 226, 8, 49, 17, '#0f2f32');
+    ctx.drawImage(f > 0.74 || f < 0.04 ? ICON.moon : ICON.sun, 229, 12);
+    text(ctx, `${h12}:${String(mm).padStart(2, '0')}`, 241, 10, '#ffe9a0'); text(ctx, h24 < 12 ? 'AM' : 'PM', 251, 18, '#9fd6cf');
+    const cx = this.CASH_X;
+    if (this.cashFlash > 0) { ctx.globalAlpha = Math.min(1, this.cashFlash * 3); R(ctx, cx, 5, 76, 23, '#f2c53d'); R(ctx, cx + 2, 7, 72, 19, '#123a3d'); ctx.globalAlpha = 1; }
+    ctx.drawImage(ICON.coin, cx + 4, 10); text(ctx, '$' + (this.cashShown != null ? this.cashShown : this.cash(t)), cx + 15, 9, cream, dk, 2);
     // plot overlays
     for (const p of this.plots) {
       if (this.mode === 'evening' && (p.k === this.sel || p.k === this.hover)) {
@@ -2270,12 +2548,150 @@ const G = Object.assign(Object.create(F), {
       if (this.mode === 'evening' && p.locked && s && Core.ownedCount(s) === p.k) { const c = Core.nextPlotCost(s); paper(ctx, p.x + 6, p.y + 18, 32, 11); text(ctx, '$' + c, p.x + 10, p.y + 20, '#b5352a'); }
     }
     if (this.mode === 'day') {
-      const L = { cart: ['CART', ICON.wheel, 'CASH TONIGHT'], kitchen: ['KITCHEN', ICON.bottle, 'COOKING SAUCE'], split: ['CART+SAUCE', ICON.bottle, 'CASH AND SAUCE'], market: ['STALL', ICON.tent, 'PICK FOR MARKET'] }[this.choice];
+      const L = { cart: ['CART', ICON.wheel, 'CASH TONIGHT'], kitchen: ['KITCHEN', ICON.bottle, 'COOKING SAUCE'], split: ['CART+SAUCE', ICON.bottle, 'CASH AND SAUCE'], market: ['KITCHEN', ICON.bottle, 'ALL TO SAUCE'] }[this.choice];
       if (L && f < 0.78) { const bx = 3, by = 177; woodPanel(ctx, bx, by, 150, 22); R(ctx, bx + 5, by + 5, 12, 12, '#fbecc8'); ctx.drawImage(L[1], bx + 6, by + 7); text(ctx, 'YOU: ' + L[0], bx + 21, by + 4, cream, dk); text(ctx, L[2], bx + 21, by + 12, '#ffe17a', dk); }
-      if (f < 0.09) { const a = f < 0.07 ? 1 : 1 - (f - 0.07) / 0.02; ctx.globalAlpha = clamp(a); const w = 150; paper(ctx, 180 - w / 2, 66, w, 34); textC(ctx, 'DAY ' + s.day, 180, 72, '#b5352a', null, 2); const left = Core.CFG.days - s.day; textC(ctx, left ? left + (left === 1 ? ' DAY' : ' DAYS') + ' TO MARKET' : 'PICK FOR MARKET', 180, 89, ink); ctx.globalAlpha = 1; }
+      if (f < 0.09) { const a = f < 0.07 ? 1 : 1 - (f - 0.07) / 0.02; ctx.globalAlpha = clamp(a); const w = 150; paper(ctx, 180 - w / 2, 66, w, 34); textC(ctx, 'DAY ' + s.day, 180, 72, '#b5352a', null, 2); const left = Core.CFG.days - s.day; textC(ctx, left ? left + (left === 1 ? ' DAY' : ' DAYS') + ' TO MARKET' : 'LAST FARM DAY', 180, 89, ink); ctx.globalAlpha = 1; }
     }
   },
 });
+
+// Fuego Farm music and sound effects (v8, 2026-12-03). Everything is synthesized with Web Audio, so there are no files to load.
+// Music: a sunny cumbia loop in G (nylon-guitar plucks on the offbeat, marimba tune, bass, guiro scrape, soft kick).
+// Evenings play it calm, farm days play it full, and market day speeds up with an accordion lead.
+// Sounds are short and soft: coins, ka-ching, pop-up alert, timer ticks, level-up fanfare, market bells.
+// Browsers only allow audio after a tap, so nothing plays until the first click. Mute choices are remembered by the page.
+const Sound = (() => {
+  let ac = null, master, musicBus, sfxBus, noiseBuf = null, timer = null, track = null, nextT = 0, step = 0;
+  const on = { music: true, sfx: true }, LEVEL = { music: 0.36, sfx: 0.7 }, KS = {}, last = {}, errors = []; let rendering = false;
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+
+  function wire(ctx, live) { // master chain and the two volume buses on a context (the live one, or an offline one for samples)
+    ac = ctx;
+    const comp = ac.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 3; comp.attack.value = 0.005; comp.release.value = 0.15; comp.connect(ac.destination);
+    master = ac.createGain(); master.gain.value = 1.7; master.connect(comp);
+    musicBus = ac.createGain(); musicBus.gain.value = !live || on.music ? LEVEL.music : 0; musicBus.connect(master);
+    sfxBus = ac.createGain(); sfxBus.gain.value = !live || on.sfx ? LEVEL.sfx : 0; sfxBus.connect(master);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  function init() {
+    if (ac) return true;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    let ctx; try { ctx = new AC(); } catch (e) { return false; }
+    wire(ctx, true); return true;
+  }
+  function unlock() { if (!init()) return; if (ac.state === 'suspended') ac.resume(); if (track && !timer) startLoop(); }
+
+  // ---------- instruments ----------
+  function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+  function tone(type, f, t, d, v, bus, a = 0.004, f2) {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + a + d);
+    env(g, t, a, v, d); o.connect(g); g.connect(bus); o.start(t); o.stop(t + a + d + 0.05);
+  }
+  function marimba(m, t, v, bus = musicBus) { const f = mtof(m); tone('sine', f, t, 0.55, v, bus, 0.003); tone('sine', f * 4, t, 0.09, v * 0.22, bus, 0.002); tone('sine', f * 9.9, t, 0.025, v * 0.07, bus, 0.001); }
+  function pluckBuf(m) { // Karplus-Strong string: a nylon guitar pluck, made once per note
+    if (KS[m]) return KS[m];
+    const sr = ac.sampleRate, N = Math.max(2, Math.round(sr / mtof(m))), len = Math.round(sr * 1.1), b = ac.createBuffer(1, len, sr), d = b.getChannelData(0), ring = new Float32Array(N);
+    for (let i = 0; i < N; i++) ring[i] = Math.random() * 2 - 1;
+    for (let i = 0, j = 0; i < len; i++, j = (j + 1) % N) { const cur = ring[j]; ring[j] = 0.995 * 0.5 * (cur + ring[(j + 1) % N]); d[i] = cur; }
+    return (KS[m] = b);
+  }
+  function pluck(m, t, v, bus = musicBus) {
+    const s = ac.createBufferSource(), g = ac.createGain(), lp = ac.createBiquadFilter(); s.buffer = pluckBuf(m); lp.type = 'lowpass'; lp.frequency.value = 2600;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9); s.connect(lp); lp.connect(g); g.connect(bus); s.start(t); s.stop(t + 1);
+  }
+  function bass(m, t, v, d) { tone('triangle', mtof(m), t, d, v, musicBus, 0.006); tone('sine', mtof(m), t, d, v * 0.7, musicBus, 0.006); }
+  function kick(t, v) { tone('sine', 130, t, 0.17, v, musicBus, 0.002, 45); }
+  function noise(t, d, v, f, q, type = 'bandpass', bus = musicBus) {
+    const s = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noiseBuf; bp.type = type; bp.frequency.value = f; bp.Q.value = q;
+    env(g, t, 0.002, v, d); s.connect(bp); bp.connect(g); g.connect(bus); s.start(t, Math.random() * 0.8); s.stop(t + d + 0.05);
+  }
+  function scrape(t, len, v) { const n = Math.max(3, Math.round(len / 0.022)); for (let i = 0; i < n; i++) noise(t + i * 0.022, 0.016, v * (0.7 + 0.3 * (i / n)), 4200, 3); }
+  function accordion(m, t, d, v, bus = musicBus) { // two slightly detuned reeds through a soft filter
+    const f = mtof(m), g = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.025); g.gain.setValueAtTime(v, t + Math.max(0.03, d - 0.05)); g.gain.linearRampToValueAtTime(0.0001, t + d);
+    for (const dt of [-8, 8]) { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = dt; o.connect(lp); o.start(t); o.stop(t + d + 0.02); }
+    lp.connect(g); g.connect(bus);
+  }
+  function bell(f, t, v) { [1, 2.76, 5.4].forEach((r, i) => tone('sine', f * r, t, 1.3 / (i + 1), v / (i + 1), sfxBus, 0.002)); }
+
+  // ---------- the tune: 8 bars of eighth notes in G (G C D G / Em C D G) ----------
+  const CH = { G: { r: 43, f: 50, v: [55, 59, 62] }, C: { r: 48, f: 43, v: [55, 60, 64] }, D: { r: 50, f: 45, v: [57, 62, 66] }, Em: { r: 40, f: 47, v: [55, 59, 64] } };
+  const PROG = ['G', 'C', 'D', 'G', 'Em', 'C', 'D', 'G'], _ = 0;
+  const MEL = [
+    [71, _, 74, _, 79, _, 76, 74], [76, _, 79, _, 76, 74, 72, _], [74, _, 78, _, 81, _, 78, 76], [74, 71, 67, _, _, _, _, _],
+    [79, _, 76, _, 79, 81, 83, _], [81, 79, 76, _, 79, _, 76, _], [74, 76, 78, _, 81, _, 78, _], [79, _, _, 74, 79, _, _, _],
+  ];
+  const TRACKS = {
+    title:   { bpm: 100, lead: 'marimba', lv: 0.2, kick: 0.28, perc: 1 },
+    evening: { bpm: 92, lead: 'marimba', lv: 0.1, kick: 0, perc: 0.6 },
+    day:     { bpm: 104, lead: 'marimba', lv: 0.22, kick: 0.3, perc: 1 },
+    market:  { bpm: 124, lead: 'accordion', lv: 0.075, kick: 0.34, perc: 1.2 },
+  };
+  function playStep(tr, i, t, spb) {
+    const bar = (i >> 3) % 8, b = i & 7, ch = CH[PROG[bar]];
+    if (b === 0 || b === 4) bass(ch.r, t, 0.3, spb * 1.6);
+    if (b === 3 || b === 7) bass(ch.f, t, 0.2, spb * 0.8);
+    if (tr.bpm > 110 && (b === 2 || b === 6)) bass(ch.r + 12, t, 0.12, spb * 0.6);
+    if (b % 2 === 1) ch.v.forEach((m, j) => pluck(m, t + j * 0.009, 0.09));
+    if (b === 0 || b === 4) scrape(t, spb * 0.9, 0.05 * tr.perc); else if (b % 2 === 0) noise(t, 0.03, 0.045 * tr.perc, 5200, 2);
+    if (tr.kick && (b === 0 || b === 4)) kick(t, tr.kick);
+    const m = MEL[bar][b];
+    if (m && tr.lead === 'marimba') marimba(m, t, tr.lv);
+    if (m && tr.lead === 'accordion') accordion(m, t, spb * 0.9, tr.lv);
+  }
+  function sched() {
+    if (!ac || !track || rendering) return; const tr = TRACKS[track], spb = 60 / tr.bpm / 2;
+    if (nextT < ac.currentTime) nextT = ac.currentTime + 0.05;
+    while (nextT < ac.currentTime + 0.15) { try { playStep(tr, step, nextT, spb); } catch (e) { if (errors.length < 20) errors.push('music: ' + e.message); } nextT += spb; step = (step + 1) % 64; }
+  }
+  function startLoop() { if (timer || !ac) return; nextT = ac.currentTime + 0.08; timer = setInterval(sched, 30); }
+  function music(name) { if (name === track) return; track = name; step = 0; if (ac) nextT = ac.currentTime + 0.08; if (ac && ac.state === 'running') startLoop(); }
+
+  // ---------- sound effects ----------
+  const FX = {
+    tap: t => tone('triangle', 1300, t, 0.035, 0.07, sfxBus, 0.001, 900),
+    pick: t => { marimba(72, t, 0.28, sfxBus); marimba(79, t + 0.07, 0.28, sfxBus); },
+    unpick: t => { marimba(79, t, 0.22, sfxBus); marimba(72, t + 0.07, 0.22, sfxBus); },
+    plant: t => { tone('sine', 280, t, 0.09, 0.35, sfxBus, 0.003, 620); marimba(67, t + 0.06, 0.25, sfxBus); marimba(74, t + 0.12, 0.25, sfxBus); },
+    buy: t => { tone('square', 988, t, 0.07, 0.09, sfxBus, 0.002); tone('square', 1319, t + 0.075, 0.22, 0.09, sfxBus, 0.002); noise(t, 0.05, 0.12, 6000, 1, 'highpass', sfxBus); },
+    coin: t => { tone('square', 1568, t, 0.035, 0.045, sfxBus, 0.001); tone('square', 2093, t + 0.035, 0.07, 0.04, sfxBus, 0.001); },
+    alert: t => { [72, 76, 79, 84].forEach((m, i) => marimba(m, t + i * 0.07, 0.3, sfxBus)); tone('triangle', 1760, t + 0.3, 0.25, 0.08, sfxBus, 0.002); },
+    tick: t => { tone('square', 1500, t, 0.02, 0.06, sfxBus, 0.001); noise(t, 0.02, 0.06, 3000, 4, 'bandpass', sfxBus); },
+    good: t => [79, 83, 86, 91].forEach((m, i) => marimba(m, t + i * 0.06, 0.26, sfxBus)),
+    bad: t => { tone('triangle', 392, t, 0.16, 0.18, sfxBus, 0.004, 330); tone('triangle', 330, t + 0.17, 0.35, 0.18, sfxBus, 0.004, 247); },
+    pass: t => tone('sine', 520, t, 0.12, 0.12, sfxBus, 0.004, 380),
+    level: t => { [67, 71, 74, 79, 83, 86].forEach((m, i) => marimba(m, t + i * 0.065, 0.3, sfxBus)); [79, 83, 86].forEach(m => accordion(m, t + 0.42, 0.55, 0.05, sfxBus)); bell(1568, t + 0.42, 0.08); },
+    dayStart: t => { marimba(74, t, 0.22, sfxBus); marimba(79, t + 0.1, 0.22, sfxBus); noise(t, 0.12, 0.05, 7000, 1, 'highpass', sfxBus); },
+    dayEnd: t => [86, 83, 79, 74].forEach((m, i) => bell(mtof(m), t + i * 0.12, 0.07)),
+    bell: t => bell(1318, t, 0.14),
+    closing: t => { for (let i = 0; i < 3; i++) bell(1175, t + i * 0.35, 0.14); },
+    fanfare: t => { [67, 71, 74, 79].forEach((m, i) => accordion(m, t + i * 0.13, 0.14, 0.06, sfxBus)); [79, 83, 86].forEach(m => accordion(m, t + 0.55, 0.9, 0.05, sfxBus)); bell(1568, t + 0.55, 0.1); },
+    error: t => tone('square', 150, t, 0.12, 0.05, sfxBus, 0.003),
+    whoosh: t => { const s = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noiseBuf; bp.type = 'bandpass'; bp.Q.value = 1.2; bp.frequency.setValueAtTime(600, t); bp.frequency.exponentialRampToValueAtTime(3500, t + 0.25); env(g, t, 0.06, 0.12, 0.22); s.connect(bp); bp.connect(g); g.connect(sfxBus); s.start(t); s.stop(t + 0.4); },
+  };
+  const GAP = { coin: 0.045, tap: 0.03, tick: 0.2 };
+  function sfx(name) {
+    if (!ac || rendering || !on.sfx || ac.state !== 'running' || !FX[name]) return;
+    const t = ac.currentTime; if (GAP[name] && last[name] && t - last[name] < GAP[name]) return; last[name] = t;
+    try { FX[name](t + 0.005); } catch (e) { if (errors.length < 20) errors.push(name + ': ' + e.message); }
+  }
+  function set(kind, val) {
+    on[kind] = !!val; if (!ac) return;
+    const bus = kind === 'music' ? musicBus : sfxBus; bus.gain.setTargetAtTime(on[kind] ? LEVEL[kind] : 0, ac.currentTime, 0.05);
+  }
+  // Render a short sample offline (for checks and for sharing a preview): a music track, or a list of [seconds, sound] pairs.
+  async function renderSample(what, secs) {
+    const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, keep = { ac, master, musicBus, sfxBus, noiseBuf }, ks = Object.assign({}, KS);
+    rendering = true; for (const k in KS) delete KS[k];
+    wire(new OAC(1, Math.round(44100 * secs), 44100), false);
+    if (typeof what === 'string') { const tr = TRACKS[what], spb = 60 / tr.bpm / 2; for (let t = 0.05, i = 0; t < secs - 1; t += spb, i = (i + 1) % 64) playStep(tr, i, t, spb); }
+    else for (const [t, n] of what) FX[n](t);
+    let buf; try { buf = await ac.startRendering(); } finally { ({ ac, master, musicBus, sfxBus, noiseBuf } = keep); rendering = false; }
+    for (const k in KS) delete KS[k]; Object.assign(KS, ks);
+    return buf.getChannelData(0);
+  }
+  return { unlock, music, sfx, set, renderSample, get errors() { return errors.slice(); }, get fxNames() { return Object.keys(FX); }, get on() { return { ...on }; }, get track() { return track; }, get running() { return !!ac && ac.state === 'running'; } };
+})();
 
 </script>
 <script>
@@ -2286,14 +2702,26 @@ const VW = G.VW, VH = G.VH; let RES = 0; // backing scale: pixel art stays crisp
 function setRes(r) { if (r !== RES) { RES = r; cv.width = VW * r; cv.height = VH * r; } ctx.setTransform(r, 0, 0, r, 0, 0); ctx.imageSmoothingEnabled = false; }
 setRes(3);
 const DAY_SEC = 12;           // real seconds for one farm day to play out
-const LB_KEY = 'fuegofarm.leaderboard.v7', BEST_KEY = 'fuegofarm.best.v7', PREF_KEY = 'fuegofarm.prefs.v1';
+// Scores live under keys that never change again, so a new version never hides old scores (2026-12-03: v7 had moved
+// to a new key and the person's scores from the day before vanished). Scores under any older key are merged in once.
+const LB_KEY = 'fuegofarm.top10', BEST_KEY = 'fuegofarm.best', PREF_KEY = 'fuegofarm.prefs.v1';
 // Punny sauce names for players who can't think of one (cosmetic only; the game itself has no randomness).
 let nameBag = [];
 const SAUCE_NAMES = ['Jalapeño Business', 'Holy Habanero', 'Chili Out', 'Sauce Boss', 'Dragon Drool', 'Tongue Twister', 'Hot Diggity Drip', 'Scoville Thrill', 'Pepper Pep Talk', 'Lava Lamp Sauce', 'Mild Thing', 'Fire Drill', 'Hot Mess Express', 'Pepper Jacked', 'Kiss of Fire', 'Blaze of Glory', 'Spice Spice Baby', 'Hab-a-Nice Day', 'Chili Today, Hot Tamale', 'Chili Con Carnival', 'Feeling Saucy', 'Seize the Spice', 'Volcano Drizzle', 'Pepper Party', 'Salsa Dance Party', 'The Sizzle Is Real', 'Habanero Hero', 'Jalapeño on a Stick', 'Red Hot Rocket', 'Smoky Mountain Fire'];
 const TOUCH = matchMedia('(hover: none)').matches, TAP = TOUCH ? 'Tap' : 'Click', tap = TOUCH ? 'tap' : 'click';
-const STEPS = [['plant', 'Plant'], ['tomorrow', 'Harvest'], ['market', 'Market']];
+const STEPS = [['plant', 'Plant'], ['tomorrow', 'Harvest']];   // the Market (ads) step was removed 2026-12-03
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+(function keepOldScores() {
+  const keys = []; try { for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { return; }
+  const lb = store.get(LB_KEY, []), idOf = r => r.id || [r.name, r.score, r.date].join('|'), seen = new Set(lb.map(idOf)); let best = +store.get(BEST_KEY, 0) || 0;
+  for (const k of keys) {
+    if (/^fuegofarm\.leaderboard/.test(k)) for (const r of store.get(k, []) || []) if (r && typeof r.score === 'number' && !seen.has(idOf(r))) { seen.add(idOf(r)); lb.push(r); }
+    if (/^fuegofarm\.best\./.test(k)) best = Math.max(best, +store.get(k, 0) || 0);
+  }
+  lb.sort((a, b) => b.score - a.score); store.set(LB_KEY, lb.slice(0, 10)); if (best) store.set(BEST_KEY, best);
+})();
 const prefs = store.get(PREF_KEY, { farm: '' });
+Sound.set('music', prefs.music !== false); Sound.set('sfx', prefs.sfx !== false);
 let S = null, mode = 'title', step = 'plant', visited = new Set(), T = 0, last = performance.now(), dayT = 0, speed = 1, pending = null, lastEntry = null, cashBefore = 0;
 let lastCrop = null, pop = null, tut = null, marketClock = 0.12, K = 1, mkt = null, shownCash = null, lastPaid = 0;
 const $ = id => document.getElementById(id);
@@ -2334,7 +2762,7 @@ applyHat();
 // ---------- title ----------
 function demoState() { const s = Core.newGame(); s.plots.forEach((p, i) => { if (i < 5) { p.owned = true; p.crop = C.cropOrder[i % 3]; p.need = C.crops[p.crop].days; p.grown = Math.min(p.need - 1, i % 3); } }); s.plots[1].sprinkler = true; s.plots[2].soil = true; s.spot = 'cart'; return s; }
 function showTitle() {
-  closeOverlays(); mode = 'title'; G.sync(demoState()); G.mode = 'title'; G.choice = 'field'; bar.hidden = true;
+  closeOverlays(); mode = 'title'; Sound.music('title'); G.sync(demoState()); G.mode = 'title'; G.choice = 'field'; bar.hidden = true;
   const o = document.createElement('div'); o.className = 'over screen'; o.id = 'titleScr';
   o.innerHTML = `<div class="sign wood">
     <h1 class="logo">FUEGO<span>FARM</span></h1>
@@ -2353,26 +2781,30 @@ function closeOverlays() { stage.querySelectorAll('.over').forEach(e => e.remove
 
 // ---------- game flow ----------
 function newGame(withTutorial) {
-  closeOverlays(); S = Core.newGame(); lastEntry = null; mkt = null; mode = 'evening'; step = 'plant'; visited = new Set(['plant']); bar.hidden = false;
+  closeOverlays(); Sound.music('evening'); S = Core.newGame(); lastEntry = null; mkt = null; mode = 'evening'; step = 'plant'; visited = new Set(['plant']); bar.hidden = false;
   G.walkers = []; G.sync(S); render();
   if (withTutorial) startTutorial();
 }
 function startDay() {
   closePop(); cashBefore = S.cash;
   const before = Core.clone(S); const r = Core.runDay(S); if (!r.ok) return toast(r.msg);
-  pending = r.entry; G.playDay(before, r.entry); G.state = before; mode = 'day'; dayT = 0; speed = 1; lastPaid = 0; coinTarget = before.cash; shownCash = before.cash; render();
+  Sound.music('day'); Sound.sfx('dayStart');
+  pending = r.entry; G.playDay(before, r.entry); G.state = before; mode = 'day'; dayT = 0; speed = 1; lastPaid = 0; coinTarget = before.cash; shownCash = before.cash; evDelta = 0;
+  const e = Core.eventFor(S, r.entry); ev = e ? { e, story: pickStory(e.kind), open: false, done: false, left: EV_SEC, skipAfter: false } : null;
+  render();
 }
 function finishDay() {
+  if (ev && !ev.done) resolveEv(false); closeEv(); ev = null;
   lastEntry = pending; pending = null; mode = 'results'; G.sync(S); G.mode = 'evening'; G.state = S;
-  coinTarget = S.cash;
+  coinTarget = S.cash; Sound.sfx('dayEnd');
   render(); showBanner();
 }
 function planNext() {
   closeOverlays();
   if (S.phase === 'market') return startMarket();
-  mode = 'evening'; step = 'plant'; visited = new Set(['plant']); G.sync(S); render();
+  mode = 'evening'; step = 'plant'; visited = new Set(['plant']); Sound.music('evening'); G.sync(S); render();
   if (tut) return;
-  if (S.day === C.days) notice('LAST FARM DAY', `Day ${C.days} is your last day. Tomorrow is the farmers market!`, `Day ${C.days}'s harvest is your <b>last chance to make hot sauce</b>. Whatever you don't cook goes to your market stall as plain crates (no cart today).<br>Anything still growing after day ${C.days} is worth nothing.`, 'Get ready ▶');
+  if (S.day === C.days) notice('LAST FARM DAY', `Day ${C.days} is your last day. Tomorrow is the farmers market!`, `No cart on day ${C.days}. <b>Everything you pick is cooked into hot sauce</b> for the market, the only thing your stall sells.<br>Anything still growing after day ${C.days} is worth nothing.`, 'Get ready ▶');
 }
 function notice(title, tag, body, btn, then) {
   const o = document.createElement('div'); o.className = 'over screen'; o.id = 'lastDay';
@@ -2418,32 +2850,22 @@ function eveningBar() {
   } else if (step === 'tomorrow') {
     const v = Core.tonight(S), n = v.length; S.kitchen = Math.min(S.kitchen || 0, n);
     const need = S.plots.filter(p => p.owned && (!p.crop || Core.readyDay(S, p) === S.day)).length;
-    const k = S.kitchen, sauce = v.slice(0, k).reduce((a, x) => a + Math.round(x * C.sauceMult), 0), cash = v.slice(k).reduce((a, x) => a + x, 0), broke = !last && k > 0 && S.cash + cash < need * C.crops.chili.seed;
-    body = !n ? `<h2>Nothing to pick tomorrow</h2><p>Your peppers are still growing. Nothing to split this time.</p><div>${cashPill()}</div>` : `<div id="tonightBox"><h2>Tomorrow's harvest: ${plural(n, 'crate')}</h2>
-      <div class="split"><button class="sbox paper${k < n ? ' sel' : ''}" data-act="kset" data-k="0"><div class="t">${last ? `${img('crate', 18)} Plain crates` : `${img('wheel', 20)} Cart`}</div><div class="v money">${money(cash)}</div><div class="d">${last ? 'sold at the market' : 'cash tomorrow night'}</div></button>
+    const k = S.kitchen, sauce = v.slice(0, k).reduce((a, x) => a + Math.round(x * Core.sauceMult(S)), 0), cash = v.slice(k).reduce((a, x) => a + (last ? x : Core.cartPay(S, x)), 0), broke = !last && k > 0 && S.cash + cash < need * C.crops.chili.seed;
+    const mult = Core.sauceMult(S), trade = `<b>Cart:</b> cash tomorrow night for seeds and land. <b>Sauce:</b> ${mult}× the money, paid on market day.`;
+    const allSauce = v.reduce((a, x) => a + Math.round(x * mult), 0);
+    // last farm day: no cart, the market sells only hot sauce, so the whole pick is cooked (person, 2026-12-03)
+    if (last) body = !n ? `<h2>Nothing to pick on the last day</h2><p>Your stall will sell the hot sauce you already made.</p><div>${cashPill()}</div>`
+      : `<div id="tonightBox"><h2>Last harvest: ${plural(n, 'crate')}</h2><p class="trade">No cart today. <b>Everything you pick becomes hot sauce</b> for market day.</p>
+      <div class="split one"><div class="sbox paper sel"><div class="t">${img('bottle', 20)} Hot sauce</div><div class="v money">${money(allSauce)}</div><div class="d">${plural(n, 'bottle')} for market day (${mult}×)</div></div></div></div>`;
+    else body = !n ? `<h2>Nothing to pick tomorrow</h2><p>Your peppers are still growing. Nothing to split this time.</p><div>${cashPill()}</div>` : `<div id="tonightBox"><h2>Tomorrow's harvest: ${plural(n, 'crate')}</h2><p class="trade">${trade}</p>
+      <div class="split"><button class="sbox paper${k < n ? ' sel' : ''}" data-act="kset" data-k="0"><div class="t">${img('wheel', 20)} Cart</div><div class="v money">${money(cash)}</div><div class="d">cash tomorrow night</div></button>
       <div class="sctl"><button class="btn small" data-act="kset" data-k="${k - 1}" ${k <= 0 ? 'disabled' : ''} aria-label="Less sauce">◀</button><b>${k} of ${n}<br>to sauce</b><button class="btn small" data-act="kset" data-k="${k + 1}" ${k >= n ? 'disabled' : ''} aria-label="More sauce">▶</button></div>
-      <button class="sbox paper${k > 0 ? ' sel' : ''}" data-act="kset" data-k="${n}"><div class="t">${img('bottle', 20)} Hot sauce</div><div class="v money">${money(sauce)}</div><div class="d">on market day (${C.sauceMult}×)</div></button></div>
+      <button class="sbox paper${k > 0 ? ' sel' : ''}" data-act="kset" data-k="${n}"><div class="t">${img('bottle', 20)} Hot sauce</div><div class="v money">${money(sauce)}</div><div class="d">on market day (${Core.sauceMult(S)}×)</div></button></div>
       ${broke ? `<div class="warnline">Careful: only ${money(S.cash + cash)} left for seeds tomorrow.</div>` : ''}</div>`;
-    nextLabel = 'Next: Market ▶';
-  } else {
-    body = marketPlanHTML();
     nextLabel = `Start day ${S.day} ▶`; nextAct = 'go';
     if (empties) why = `<span class="pill warn">${plural(empties, 'empty plot')}: plant first?</span>`;
   }
-  return `${stepsHTML()}<div class="content">${body}</div><div class="next"><button class="btn ${step === 'market' ? 'gold' : nextPlain ? 'plain' : ''}" id="nextBtn" data-act="${nextAct}">${nextLabel}</button><div class="why">${why}</div></div>`;
-}
-// Market step: what the stall will hold on day 7, the shoppers, the sales the game expects, and what each ad adds (the game does the math).
-function marketPlanHTML() {
-  const plan = Core.marketPlan(S), b = bottleCount(S), crates = plan.n - b;
-  const ad = k => { const a = C.ads[k], have = +S.ads[k] || 0, full = have >= a.max, poor = S.cash < a.cost, g = plan.gain[k];
-    const gain = full ? '' : plan.n ? `<span class="gain${g < a.cost ? ' low' : ''}">+${money(g)} sales</span>` : '';
-    return `<div class="adrow"><b>${a.name}${a.max > 1 && have ? ` ×${have}` : ''}</b><span>+${a.add} shoppers ${gain}</span>${full ? '<em>✓ Bought</em>' : `<button class="btn small plain${poor ? ' poor' : ''}" data-act="ad-${k}" ${poor ? 'disabled' : ''}>${money(a.cost)}</button>`}</div>`; };
-  const stall = plan.n ? `<div class="pline">${img('bottle', 20)} Sauce <b>${b}</b>${crates ? ` &nbsp;${img('crate', 16)} Crates <b>${crates}</b>` : ''}</div>
-      <div class="pline">${img('person', 20)} Shoppers <b>${Math.round(plan.crowd)}</b></div>
-      <div class="pline">${img('coin', 18)} Market sales about <b class="money">${money(plan.money)}</b></div>`
-    : `<div class="pline">Your stall is empty so far.</div><div class="dim" style="font-size:18px">Cook hot sauce in the Harvest step to fill it.</div>`;
-  return `<div class="mstep"><div id="pileBox" class="paper meter"><div class="ch">Your market stall on day 7</div>${stall}</div>
-    <div id="adCards" class="ads"><div class="adh">Ads bring more shoppers, so you can charge more</div>${C.adOrder.map(ad).join('')}</div></div>`;
+  return `${stepsHTML()}<div class="content">${body}</div><div class="next"><button class="btn ${step === 'tomorrow' ? 'gold' : nextPlain ? 'plain' : ''}" id="nextBtn" data-act="${nextAct}">${nextLabel}</button><div class="why">${why}</div></div>`;
 }
 function peopleIcons(n, buyers, h = 20, max = 24) {
   let s = ''; const shown = Math.min(n, max);
@@ -2452,40 +2874,158 @@ function peopleIcons(n, buyers, h = 20, max = 24) {
 }
 function dayBar() {
   const e = pending, u = Math.min(1, dayT / DAY_SEC);
-  const what = e.spot === 'market' ? 'Today\'s pick goes to your market stall.' : !e.harvest.length ? 'Nothing ripens today.' : e.spot === 'cart' ? 'Tonight the cart buys the harvest.' : e.spot === 'kitchen' ? 'Tonight you cook the harvest into hot sauce.' : 'Tonight: some to the cart, some to the kitchen.';
+  const what = e.spot === 'market' ? 'Today\'s pick becomes hot sauce for the market.' : !e.harvest.length ? 'Nothing ripens today.' : e.spot === 'cart' ? 'Tonight the cart buys the harvest.' : e.spot === 'kitchen' ? 'Tonight you cook the harvest into hot sauce.' : 'Tonight: some to the cart, some to the kitchen.';
   return `<div class="steps"><span class="step on"><span class="n">${e.day}</span>Day ${e.day}</span></div>
   <div class="content"><h2>Your farmhands are at work</h2><p>${plural(e.tended.length, 'plot')} growing. ${what}</p>
   <div class="paper" style="height:16px;padding:0;margin-top:4px"><div id="dayProg" style="height:100%;width:${u * 100}%;background:var(--gold)"></div></div></div>
   <div class="next"><button class="btn plain" data-act="skip">Skip ▶▶</button></div>`;
 }
 
-// ---------- end of day banner ----------
+// ---------- farm events (v8) ----------
+// One pops up on days 2, 4 and 6. The money math comes from the rules (the same every game); only the story is random.
+const EV_AT = 2.2, EV_SEC = 8;   // shows 2.2 s into the day, with 8 s to decide (ignore if the timer runs out)
+let ev = null, evDelta = 0;
+const STORIES = {
+  protect: [
+    { em: '🐦‍⬛', t: 'Crows!', s: 'A flock of crows is eyeing your peppers.', pay: 'Scare them off', bad: 'The crows ate' },
+    { em: '🐐', t: 'Loose goat!', s: "The neighbor's goat is heading for your field.", pay: 'Fix the fence', bad: 'The goat ate' },
+    { em: '🐛', t: 'Bug attack!', s: 'Tiny bugs are munching the leaves.', pay: 'Release ladybugs', bad: 'The bugs ruined' },
+    { em: '🌩️', t: 'Hail coming!', s: 'Dark clouds are rolling in fast.', pay: 'Cover the plants', bad: 'The hail smashed' },
+    { em: '🦝', t: 'Raccoon raid!', s: 'A raccoon is sneaking toward your crates.', pay: 'Lock the shed', bad: 'The raccoon took' },
+  ],
+  boost: [
+    { em: '📸', t: 'Food blogger!', s: 'A famous food blogger wants a farm tour tonight.', pay: 'Give a tour' },
+    { em: '🌮', t: 'Taco truck!', s: 'The taco truck ran out of peppers.', pay: 'Rush delivery' },
+    { em: '🍲', t: 'Chili cook-off!', s: 'The town cook-off needs fresh peppers tonight.', pay: 'Sign up' },
+    { em: '🍽️', t: 'Big order!', s: 'A restaurant wants your peppers tonight.', pay: 'Wash and pack' },
+    { em: '🎡', t: 'Pepper fair!', s: 'The county fair wants a pepper display.', pay: 'Build a booth' },
+  ],
+  market: [
+    { em: '📺', t: 'TV crew!', s: 'Channel 7 wants to film your stall on market day.', pay: 'Say yes' },
+    { em: '📻', t: 'Radio shout-out!', s: 'The radio DJ offers to talk up your sauce.', pay: 'Buy a spot' },
+    { em: '🚌', t: 'Field trip!', s: 'A school class wants to visit your stall.', pay: 'Make a sign' },
+    { em: '⭐', t: 'Foodie visit!', s: 'A famous foodie wants to taste your sauce.', pay: 'Send samples' },
+    { em: '🎨', t: 'Giant sign!', s: 'An artist offers to paint a huge stall sign.', pay: 'Hire the artist' },
+  ],
+};
+let storyBag = {};
+function pickStory(kind) { // cosmetic only: shuffle so the same story does not repeat back to back
+  if (!storyBag[kind] || !storyBag[kind].length) storyBag[kind] = STORIES[kind].map((_, i) => i).sort(() => Math.random() - 0.5);
+  return STORIES[kind][storyBag[kind].pop()];
+}
+// What each choice does, in plain words (the game does the math).
+function evText(e) {
+  if (e.kind === 'protect') return { pay: e.crate ? `Save your ${money(e.value)} crate` : `Save ${money(e.value)} of seedlings`, ign: `Lose ${money(e.value)}` };
+  if (e.kind === 'boost') return { pay: e.value ? `Cart pays +${money(e.value)} tonight` : 'No harvest for the cart tonight', ign: 'Nothing happens' };
+  return { pay: `+${e.add} shoppers: about +${money(e.value)} sales`, ign: 'Nothing happens' };
+}
+function skipDay() { if (ev && !ev.done) { ev.skipAfter = true; if (dayT < EV_AT) dayT = EV_AT; return; } speed = 6; }
+function evTick(dt) {
+  if (!ev || ev.done) return;
+  if (!ev.open && dayT >= EV_AT) openEv();
+  if (ev.open) { const was = Math.ceil(ev.left); ev.left -= dt; if (ev.left > 0 && ev.left <= 3 && Math.ceil(ev.left) < was) Sound.sfx('tick'); const b = $('evTime'); if (b) b.style.width = Math.max(0, ev.left / EV_SEC * 100) + '%'; if (ev.left <= 0) resolveEv(false); }
+}
+function openEv() {
+  ev.open = true; speed = 1; Sound.sfx('alert'); const e = ev.e, st = ev.story, tx = evText(e);
+  const o = document.createElement('div'); o.className = 'evcard paper'; o.id = 'evCard'; o.setAttribute('role', 'alertdialog'); o.setAttribute('aria-label', st.t);
+  o.innerHTML = `<div class="evtop"><span class="evem" aria-hidden="true">${st.em}</span><div><h3>${st.t}</h3><p>${st.s}</p></div></div>
+    <div class="evbtns"><button class="btn gold" data-ev="pay" ${e.canPay ? '' : 'disabled'}><b>${st.pay} · ${money(e.cost)}</b><span>${e.canPay ? tx.pay : `You need ${money(e.cost)}`}</span></button>
+    <button class="btn plain" data-ev="ignore"><b>Ignore</b><span>${tx.ign}</span></button></div>
+    <div class="evtime"><div id="evTime"></div></div>`;
+  stage.append(o); o.addEventListener('click', x => { const b = x.target.closest('[data-ev]'); if (!b || b.disabled) return; x.stopPropagation(); resolveEv(b.dataset.ev === 'pay'); });
+}
+function closeEv() { const o = $('evCard'); if (o) o.remove(); }
+function eventLine(r) {
+  const k = r.kind, nm = { protect: 'Farm trouble', boost: 'Special order', market: 'Market buzz' }[k];
+  if (k === 'protect') return r.paid ? `${nm}: paid ${money(r.cost)} and saved ${money(r.value)}.` : `<span class="bad">${nm}: lost ${money(r.lost || 0)}.</span>`;
+  if (k === 'boost') return r.paid ? `${nm}: paid ${money(r.cost)}, the cart paid <b class="money">+${money(r.value)}</b>.` : `${nm}: you passed.`;
+  return r.paid ? `${nm}: paid ${money(r.cost)} for more shoppers on market day.` : `${nm}: you passed.`;
+}
+function resolveEv(pay) {
+  if (!ev || ev.done) return; ev.done = true; const st = ev.story;
+  const r = Core.resolveEvent(S, pending, ev.e, pay); evDelta += r.delta;
+  if (r.paid) { Sound.sfx('buy'); setTimeout(() => Sound.sfx('good'), 220); } else Sound.sfx(r.kind === 'protect' && r.lost ? 'bad' : 'pass');
+  shownCash = Math.max(0, (shownCash == null ? coinTarget : shownCash) + r.delta); coinTarget = Math.max(0, coinTarget + r.delta); G.cashFlash = 0.35;
+  const o = $('evCard');
+  const msg = r.kind === 'protect' ? (r.paid ? 'Saved! Good call.' : `${st.bad} ${money(r.lost || 0)} of peppers.`) : r.paid ? (r.kind === 'boost' ? `Deal! +${money(r.value)} tonight.` : 'Deal! More shoppers on market day.') : 'You passed.';
+  if (o) { o.classList.add('done'); o.querySelector('.evbtns').innerHTML = `<div class="evres ${r.delta < 0 && !r.paid ? 'bad' : ''}">${msg}</div>`; setTimeout(() => o.remove(), 1300); }
+  if (ev.skipAfter) setTimeout(() => { if (mode === 'day') speed = 6; }, 900);
+}
+
+// ---------- level up (v8): pick one of two skills ----------
+const SKILL_EM = { cart: '🛒', sauce: '🌶️', handy: '🔧', baskets: '💦', crowd: '🎉', golden: '✨' };
+function showLevelUp(then) {
+  closeOverlays(); const lv = S.picks[0], L = C.levels[lv - 1];
+  const o = document.createElement('div'); o.className = 'over screen'; o.id = 'lvlUp';
+  o.innerHTML = `<div class="sign wood lvsign"><div class="lvstar" aria-hidden="true">★</div><h1 class="logo" style="font-size:40px">LEVEL ${lv}!</h1>
+    <p class="tag">You're a <b>${L.name}</b>. Pick a skill. It lasts the whole game.</p>
+    <div class="skills">${L.pick.map(k => `<button class="skill paper" data-skill="${k}"><span class="sem" aria-hidden="true">${SKILL_EM[k]}</span><b>${C.skills[k].name}</b><span>${C.skills[k].what}</span></button>`).join('')}</div></div>`;
+  stage.append(o); bar.classList.add('muted'); G.lvlFlash = 1.5; Sound.sfx('level');
+  o.querySelectorAll('[data-skill]').forEach(b => b.onclick = () => {
+    const r = Core.pickSkill(S, b.dataset.skill); if (!r.ok) return toast(r.msg);
+    Sound.sfx('good'); o.remove(); bar.classList.remove('muted'); toast(`${C.skills[b.dataset.skill].name}: ${C.skills[b.dataset.skill].what.toLowerCase()}.`);
+    if (S.picks.length) showLevelUp(then); else then();
+  });
+}
+
+// ---------- end of day banner (v8, the person's layout 2026-12-03) ----------
+// Three boxes: 1) what the night cart bought, 2) what is stored for market day, 3) tomorrow: what ripens, empty plots,
+// and one small tip. Farm points and any farm event sit in a thin strip underneath. Cash and the next button on the right.
+function nudge() {
+  const pc = Core.nextPlotCost(S), spr = Core.upgradeCost(S, 'sprinkler'), soil = Core.upgradeCost(S, 'soil');
+  if (S.day === C.days) return 'Tomorrow is the last farm day. Only Chili ripens in time.';
+  if (pc != null && S.cash >= pc + 3) return `You can buy more land for ${money(pc)}. More plots, more peppers.`;
+  if (!S.plots.some(p => p.sprinkler) && S.cash >= spr + 1) return `Try a Sprinkler (${money(spr)}): 2× peppers on that plot all game.`;
+  if (!bottleCount(S) && S.day >= 3) return `No sauce yet. Hot sauce is worth ${Core.sauceMult(S)}× on market day.`;
+  if (S.cash >= soil + 1 && S.plots.some(p => p.owned && !p.soil)) return 'Fertilizer makes a plot sell for 50% more, all game.';
+  return 'Hotter peppers take longer but sell for more.';
+}
 function showBanner() {
-  const e = lastEntry, toMarket = e.spot === 'market', cooked = e.spot === 'kitchen';
-  const part = h => { const nk = h.kitchen || 0, nc = h.crates - nk; return [nk ? `${img('bottle', 18)}${nk > 1 ? ' x' + nk : ''}` : '', nc ? (toMarket ? `${img('crate', 14)}${nc > 1 ? ' x' + nc : ''}` : money(Math.round(h.value) * nc)) : ''].filter(Boolean).join(' + '); };
-  const lines0 = e.harvest.map(h => `<div class="ln">${crop(h.crop, 20)}<span>${C.crops[h.crop].name}${h.crates > 1 ? ' x2' : ''} · plot ${h.plot + 1}</span><b>${toMarket ? 'to stall' : cooked ? `${img('bottle', 18)}${h.crates > 1 ? ' x2' : ''}` : money(Math.round(h.value) * h.crates)}</b></div>`).join('');
-  const lines = e.harvest.map(h => `<div class="ln">${crop(h.crop, 20)}<span>${C.crops[h.crop].name}${h.crates > 1 ? ' x2' : ''} · plot ${h.plot + 1}</span><b>${part(h)}</b></div>`).join('');
-  const farm = [], b = bottleCount(S);
-  farm.push(`${img('bottle', 18)} Sauce on the shelf: <b>${plural(b, 'bottle')}</b>${b ? `, worth <b class="money">${money(S.stock.filter(x => x.kind === 'bottle').reduce((a, x) => a + x.value, 0))}</b> at market` : ''}.`);
-  if (toMarket) { const w = S.plots.filter(p => p.crop).length; if (w) farm.push(`<span class="bad">${plural(w, 'crop')} ${w === 1 ? "wasn't" : "weren't"} ripe in time. They're worth nothing.</span>`); farm.push(`Market pile: <b>${plural(S.stock.length, 'item')}</b>.`); }
-  else { const soon = S.plots.map((p, i) => p.crop && Core.readyDay(S, p) === S.day ? `${C.crops[p.crop].name} (plot ${i + 1})` : null).filter(Boolean); if (soon.length) farm.push(`Ready tomorrow: ${soon.join(', ')}.`); const late = S.plots.filter(p => p.crop && Core.readyDay(S, p) > C.days).length; if (late) farm.push(`<span class="bad">${plural(late, 'plot')} won't be ripe before market.</span>`); }
-  const head = !e.harvest.length ? 'Today\'s harvest' : toMarket ? 'Packed for the market' : cooked ? 'Cooked into hot sauce' : e.spot === 'split' ? 'Cash and hot sauce' : 'Sold to the night cart';
-  const tot = toMarket ? `${plural(e.toMarket + e.bottles, 'item')} for the stall` : cooked ? `${plural(e.bottles, 'new bottle')}` : e.spot === 'split' ? `${plural(e.bottles, 'new bottle')} + cash` : 'Total';
+  const e = lastEntry, toMarket = e.spot === 'market', li = Core.levelInfo(S), b = bottleCount(S);
+  // 1) sold to the night cart, one line per pepper
+  const sold = {}; let cartSum = 0;
+  if (!toMarket) for (const h of e.harvest) { const n = h.crates - (h.kitchen || 0); if (n <= 0) continue; const m = Core.cartPay(S, h.value) * n; sold[h.crop] = sold[h.crop] || { n: 0, m: 0 }; sold[h.crop].n += n; sold[h.crop].m += m; cartSum += m; }
+  const sk = Object.keys(sold);
+  const box1 = sk.length ? sk.map(k => `<div class="ln">${crop(k, 20)}<span>${C.crops[k].name}${sold[k].n > 1 ? ' ×' + sold[k].n : ''}</span><b class="money">${money(sold[k].m)}</b></div>`).join('') + `<div class="ln tot"><span></span><span>Cash</span><b class="money">${money(cartSum)}</b></div>`
+    : `<div class="ln dim">${toMarket ? 'No cart on the last day. Your whole pick became hot sauce.' : !e.harvest.length ? 'Nothing was ripe today.' : 'Nothing sold. It all became hot sauce.'}</div>`;
+  // 2) stored for market day
+  const worth = S.stock.reduce((a, x) => a + x.value, 0); let box2 = '';
+  if (e.bottles) box2 += `<div class="ln">${img('bottle', 20)}<span>Cooked today</span><b>${plural(e.bottles, 'bottle')}</b></div>`;
+  box2 = S.stock.length ? box2 + `<div class="ln">${img('tent', 20)}<span>Saved so far</span><b>${plural(b, 'bottle')}</b></div><div class="ln tot"><span></span><span>Worth about</span><b class="money">${money(worth)}</b></div>`
+    : `<div class="ln dim">No sauce yet. Hot sauce is worth ${Core.sauceMult(S)}× on market day. Cook some in the Harvest step.</div>`;
+  // 3) tomorrow
+  let h3, box3;
+  if (toMarket) {
+    h3 = 'Tomorrow: market day!'; const w = S.plots.filter(p => p.crop).length;
+    box3 = `<div class="ln">${img('tent', 20)}<span>Sell it all by the 4 PM bell.</span></div>` + (w ? `<div class="ln flag">${plural(w, 'crop')} ${w === 1 ? "wasn't" : "weren't"} ripe in time. ${w === 1 ? "It's" : "They're"} worth nothing.</div>` : '');
+  } else {
+    h3 = `Tomorrow (day ${S.day})`;
+    const ready = {}; S.plots.forEach(p => { if (p.crop && Core.readyDay(S, p) === S.day) ready[p.crop] = (ready[p.crop] || 0) + Core.cratesOf(p, S); });
+    const rk = Object.keys(ready), empties = S.plots.filter(p => p.owned && !p.crop).length, late = S.plots.filter(p => p.crop && Core.readyDay(S, p) > C.days).length;
+    box3 = rk.length ? `<div class="ln"><span class="rcrops">${rk.map(k => crop(k, 20)).join('')}</span><span>Ready: ${rk.map(k => `${C.crops[k].name}${ready[k] > 1 ? ' ×' + ready[k] : ''}`).join(', ')}</span></div>` : '<div class="ln dim">Nothing ripens tomorrow.</div>';
+    if (empties) box3 += `<div class="ln flag">${plural(empties, 'empty plot')}. Plant ${empties === 1 ? 'it' : 'them'} tonight!</div>`;
+    if (late) box3 += `<div class="ln flag">${plural(late, 'plot')} won't be ripe before market.</div>`;
+    box3 += `<div class="tip">${img('flame', 16)}<span>${nudge()}</span></div>`;
+  }
+  const strip = [];
+  if (e.event) strip.push(eventLine(e.event));
+  strip.push(`${img('flame', 16)} Farm points <b>+${e.points}</b>${e.levelUps.length ? ' <b class="lvup">Level up!</b>' : ''}${li.at ? ` <span class="dim2">(${li.xp} of ${li.at} for ${li.next})</span>` : ' <span class="dim2">(top level!)</span>'}`);
   const o = document.createElement('div'); o.className = 'over banner wood'; o.id = 'banner';
   o.innerHTML = `<h2>Day ${e.day} is done!<small>${toMarket ? 'Tomorrow is market day' : `${C.days - e.day} farm day${C.days - e.day === 1 ? '' : 's'} left`}</small></h2>
-    <div class="ship paper"><div class="h">${head}</div>${lines || '<div class="ln dim">Nothing was ripe today.</div>'}
-      <div class="ln tot"${e.harvest.length ? '' : ' hidden'}><span></span><span>${tot}</span><b class="money">${toMarket || cooked ? '' : money(e.cart)}</b></div></div>
-    <div class="ship paper"><div class="h">On the farm</div>${farm.map(f => `<div class="ln" style="display:block">${f}</div>`).join('')}</div>
+    <div class="ship paper" id="bCart"><div class="h">${img('wheel', 18)} Sold to the night cart</div>${box1}</div>
+    <div class="ship paper" id="bStore"><div class="h">${img('bottle', 18)} Stored for market day</div>${box2}</div>
+    <div class="ship paper" id="bNext"><div class="h">${img('sun', 16)} ${h3}</div>${box3}</div>
     <div class="cash"><div class="paper" style="padding:10px"><div class="from">Cash</div><div class="big money">${money(S.cash)}</div><div class="from dim">was ${money(cashBefore)}</div></div>
-      <button class="btn gold" id="planBtn" style="font-size:17px;padding:14px 8px">${toMarket ? 'Go to market ▶' : `Plan day ${S.day} ▶`}</button></div>`;
+      <button class="btn gold" id="planBtn" style="font-size:17px;padding:14px 8px">${toMarket ? 'Go to market ▶' : `Plan day ${S.day} ▶`}</button></div>
+    <div class="bstrip">${strip.map(x => `<span>${x}</span>`).join('')}</div>`;
   wrapEl.append(o);
   const top = (G.FY1 + 6) * K; if (innerWidth >= 860) o.style.top = top + 'px';
-  $('planBtn').onclick = planNext; $('planBtn').focus();
+  $('planBtn').onclick = () => S.picks.length ? showLevelUp(planNext) : planNext(); $('planBtn').focus();
 }
 
 // ---------- plot popup ----------
 // One place for one plot: pick a pepper (tap again to un-pick) and tick upgrades (tap again or ✕ to remove), then pay once.
-const UPS = { speed: ['bolt', 'Ready 1 day sooner'], sprinkler: ['drop', '2 crates each harvest'], soil: ['bag', 'Sells for 50% more'] };
+const UPS = { speed: ['bolt', 'Ready 1 day sooner'], sprinkler: ['drop', '2× peppers every harvest'], soil: ['bag', 'Sells for 50% more'] };
 function openPop(k) {
   const p = S.plots[k];
   if (!p.owned && Core.ownedCount(S) !== k) { toast('Buy the lot next to your field first.'); return; }
@@ -2495,7 +3035,7 @@ function openPop(k) {
 }
 function closePop() { pop = null; G.sel = -1; const e = $('pop'); if (e) e.remove(); }
 const popSpeed = p => p.speed || pop.ups.has('speed');
-const popTotal = p => (pop.crop && !p.crop ? C.crops[pop.crop].seed : 0) + [...pop.ups].reduce((a, u) => a + C.upgrades[u].cost, 0);
+const popTotal = p => (pop.crop && !p.crop ? C.crops[pop.crop].seed : 0) + [...pop.ups].reduce((a, u) => a + Core.upgradeCost(S, u), 0);
 function drawPop() {
   let e = $('pop'); if (!e) { e = document.createElement('div'); e.id = 'pop'; e.className = 'pop paper'; stage.append(e); }
   const k = pop.k, p = S.plots[k]; let h = '';
@@ -2506,25 +3046,25 @@ function drawPop() {
     e.innerHTML = h; placePop(); return;
   }
   h = `<h3>Plot ${k + 1} <button class="x" data-act="close" aria-label="Close">✕</button></h3>`;
-  const sp = popSpeed(p), mult = p.soil || pop.ups.has('soil') ? 1 + C.soilBoost : 1, x2 = p.sprinkler || pop.ups.has('sprinkler');
+  const sp = popSpeed(p), pv = { soil: p.soil || pop.ups.has('soil'), sprinkler: p.sprinkler || pop.ups.has('sprinkler') }, nCr = Core.cratesOf(pv, S);
   if (!p.crop) {
     h += `<div class="crops" id="popCrops">`;
     for (const c of C.cropOrder) {
       const cr = C.crops[c], need = Core.daysNeeded(c, sp), fits = Core.fitsWeek(S, p, c, sp), sel = pop.crop === c;
-      h += `<button class="crop${sel ? ' sel' : ''}${fits ? '' : ' no'}" data-act="pick" data-crop="${c}" aria-pressed="${sel}">${sel ? '<span class="ck">✓</span>' : ''}${plantImg(c)}<b>${cr.name}</b>${heat(c)}<span class="dd">${plural(need, 'day')}</span>${fits ? `<span class="pr"><span>${money(cr.seed)}</span> → <span class="sell">${money(cr.value * mult)}${x2 ? ' ×2' : ''}</span></span>` : `<span class="why">Not ready by market day</span>`}</button>`;
+      h += `<button class="crop${sel ? ' sel' : ''}${fits ? '' : ' no'}" data-act="pick" data-crop="${c}" aria-pressed="${sel}">${sel ? '<span class="ck">✓</span>' : ''}${plantImg(c)}<b>${cr.name}</b>${heat(c)}<span class="dd">${plural(need, 'day')}</span>${fits ? `<span class="pr2"><span>Seeds</span><b>${money(cr.seed)}</b></span>${S.day + need - 1 >= C.days ? `<span class="pr2"><span>Sauce worth</span><b class="sell">${money(Math.round(Core.crateValue(pv, c, S) * Core.sauceMult(S)) * nCr)}</b></span>` : `<span class="pr2"><span>Sells for</span><b class="sell">${money(Core.cartPay(S, Core.crateValue(pv, c, S)) * nCr)}</b></span>`}` : `<span class="why">Not ready by market day</span>`}</button>`;
     }
     h += `</div>`;
   } else {
     const left = p.need - p.grown, rd = Core.readyDay(S, p);
     h += `<div class="growing">${plantImg(p.crop)}<div><b>${C.crops[p.crop].name}</b> is growing<br>${rd >= C.days ? `Ready on day ${rd}: it goes to your market stall.` : left === 1 ? 'Ready tomorrow!' : `Ready in ${plural(left, 'day')}.`}</div></div>`;
   }
-  h += `<div class="ups" id="popUps"><div class="uph">Upgrades for this plot (all week)</div>`;
+  h += `<div class="ups" id="popUps"><div class="uph">Upgrades stay on this plot all game</div>`;
   const spare = S.cash - popTotal(p);
   for (const u of C.upgradeOrder) {
-    const U = C.upgrades[u], own = p[u], on = pop.ups.has(u), poor = !own && !on && spare < U.cost;
+    const U = { name: C.upgrades[u].name, cost: Core.upgradeCost(S, u) }, own = p[u], on = pop.ups.has(u), poor = !own && !on && spare < U.cost;
     const useless = u === 'speed' && !own && p.crop && p.need - p.grown <= 1;
-    const what = useless ? 'Already ready tomorrow' : UPS[u][1];
-    const side = own ? '<span class="pchip own">✓ Yours</span>' : on ? `<span class="pchip on">✓ ${money(U.cost)}</span><span class="rm" aria-hidden="true">✕</span>` : `<span class="pchip${poor ? ' poor' : ''}">${money(U.cost)}</span>`;
+    const what = useless ? 'Already ready tomorrow' : u === 'sprinkler' ? `${Core.cratesOf({ sprinkler: true }, S)}× peppers every harvest` : UPS[u][1];
+    const side = own ? '<span class="pchip own">✓ On this plot</span>' : on ? `<span class="pchip on">✓ ${money(U.cost)}</span><span class="rm" aria-hidden="true">✕</span>` : `<span class="pchip${poor ? ' poor' : ''}">${money(U.cost)}</span>`;
     h += `<button class="uprow${own ? ' own' : on ? ' on' : ''}${useless ? ' dis' : ''}" data-act="${own || useless ? 'none' : 'up'}" data-kind="${u}" ${own || useless ? 'aria-disabled="true"' : ''} aria-pressed="${on}">${img(UPS[u][0], 28)}<span class="nm"><b>${U.name}</b><span>${what}</span></span>${side}</button>`;
   }
   h += `</div>`;
@@ -2533,11 +3073,13 @@ function drawPop() {
   if (!can) h += `<div class="warnline">Not enough cash. ${TAP} an upgrade again to take it off.</div>`;
   e.innerHTML = h; placePop();
 }
-function placePop() {
+function placePop() { // left of the plot when it fits, else right; never over the money box in the top right
   const e = $('pop'); if (!e || !pop) return; const p = G.plots[pop.k];
-  const w = e.offsetWidth, hh = e.offsetHeight, SW = VW * K, SH = VH * K;
-  let x = (p.x + p.w + 8) * K + 4; if (x + w > SW - 6) x = (p.x - 8) * K - w + 4; if (x < 6) x = Math.max(6, (SW - w) / 2);
+  const w = e.offsetWidth, hh = e.offsetHeight, SW = VW * K, SH = VH * K, cashL = G.CASH_X * K, barB = 31 * K;
+  const left = (p.x - 8) * K - w + 4, right = (p.x + p.w + 8) * K + 4;
+  let x = left >= 6 ? left : right + w <= SW - 6 ? right : Math.max(6, (SW - w) / 2);
   let y = (p.y + p.h / 2) * K - hh / 2 + 4; y = Math.max(6, Math.min(SH - hh - 4, y));
+  if (x + w > cashL && y < barB) y = barB + 2;
   e.style.left = x + 'px'; e.style.top = y + 'px';
 }
 stage.addEventListener('click', e => {
@@ -2548,21 +3090,23 @@ stage.addEventListener('click', e => {
   if (a === 'pick') {
     const c = b.dataset.crop;
     if (!Core.fitsWeek(S, p, c, popSpeed(p))) return toast(`${C.crops[c].name} needs ${plural(Core.daysNeeded(c, popSpeed(p)), 'day')}. Market day comes first.`);
-    pop.crop = pop.crop === c ? null : c;
+    pop.crop = pop.crop === c ? null : c; Sound.sfx(pop.crop ? 'pick' : 'unpick');
   } else if (a === 'up') {
     const u = b.dataset.kind;
     if (pop.ups.has(u)) {
       pop.ups.delete(u);
       if (u === 'speed' && pop.crop && !Core.fitsWeek(S, p, pop.crop, p.speed)) { toast(`Without SpeedGro, ${C.crops[pop.crop].name} would not be ready in time.`); pop.crop = null; }
     } else {
-      const short = C.upgrades[u].cost - (S.cash - popTotal(p));
+      const short = Core.upgradeCost(S, u) - (S.cash - popTotal(p));
       if (short > 0) return toast(`You need ${money(short)} more for ${C.upgrades[u].name}.`);
       pop.ups.add(u);
     }
-  } else if (a === 'plot') { const r = Core.buyPlot(S); if (!r.ok) return toast(r.msg); G.sync(S); render(); openPop(k); return; }
+  } else if (a === 'plot') { const r = Core.buyPlot(S); if (!r.ok) return toast(r.msg); Sound.sfx('buy'); G.sync(S); render(); openPop(k); return; }
   else if (a === 'checkout') {
-    const planted = !p.crop ? pop.crop : null;
-    const r = Core.checkout(S, k, planted, [...pop.ups]); if (!r.ok) return toast(r.msg);
+    const planted = !p.crop ? pop.crop : null, ups = [...pop.ups];
+    const r = Core.checkout(S, k, planted, ups); if (!r.ok) return toast(r.msg);
+    if (planted) Sound.sfx('plant'); if (ups.length) setTimeout(() => Sound.sfx('buy'), planted ? 180 : 0);
+    if (ups.length) toast(`${ups.map(u => C.upgrades[u].name).join(' and ')} ${ups.length > 1 ? 'stay' : 'stays'} on plot ${k + 1} for the whole game.`);
     if (planted) lastCrop = planted;
     G.sync(S); closePop(); render();
     const nx = S.plots.findIndex(q => q.owned && !q.crop); if (planted && nx >= 0 && !tut) openPop(nx);
@@ -2572,12 +3116,14 @@ stage.addEventListener('click', e => {
 });
 
 // ---------- market (day 7): one pile, one price dial, a closing bell ----------
-// Shoppers come at a steady pace all day. Higher price: fewer of them buy, each pays more.
-// The helper always knows the answer: the highest price that still sells the whole pile by 4 PM.
+// v8b (person, 2026-12-03: "too easy to get perfect"): shoppers come in waves that pay different prices (Core CFG.waves).
+// The helper is honest but simple: it says when you sell out at this price and nudges toward the highest single price
+// that clears the pile. Following it gets about 88% of a perfect market; changing price for each wave gets more.
+// Leftovers at the bell go to the corner store at half value.
 const MKT_TICK = 1;            // real seconds per market tick (40 ticks = 40 seconds)
 const tickTime = Core.tickTime;
 function startMarket() {
-  mode = 'market'; G.sync(S); G.mode = 'market'; G.walkers = []; G.mktNow = 0; marketClock = 2 / 18;
+  mode = 'market'; Sound.music('market'); G.sync(S); G.mode = 'market'; G.walkers = []; G.mktNow = 0; marketClock = 2 / 18;
   const best = Math.max((store.get(LB_KEY, [])[0] || {}).score || 0, store.get(BEST_KEY, 0) || 0);
   mkt = { open: false, t: 0, now: 0, base: S.cash, best, done: !S.market || S.market.done };
   G.marketStock = S.market ? S.market.left : 0; shownCash = S.cash; coinTarget = S.cash;
@@ -2585,8 +3131,8 @@ function startMarket() {
   render();
   if (!mkt.done) notice('MARKET DAY', 'Sell everything by the 4 PM bell.', `<div class="howto">
     <div class="hrow"><b class="hn">1</b><div class="hvis"><span class="mdial demo"><span class="pm">−</span><span class="lvl">Price ×1.5</span><span class="pm">+</span></span></div><div><b>Higher price:</b> fewer shoppers buy, but each one pays more.</div></div>
-    <div class="hrow"><b class="hn">2</b><div class="hvis"><span class="say raise demo">Sells out at 11:00 AM. Raise it!</span></div><div>The helper shows <b>when you'll sell out</b>. Selling out early means you could charge more.</div></div>
-    <div class="hrow"><b class="hn">3</b><div class="hvis"><span class="say keep demo">Sells out at 3:48 PM. Keep it.</span></div><div>Best finish: your last bottle goes right before the bell. <b>Just do what the helper says.</b></div></div></div>`, 'Set up my stall ▶');
+    <div class="hrow"><b class="hn">2</b><div class="hvis">${waveBar(null, null, true)}</div><div><b>Shoppers come in waves.</b> The tour bus pays a lot, lunch and siesta only buy cheap. Change your price for each wave, and save bottles for the last rush.</div></div>
+    <div class="hrow"><b class="hn">3</b><div class="hvis"><span class="say raise demo">Sells out at 11:00 AM. Raise it!</span></div><div>The helper shows <b>when you'll sell out</b> at this price. Bottles left at 4 PM go to the corner store at half price.</div></div></div>`, 'Set up my stall ▶');
 }
 function setPrice(k) { Core.setStep(S, k); render(); }
 function marketTick(dt) {
@@ -2595,12 +3141,13 @@ function marketTick(dt) {
   if (!mkt.open || mkt.done) { if (!mkt.done && Math.floor(mkt.now / 1.6) !== Math.floor((mkt.now - dt) / 1.6)) G.addWalker(false, mkt.now); return; }
   mkt.t -= dt; if (mkt.t > 0) return; mkt.t = MKT_TICK;
   const r = Core.marketTick(S), m = S.market;
+  if (!m.done) { const w = Core.waveAt(m.tick); if (w && w.from === m.tick) waveCall(w); }
   for (let i = 0; i < Math.min(2, Math.max(0, r.passers - r.buyers)); i++) G.addWalker(false, mkt.now - i * 0.35);
   for (let i = 0; i < Math.min(3, r.buyers); i++) G.addWalker(true, mkt.now - i * 0.5, r.bought[i]);
   G.marketStock = m.left;
   marketClock = (2 + 8 * m.tick / C.marketTicks) / 18;
   if (r.money) coinBurst({ x: 228, y: 170 }, r.money, S.cash);
-  if (m.done) { mkt.done = true; mode = 'over'; G.mode = 'over'; }
+  if (m.done) { mkt.done = true; mode = 'over'; G.mode = 'over'; Sound.sfx('closing'); }
   render();
 }
 // What the helper says, from the exact forecast (no guessing, no delay).
@@ -2609,13 +3156,29 @@ function advice(m) {
   const f = A.f, when = tickTime(f.tick), up = Core.multOf(A.rec) > Core.multOf(m.step);
   if (A.say === 'raise') return { cls: 'raise', dir: 1, msg: `At this price you sell out at <b>${when}</b>. ${mkt.open ? 'Raise' : 'Start higher'}: bigger coins! <b>+</b>` };
   if (A.say === 'lower') return { cls: 'lower', dir: -1, msg: `At this price <b>${plural(f.left, 'item')}</b> will be left at 4 PM. <b>−</b> Lower it!` };
-  if (A.say === 'cheapest') return { cls: 'lower', dir: 0, msg: `Lowest price, and still ${plural(f.left, 'item')} left at 4 PM. Next time, buy ads.` };
-  return { cls: 'keep', dir: 0, msg: `You sell out at <b>${when}</b> with nothing wasted. Best price now: <b>keep it.</b>` };
+  if (A.say === 'cheapest') return { cls: 'lower', dir: 0, msg: `Lowest price, and still ${plural(f.left, 'item')} left at 4 PM.` };
+  return { cls: 'keep', dir: 0, msg: `At this price you sell out at <b>${when}</b>, with nothing left over.` };
 }
-function sunBar(m, f) {
-  const u = Math.min(1, m.tick / C.marketTicks), at = f && f.sellsOut ? Math.min(1, f.tick / C.marketTicks) : null;
-  return `<div class="dstrip"><span>8 AM</span><div class="sunbar"><div style="width:${u * 100}%"></div>${at != null ? `<span class="soldmk" style="left:${at * 100}%" title="Sells out">${img('bottle', 18)}</span>` : ''}<i style="left:${u * 100}%"></i></div><span>4 PM ${img('sun', 14)}</span></div>`;
+// Market waves: how each looks on the timeline (warmer = pays more)
+const WAVE_LOOK = { early: ['🐦', 'Early birds', '#ffe9a8'], bus: ['🚌', 'Tour bus', '#ffb347'], lunch: ['🌮', 'Lunch', '#bfe3c0'], siesta: ['😴', 'Siesta', '#b9d6e6'], rush: ['🏃', 'Last rush', '#ffd27a'] };
+const wavePay = w => w.hi >= 2 ? '$$$' : w.hi >= 1.5 ? '$$' : '$';
+function waveBar(m, f, demo) {
+  const T = C.marketTicks, u = m ? Math.min(1, m.tick / T) : 0, at = f && f.sellsOut ? Math.min(1, f.tick / T) : null, now = m && !m.done ? Core.waveAt(m.tick) : null;
+  const segs = (C.waves || []).map((w, i) => { const L = WAVE_LOOK[w.id] || ['', w.name, '#fff6e0'], from = C.waves.slice(0, i).reduce((a, x) => a + x.ticks, 0), past = m && m.tick >= from + w.ticks;
+    return `<span class="wseg${past ? ' past' : ''}${now && now.idx === i ? ' now' : ''}" style="--wc:${L[2]};flex-grow:${w.ticks}" title="${L[1]}: ${w.mood}">${L[0]}${demo ? '' : `<span class="wn"> ${L[1]}</span>`} <b>${wavePay(w)}</b></span>`; }).join('');
+  if (demo) return `<div class="sunbar waves" style="width:236px">${segs}</div>`;
+  return `<div class="dstrip"><span>8 AM</span><div class="sunbar waves">${segs}<div class="done" style="width:${u * 100}%"></div>${at != null ? `<span class="soldmk" style="left:${at * 100}%" title="Sells out">${img('bottle', 18)}</span>` : ''}<i style="left:${u * 100}%"></i></div><span>4 PM ${img('sun', 14)}</span></div>`;
 }
+// A wave arrives: a short callout over the farm
+function waveCall(w) {
+  const L = WAVE_LOOK[w.id] || ['', w.name], old = $('waveCall'); if (old) old.remove();
+  const o = document.createElement('div'); o.className = 'wavecall paper'; o.id = 'waveCall';
+  o.innerHTML = `${L[0]} ${esc(w.name)}!<small>${esc(w.mood[0].toUpperCase() + w.mood.slice(1))} · pay ${wavePay(w)}</small>`;
+  stage.append(o); Sound.sfx('whoosh');
+  setTimeout(() => o.classList.add('out'), 2200); setTimeout(() => o.remove(), 2800);
+}
+// Best possible market money (worked out once, it takes a moment)
+function marketBest(m) { if (m.best == null) m.best = Math.round(Core.bestMarketMoney(m.items, m.crowd)); return m.best; }
 function marketBar() {
   const m = S.market, mk = mkt; if (!m || !mk) return '';
   let pile = ''; const shown = Math.min(m.start, 24);
@@ -2624,32 +3187,33 @@ function marketBar() {
   if (!m.start) return `<div class="mkt3">${pileBox}<div class="content"><h2>Nothing to sell</h2><p>Your stall is empty. Next time, cook hot sauce or plant peppers that ripen on day ${C.days}.</p></div><div class="next"><button class="btn gold" data-act="final">See your score ▶</button></div></div>`;
   let say = '', A = null, f = null;
   if (mk.done) {
-    const won = m.earned, top = Math.round(Core.bestMarketMoney(m.items, m.crowd)), isBest = S.cash > mk.best && mk.best > 0;
+    const won = m.earned, top = marketBest(m), isBest = S.cash > mk.best && mk.best > 0;
     if (!mk.savedBest) { mk.savedBest = true; if (S.cash > (store.get(BEST_KEY, 0) || 0)) store.set(BEST_KEY, S.cash); }
-    say = `<div class="say ${m.left ? 'lower' : 'keep'}">${m.left ? `${plural(m.left, 'item')} left at the bell.` : `Sold out at ${tickTime(m.soldOutTick)}!`} Sales <b>${money(won)}</b>${won >= top ? ' · the most this stall could earn!' : ` · best possible ${money(top)}`}${isBest ? ' · <b>your best week yet!</b>' : ''}</div>`;
+    say = `<div class="say ${m.left ? 'lower' : 'keep'}">${m.left ? `${plural(m.left, 'bottle')} left: the corner store paid ${money(m.salvage || 0)}.` : `Sold out at ${tickTime(m.soldOutTick)}!`} Sales <b>${money(won)}</b>${won >= top ? ' · a perfect market!' : ` · perfect: ${money(top)} (${Math.round(100 * won / Math.max(1, top))}%)`}${isBest ? ' · <b>your best week yet!</b>' : ''}</div>`;
   } else {
     A = advice(m); f = Core.forecast(m);
-    say = `<div class="say ${A.cls}" id="say">${A.msg}</div>`;
+    say = A ? `<div class="say ${A.cls}" id="say">${A.msg}</div>` : '';
   }
   const steps = C.priceSteps.length, pips = C.priceSteps.map((_, i) => `<i class="${i === m.step ? 'on' : i < m.step ? 'lo' : ''}"></i>`).join('');
   const dial = `<div class="mdial" id="dial"><button class="pm${A && A.dir < 0 ? ' rec' : ''}" data-act="price" data-d="-1" ${mk.done || m.step === 0 ? 'disabled' : ''} aria-label="Lower price">−</button>
     <div class="mid"><div class="lvl">Price ×${Core.multOf(m.step)}</div><div class="pips">${pips}</div><div class="ends"><span>more buyers</span><span>bigger coins</span></div></div>
     <button class="pm${A && A.dir > 0 ? ' rec' : ''}" data-act="price" data-d="1" ${mk.done || m.step === steps - 1 ? 'disabled' : ''} aria-label="Raise price">+</button></div>`;
-  const head = mk.done ? (m.left ? 'Closing bell!' : 'Sold out!') : mk.open ? `${tickTime(m.tick)}` : 'Set your price, then open';
+  const wv = !mk.done && Core.waveAt(m.tick), wl = wv && (WAVE_LOOK[wv.id] || ['', wv.name]);
+  const head = mk.done ? (m.left ? 'Closing bell!' : 'Sold out!') : (mk.open ? `${tickTime(m.tick)}` : 'Set your price, then open') + (wv && mk.open ? `<span class="wnow">${wl[0]} ${esc(wv.name)}: ${esc(wv.mood)}</span>` : '');
   const btn = mk.done ? '<button class="btn gold" data-act="final">See your score ▶</button>' : !mk.open ? '<button class="btn gold" data-act="open">Open the stall ▶</button>' : `<button class="btn plain small" data-act="mfast">${mk.fast ? 'Normal speed' : 'Faster ▶▶'}</button>`;
-  return `<div class="mkt3">${pileBox}<div class="content mcore"><div class="mtop"><h2>${head}</h2>${sunBar(m, f)}</div>${say}${dial}</div><div class="next">${btn}</div></div>`;
+  return `<div class="mkt3">${pileBox}<div class="content mcore"><div class="mtop"><h2>${head}</h2>${waveBar(m, f)}</div>${say}${dial}</div><div class="next">${btn}</div></div>`;
 }
 
 // ---------- money feels good: coins fly into the cash counter ----------
 function boardToPx(x, y) { return { x: x * K, y: y * K }; }
 function coinBurst(from, amount, newCash) {
-  const n = Math.max(2, Math.min(16, Math.round(Math.sqrt(amount) * 1.6))), to = boardToPx(236, 16), src = boardToPx(from.x, from.y), url = img('coin', 14).match(/src="([^"]+)"/)[1];
+  const n = Math.max(2, Math.min(16, Math.round(Math.sqrt(amount) * 1.6))), to = boardToPx(G.CASH_X + 12, 16), src = boardToPx(from.x, from.y), url = img('coin', 14).match(/src="([^"]+)"/)[1];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   for (let i = 0; i < n; i++) {
     if (reduce) break;
     const c = document.createElement('img'); c.src = url; c.className = 'coinfly'; c.style.width = (9 * K) + 'px'; stage.append(c);
     const dx = (Math.random() - 0.5) * 40 * K, up = (20 + Math.random() * 25) * K, d = 650 + i * 40;
-    c.animate([{ transform: `translate(${src.x}px,${src.y}px)` }, { transform: `translate(${src.x + dx}px,${src.y - up}px)`, offset: 0.3 }, { transform: `translate(${to.x}px,${to.y}px)`, opacity: 1 }], { duration: d, easing: 'ease-in' }).onfinish = () => { c.remove(); G.cashFlash = 0.35; };
+    c.animate([{ transform: `translate(${src.x}px,${src.y}px)` }, { transform: `translate(${src.x + dx}px,${src.y - up}px)`, offset: 0.3 }, { transform: `translate(${to.x}px,${to.y}px)`, opacity: 1 }], { duration: d, easing: 'ease-in' }).onfinish = () => { c.remove(); G.cashFlash = 0.35; Sound.sfx('coin'); };
   }
   const lab = document.createElement('div'); lab.className = 'coinfly pluslab'; lab.textContent = '+' + money(amount); stage.append(lab);
   lab.animate([{ transform: `translate(${src.x - 10 * K}px,${src.y - 14 * K}px)`, opacity: 1 }, { transform: `translate(${src.x - 10 * K}px,${src.y - 40 * K}px)`, opacity: 0 }], { duration: 1400, easing: 'ease-out' }).onfinish = () => lab.remove();
@@ -2658,6 +3222,7 @@ function coinBurst(from, amount, newCash) {
 let coinTarget = null, coinDelay = 0;
 function cashTick(dt) {
   if (G.cashFlash > 0) G.cashFlash -= dt;
+  if (G.lvlFlash > 0) G.lvlFlash -= dt;
   if (coinTarget == null) { G.cashShown = null; return; }
   if (coinDelay > 0) { coinDelay -= dt; return; }
   if (shownCash == null) shownCash = coinTarget;
@@ -2669,7 +3234,7 @@ function cashTick(dt) {
 function cartCoins() {
   const paid = G.cash(G.clock) - G.cashStart; if (paid <= lastPaid) return;
   const f = G.clock / G.LOOP, cart = G.cartAt(f);
-  coinBurst(cart ? { x: cart.x + 24, y: 172 } : { x: 246, y: 166 }, paid - lastPaid, G.cashStart + paid); lastPaid = paid;
+  coinBurst(cart ? { x: cart.x + 24, y: 172 } : { x: 246, y: 166 }, paid - lastPaid, G.cashStart + paid + evDelta); lastPaid = paid;
 }
 
 // ---------- clicks ----------
@@ -2679,21 +3244,20 @@ bar.addEventListener('click', e => {
   if (a === 'step') return go(b.dataset.step);
   if (a === 'next') { const i = STEPS.findIndex(s => s[0] === step); return go(STEPS[Math.min(STEPS.length - 1, i + 1)][0]); }
   if (a === 'go') return startDay();
-  if (a === 'skip') { speed = 6; return; }
+  if (a === 'skip') return skipDay();
   if (a === 'final') return showEnd();
   if (a === 'price') return setPrice(S.market.step + (+b.dataset.d));
-  if (a === 'replant') { let n = 0; S.plots.forEach((p, i) => { if (p.owned && !p.crop && Core.fitsWeek(S, p, lastCrop) && Core.plant(S, i, lastCrop).ok) n++; }); if (!n) toast('Not enough cash.'); G.sync(S); closePop(); return render(); }
-  if (a === 'open') { mkt.open = true; mkt.t = 0.2; return render(); }
+  if (a === 'replant') { Sound.sfx('plant'); let n = 0; S.plots.forEach((p, i) => { if (p.owned && !p.crop && Core.fitsWeek(S, p, lastCrop) && Core.plant(S, i, lastCrop).ok) n++; }); if (!n) toast('Not enough cash.'); G.sync(S); closePop(); return render(); }
+  if (a === 'open') { mkt.open = true; mkt.t = 0.2; Sound.sfx('bell'); const w = Core.waveAt(0); if (w) setTimeout(() => waveCall(w), 500); return render(); }
   if (a === 'mfast') { mkt.fast = !mkt.fast; return render(); }
-  if (a === 'plot') { r = Core.buyPlot(S); }
+  if (a === 'plot') { r = Core.buyPlot(S); if (r.ok) Sound.sfx('buy'); }
   else if (a === 'up') r = Core.buyUpgrade(S, +b.dataset.plot, b.dataset.kind);
-  else if (a.startsWith('ad-')) r = Core.buyAd(S, a.slice(3));
   else if (a === 'kset') r = Core.setKitchen(S, +b.dataset.k);
   if (!r.ok) toast(r.msg);
   G.sync(S); render();
 });
 cv.addEventListener('click', e => {
-  if (mode === 'day') { speed = 6; return; }
+  if (mode === 'day') { if (!ev) skipDay(); return; }
   if (mode !== 'evening') return;
   const p = toBoard(e), k = G.plotAt(p.x, p.y);
   if (k < 0) return closePop();
@@ -2704,25 +3268,25 @@ cv.addEventListener('mousemove', e => { const p = toBoard(e); G.hover = mode ===
 cv.addEventListener('mouseleave', () => { G.hover = -1; });
 addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); if ((mode === 'market') && S && S.market && !S.market.done && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { setPrice(S.market.step + (e.key === 'ArrowRight' ? 1 : -1)); e.preventDefault(); } });
 function toBoard(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * VW, y: (e.clientY - r.top) / r.height * VH }; }
-function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); }
+function toast(m) { if (/^(Not enough|You need|Buy the lot)/.test(m)) Sound.sfx('error'); const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1800); }
 
 // ---------- score page: short and visual ----------
 // One tip, the most useful one.
 function tipFor(s) {
   const st = s.stats, m = s.market;
   if (m && m.start) {
-    const best = Math.round(Core.bestMarketMoney(m.items, m.crowd));
-    if (m.left) return `${plural(m.left, 'item')} went to waste. Lower the price when the helper says so.`;
+    const best = marketBest(m);
+    if (m.left) return `${plural(m.left, 'bottle')} went to the corner store at half price. Lower the price when the helper says so.`;
     if (best - m.earned >= 10 && m.soldOutTick != null && m.soldOutTick < C.marketTicks - 2) return `You sold out at ${tickTime(m.soldOutTick)}. Raise the price when the helper says so.`;
+    if (m.earned < best * 0.95) return 'Charge the tour bus more and lunch less, and save bottles for the last rush.';
   }
-  if (!st.bottles) return `Cook some hot sauce: a bottle sells for ${C.sauceMult}× the cart price.`;
+  if (!st.bottles) return `Cook some hot sauce: a bottle sells for ${Core.sauceMult(s)}× the cart price.`;
   if (Core.ownedCount(s) < 4) return 'Buy land early. More plots, more peppers.';
   if (s.plots.some(p => p.wasted)) return `Some peppers weren't ripe by day ${C.days}. Plant Chili late in the week.`;
-  if (!Core.adShoppers(s) && m && m.start >= 10) return 'Ads bring more shoppers, so you can charge more.';
-  return s.cash >= C.bestKnown * 0.8 ? 'Amazing week! Try a new plan to beat it.' : 'Sprinklers early: 2 crates every harvest, all week.';
+  return s.cash >= C.bestKnown * 0.8 ? 'Amazing week! Try a new plan to beat it.' : 'Sprinklers early: 2× peppers, all game.';
 }
 function showEnd(saved) {
-  closeOverlays(); mode = 'over'; G.mode = 'over';
+  closeOverlays(); mode = 'over'; G.mode = 'over'; if (!saved) Sound.sfx('fanfare'); Sound.music('title');
   const s = S, st = s.stats, score = s.cash, lb = store.get(LB_KEY, []);
   const qualifies = !saved && (lb.length < 10 || score > lb[lb.length - 1].score);
   const rank = saved ? lb.findIndex(r => r.id === saved) + 1 : 0;
@@ -2731,8 +3295,9 @@ function showEnd(saved) {
     <div class="endart">${img('bigbottle', 120)}</div>
     <div class="endsauce">${esc(farmName())}</div>
     <div class="score">${money(score)}</div>
+    <div class="endlvl">${s.level ? `★ ${C.levels[s.level - 1].name}` : 'New Farmer'}</div>
     ${rank ? `<div class="rankb">#${rank} on your Top 10!</div>` : ''}
-    <div class="stats3"><div>${img('wheel', 30)}<b class="money">${money(st.cartSales)}</b><span>cart</span></div><div>${img('tent', 30)}<b class="money">${money(st.marketSales)}</b><span>market</span></div><div>${img('bottle', 30)}<b>${st.bottles}</b><span>bottles</span></div></div>
+    <div class="stats3 sum"><div>${img('coin', 30)}<b class="money">${money(score - st.marketSales)}</b><span>before market</span></div><i aria-hidden="true">+</i><div>${img('tent', 30)}<b class="money">${money(st.marketSales)}</b><span>market sales</span></div><i aria-hidden="true">=</i><div class="tot">${img('bottle', 30)}<b class="money">${money(score)}</b><span>score</span></div></div>
     <div class="tip1">${img('flame', 20)} ${tipFor(s)}</div>
     ${qualifies ? `<div class="nameIn"><label for="lbName">${img('coin', 18)} Top 10! Your name:</label><input id="lbName" maxlength="14" placeholder="Your name"><button class="btn gold" id="lbSave">Save</button></div>` : ''}
     <div class="endbtns"><button class="btn gold" id="again">Play again</button><button class="btn plain" id="eTop">Top 10</button><button class="btn plain" id="toTitle">Home</button></div>
@@ -2756,16 +3321,17 @@ const TSTEPS = [
   { t: 'Welcome to Fuego Farm!', p: `Grow peppers for 6 days. Sell them for cash, or cook them into hot sauce worth ${C.sauceMult}× as much. On day 7, sell your sauce at the market. Most money wins!` },
   { el: boardRect(G.FX0 - 4, G.FY0 - 6, G.FX1 - G.FX0 + 8, G.FY1 - G.FY0 + 8), t: 'Your field', p: `Every plot you own grows by itself. ${TAP} a flashing plot to plant it. ${TAP} the FOR SALE lot to buy more land.`, before: () => closePop() },
   { el: '#popCrops', t: 'Pick a pepper', p: 'Hotter peppers take longer and sell for more. Chili: 1 day. Jalapeño: 2 days. Habanero: 3 days.', before: () => openPop(0) },
-  { el: '#popUps', t: 'Upgrades', p: `They stay on the plot all week. ${TAP} one to add it, ${tap} again to take it off.`, before: () => openPop(0) },
-  { el: '#tonightBox', t: 'Cash now, or sauce later?', p: `Cash pays for seeds and land tomorrow. Sauce is worth ${C.sauceMult}× on market day.`, before: () => { go('tomorrow'); } },
-  { el: '#pileBox', t: 'Your market stall', p: 'Shows what you will sell on day 7 and about how much it will earn. Ads bring more shoppers.', before: () => go('market') },
-  { el: '#steps', t: 'Every evening', p: 'Plant, Harvest, Market, then start the day. Now plant your first plot!', before: () => go('plant'), after: () => { go('plant'); openPop(0); } },
+  { el: '#popUps', t: 'Upgrades', p: `An upgrade stays on its plot for the whole game. ${TAP} one to add it, ${tap} again to take it off.`, before: () => openPop(0) },
+  { el: '#tonightBox', t: 'Cash now, or sauce later?', p: `The cart pays cash tomorrow night, so you can buy seeds and land. Hot sauce is worth ${C.sauceMult}× as much, but you only get it on market day.`, before: () => { go('tomorrow'); } },
+  { el: boardRect(177, 3, 42, 27), t: 'Level up', p: 'Every pepper you harvest earns farm points. Level up to pick a new skill.', before: () => closePop() },
+  { el: boardRect(G.FX0 - 4, G.FY0 - 6, G.FX1 - G.FX0 + 8, G.FY1 - G.FY0 + 8), t: 'Watch your farm', p: 'Some days a surprise pops up. Pay to fix it, or ignore it, before the timer runs out.' },
+  { el: '#steps', t: 'Every evening', p: 'Plant, then Harvest, then start the day. Now plant your first plot!', before: () => go('plant'), after: () => { go('plant'); } },
 ];
 function startTutorial() { tut = { i: 0 }; const hole = document.createElement('div'); hole.className = 'hole'; hole.id = 'hole'; const card = document.createElement('div'); card.className = 'tut paper'; card.id = 'tutCard'; const blk = document.createElement('div'); blk.className = 'tblock'; blk.id = 'tblock'; document.body.append(blk, hole, card); showStep(); }
-function endTutorial() { const s = TSTEPS[tut.i]; tut = null; visited = new Set(['plant']); $('hole') && $('hole').remove(); $('tblock') && $('tblock').remove(); $('tutCard') && $('tutCard').remove(); if (s.after) s.after(); else { go('plant'); openPop(0); } }
+function endTutorial() { const s = TSTEPS[tut.i]; tut = null; visited = new Set(['plant']); $('hole') && $('hole').remove(); $('tblock') && $('tblock').remove(); $('tutCard') && $('tutCard').remove(); closePop(); if (s.after) s.after(); else go('plant'); }
 function showStep() {
   const s = TSTEPS[tut.i]; if (s.before) s.before();
-  $('tutCard').innerHTML = `<h4>${s.t}</h4><p>${s.p}</p><div class="nav"><button class="skip" id="tSkip">Skip</button><span class="cnt">${tut.i + 1} / ${TSTEPS.length}</span><span>${tut.i ? '<button class="btn plain small" id="tBack">Back</button> ' : ''}<button class="btn small" id="tNext">${tut.i === TSTEPS.length - 1 ? 'Play!' : 'Next'}</button></span></div>`;
+  $('tutCard').innerHTML = `<h4>${s.t}</h4><p>${s.p}</p><div class="nav"><button class="skip" id="tSkip">Skip</button><span class="cnt">${tut.i + 1} / ${TSTEPS.length}</span><span>${tut.i ? '<button class="btn plain small" id="tBack">Back</button> ' : ''}<button class="btn small" id="tNext">${tut.i === TSTEPS.length - 1 ? 'Get started' : 'Next'}</button></span></div>`;
   $('tSkip').onclick = endTutorial; $('tNext').onclick = () => { if (tut.i === TSTEPS.length - 1) return endTutorial(); tut.i++; showStep(); };
   if ($('tBack')) $('tBack').onclick = () => { tut.i--; showStep(); };
   placeTut(); $('tNext').focus();
@@ -2790,15 +3356,28 @@ function frame(now) {
   const L = G.LOOP;
   if (mode === 'title') G.clock = (0.1 + ((T * 0.01) % 0.6)) * L;
   else if (mode === 'evening' || mode === 'results') G.clock = 0.66 * L;
-  else if (mode === 'day') { dayT += dt * speed; const u = Math.min(1, dayT / DAY_SEC); G.clock = lerp(0.02, 0.96, u) * L; const pb = $('dayProg'); if (pb) pb.style.width = u * 100 + '%'; if (speed === 1) cartCoins(); const settled = coinDelay <= 0 && shownCash === coinTarget && !stage.querySelector('.coinfly'); if (u >= 1 && (settled || speed > 1 || dayT > DAY_SEC + 2.5)) finishDay(); }
+  else if (mode === 'day') { evTick(dt); dayT += dt * speed; if (ev && !ev.done && dayT > EV_AT + EV_SEC + 0.3) dayT = EV_AT + EV_SEC + 0.3; const u = Math.min(1, dayT / DAY_SEC); G.clock = lerp(0.02, 0.96, u) * L; const pb = $('dayProg'); if (pb) pb.style.width = u * 100 + '%'; if (speed === 1) cartCoins(); const settled = coinDelay <= 0 && shownCash === coinTarget && !stage.querySelector('.coinfly'); if (u >= 1 && (settled || speed > 1 || dayT > DAY_SEC + 2.5)) finishDay(); }
   else if (mode === 'market' || mode === 'over') G.clock = marketClock * L;
   if (mode === 'market' || mode === 'over') marketTick(dt * (mkt && mkt.fast && !mkt.done ? 3 : 1));
   if (mode === 'day' || mode === 'market' || mode === 'over' || mode === 'results') cashTick(dt); else { G.cashShown = null; coinTarget = null; }
   G.draw(ctx, T);
   requestAnimationFrame(frame);
 }
+// ---------- music and sound buttons (bottom right of the board) ----------
+const snd = document.createElement('div'); snd.className = 'sndbtns';
+snd.innerHTML = '<button id="bMusic" title="Music" aria-label="Music">♫</button><button id="bSfx" title="Sound effects" aria-label="Sound effects">🔊</button>';
+stage.append(snd);
+function sndUI() {
+  const m = prefs.music !== false, f = prefs.sfx !== false;
+  $('bMusic').classList.toggle('off', !m); $('bMusic').setAttribute('aria-pressed', m); $('bSfx').classList.toggle('off', !f); $('bSfx').setAttribute('aria-pressed', f); $('bSfx').textContent = f ? '🔊' : '🔈';
+}
+$('bMusic').onclick = e => { e.stopPropagation(); prefs.music = prefs.music === false; store.set(PREF_KEY, prefs); Sound.unlock(); Sound.set('music', prefs.music); sndUI(); };
+$('bSfx').onclick = e => { e.stopPropagation(); prefs.sfx = prefs.sfx === false; store.set(PREF_KEY, prefs); Sound.unlock(); Sound.set('sfx', prefs.sfx); sndUI(); Sound.sfx('coin'); };
+sndUI();
+addEventListener('pointerdown', () => Sound.unlock(), true); addEventListener('keydown', () => Sound.unlock(), true);
+document.addEventListener('click', e => { if (e.target.closest('button') && !e.target.closest('.sndbtns')) Sound.sfx('tap'); }, true);
 fit(); showTitle(); requestAnimationFrame(frame);
-window.__fuego = { get S() { return S; }, get mode() { return mode; }, get mkt() { return mkt; }, newGame, startDay, planNext, render, G };
+window.__fuego = { get S() { return S; }, get mode() { return mode; }, get mkt() { return mkt; }, get ev() { return ev; }, newGame, startDay, planNext, render, G, Sound };
 })();
 </script>
 
